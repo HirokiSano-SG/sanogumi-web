@@ -1,6 +1,7 @@
 /* イベント出展ページ上部のタイムライン。下の各カード（正本）から読み取って並べる。
    今日（Asia/Tokyo）を基準に、直近の過去1件＋今後すべてを日付順に表示する。
-   描く前に、終了日が今日より前のカードを「過去のイベント」へ移す。 */
+   描く前に、終了日が今日より前のカードを「過去のイベント」へ移す。
+   終了日が今日より後の予定が無いときは、最後に「To Be Continued...」を1枚足す。 */
 (function () {
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   moveEndedEvents(today);
@@ -39,6 +40,24 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function dLabel(iso, wd) { var p = iso.split('-'); return +p[1] + '/' + +p[2] + (wd ? '（' + wd + '）' : ''); }
+  // 予定のカードと同じ枠。中身は英文1行と、次の出展が無い旨。公式Xへリンクする。
+  function continuedCard() {
+    var li = el('li', 'etl-item');
+    var a = el('a', 'etl-card etl-card--cont');
+    a.href = 'https://x.com/KK_SanoGumi';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    var vis = el('div', 'etl-visual etl-visual--none etl-visual--cont');
+    var mark = el('span', 'etl-cont-mark', 'To Be Continued...');
+    mark.lang = 'en';
+    vis.appendChild(mark);
+    a.appendChild(vis);
+    var body = el('div', 'etl-body');
+    body.appendChild(el('p', 'etl-cont-line', '次の出展は準備中です。'));
+    a.appendChild(body);
+    li.appendChild(a);
+    return li;
+  }
   function todayMarker() {
     var p = today.split('-'), w = WD[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
     var m = el('li', 'etl-today'); m.setAttribute('aria-label', '今日 ' + dLabel(today, w));
@@ -75,10 +94,8 @@
     a.appendChild(body); li.appendChild(a); track.appendChild(li);
   });
   if (!marker) { marker = todayMarker(); track.appendChild(marker); }
-  if (!shown.some(function (i) { return i.end >= today; })) {
-    var none = el('li', 'etl-item etl-empty'); none.appendChild(el('p', null, '今後の出展予定は決まり次第このページでお知らせします。'));
-    track.appendChild(none);
-  }
+  // 終了日が今日（JST）より後の予定が一つも無いときだけ出す。予定を足すと消える。
+  if (!items.some(function (i) { return i.end > today; })) track.appendChild(continuedCard());
 
   var prev = root.querySelector('.etl-prev'), next = root.querySelector('.etl-next');
   function upd() {

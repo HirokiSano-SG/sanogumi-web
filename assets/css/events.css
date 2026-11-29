@@ -326,8 +326,13 @@
 @media (prefers-reduced-motion: reduce) { .etl-track { scroll-behavior: auto; } }
 .is-now .etl-card { border: 2px solid var(--seal); box-shadow: 0 0 0 3px rgba(212,0,0,0.08); }
 .etl-badge--now { border-color: var(--seal); background: var(--seal); color: #fff; font-weight: 700; }
-.etl-empty { display: flex; align-items: center; justify-content: center; border: 1px dashed var(--rule); color: var(--muted); padding: 1rem; text-align: center; font-size: 0.9rem; }
-.etl-empty p { margin: 0; }
+/* 次の予定が無いときの続きカード。大きさ・枠・余白は他のカードと同じで、地と文字だけ薄くする */
+.etl-card--cont { background: #f7f7f7; color: var(--muted); }
+.etl-visual--cont { background: #f3f3f3; color: var(--muted); }
+.etl-cont-mark { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.01em; line-height: 1.45; }
+.etl-cont-line { color: var(--muted); font-size: 0.95rem; }
+.etl-card--cont:hover .etl-cont-line,
+.etl-card--cont:focus-visible .etl-cont-line { color: var(--seal); }
 .is-week .etl-card { border-color: rgba(212,0,0,0.45); }
 .etl-badge--week { border-color: rgba(212,0,0,0.55); color: var(--seal); background: #fff5f5; }
 .etl-today:first-child .etl-today-label { left: 0.6rem; }
