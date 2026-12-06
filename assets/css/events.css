@@ -340,3 +340,16 @@
 html:lang(ja) :is(.topics-title, .etl-title) { word-break: auto-phrase; text-wrap: balance; }
 .etl-nav button { transition: color var(--dur-color) var(--ease), background-color var(--dur-color) var(--ease), transform var(--dur-press) var(--ease-out); }
 .etl-nav button:active:not(:disabled) { transform: scale(var(--press-scale)); }
+
+/* 開催終了の案内 */
+.event-ended {
+  margin: 0.8rem 0 1rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  background: #f6f1e8;
+  border: 2px solid #2b2b2b;
+  border-radius: 8px;
+}

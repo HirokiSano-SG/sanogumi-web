@@ -1,0 +1,13 @@
+/* パブリッシング入口（/publishing/）。預かっている作品へのカード。
+   作品ページそのものの見た目は、作品ごとのフォルダ（assets/publishing/<作品>/）に置く。 */
+.pub-titles { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+.pub-title { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: inherit; border: var(--border); border-radius: var(--radius-md); overflow: hidden; transition: box-shadow var(--dur-lift) var(--ease-out), transform var(--dur-press) var(--ease-out); }
+.pub-title:hover { box-shadow: var(--shadow-lift); color: inherit; }
+.pub-title:active { transform: scale(var(--press-scale)); }
+.pub-title-visual { position: relative; display: block; aspect-ratio: 960 / 310; overflow: hidden; background: #07090a; }
+.pub-title-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pub-title-visual img:first-child { filter: brightness(0.55) saturate(0.75); }
+.pub-title-visual .pub-title-logo { position: absolute; left: 50%; top: 50%; width: 70%; height: auto; translate: -50% -50%; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8)); }
+.pub-title-body { display: grid; gap: 0.25rem; padding: 0.9rem 1rem 1rem; }
+.pub-title-role { font-size: 0.8rem; color: var(--seal); font-weight: 700; }
+.pub-title-text { font-size: 0.95rem; }

@@ -185,3 +185,16 @@
   }
   .news-row-title { grid-column: 1 / -1; }
 }
+
+/* 開催終了の案内 */
+.news-ended {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  background: #f6f1e8;
+  border: 2px solid #222;
+  border-radius: 8px;
+}

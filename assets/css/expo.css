@@ -619,3 +619,17 @@
 .expo-fig a { display: block; color: inherit; text-decoration: none; }
 .expo-fig a:hover img, .expo-fig a:focus-visible img { outline: 2px solid var(--line, #222); outline-offset: 2px; }
 .expo-note { margin: 0.8rem 0 0; color: var(--muted, #5c5c5c); font-size: 0.9rem; line-height: 1.6; }
+
+/* 開催終了の案内 */
+.expo-ended {
+  margin: 0 0 0.8rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--char);
+  background: var(--wash, #f6f1e8);
+  border: 2px solid var(--char);
+  border-radius: 8px;
+}
