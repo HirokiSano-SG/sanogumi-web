@@ -1,7 +1,16 @@
 {
   "topics": [
     {
-      "id": "ironwake-partner",
+      "id": "yumesakura-cf-20261212",
+      "date": "2026-12-12",
+      "dateLabel": "令和8年12月12日",
+      "title": "「サクラ咲くアップデート」のクラウドファンディングを、2月7日まで受け付けています",
+      "url": "/news/yumesakura-cf-20261212/",
+      "image": "/assets/img/topics/yumesakura-cf.webp",
+      "imageAlt": "ゆめみるサクラの卒業式"
+    },
+    {
+      "id": "ironwake-partner-20261212",
       "date": "2026-12-12",
       "dateLabel": "令和8年12月12日",
       "title": "『IRONWAKE』の日本・アジア マーケティングパートナーになりました",
@@ -10,7 +19,7 @@
       "imageAlt": "IRONWAKE"
     },
     {
-      "id": "kyomaf-creative-2026",
+      "id": "kyomaf-creative-20261105",
       "date": "2026-11-05",
       "dateLabel": "令和8年11月5日",
       "title": "「京まふCREATIVE文化祭」に出展しました",
@@ -19,7 +28,7 @@
       "imageAlt": "京まふCREATIVE文化祭"
     },
     {
-      "id": "yumesakura-steam",
+      "id": "yumesakura-steam-20261022",
       "date": "2026-10-24",
       "dateLabel": "令和8年10月24日",
       "title": "『ゆめみるサクラの卒業式』Steam版を発売しました",
@@ -28,16 +37,7 @@
       "imageAlt": "ゆめみるサクラの卒業式"
     },
     {
-      "id": "events",
-      "date": "2026-10-05",
-      "dateLabel": "令和8年10月5日",
-      "title": "イベント出展",
-      "url": "/events/",
-      "image": "/assets/img/topics/events.webp",
-      "imageAlt": "イベント出展"
-    },
-    {
-      "id": "youtube",
+      "id": "youtube-20260928",
       "date": "2026-09-28",
       "dateLabel": "令和8年9月28日",
       "title": "株式会社佐野組 公式YouTubeチャンネルを開設しました",
@@ -46,22 +46,31 @@
       "imageAlt": "公式YouTubeチャンネルを開設"
     },
     {
-      "id": "hirakata",
+      "id": "indie-expo-20260925",
       "date": "2026-09-25",
       "dateLabel": "令和8年9月25日",
-      "title": "11月29日（日）「関西インディー試遊会inひらかた」を開催しました",
+      "title": "11月29日（日）「関西インディー試遊会inひらかた」（インディーゲーム展示会・意見交流会）を開催しました",
       "url": "/news/indie-expo-20260925/",
       "image": "/assets/img/topics/hirakata.webp",
       "imageAlt": "関西インディー試遊会inひらかた"
     },
     {
-      "id": "recruit",
+      "id": "recruit-20260922",
       "date": "2026-09-22",
       "dateLabel": "令和8年9月22日",
       "title": "開発アルバイト・インターンの募集を始めました",
       "url": "/news/recruit-20260922/",
       "image": "/assets/img/topics/recruit.webp",
       "imageAlt": "開発アルバイト・インターン募集"
+    },
+    {
+      "id": "official-x-20260831",
+      "date": "2026-09-07",
+      "dateLabel": "令和8年9月7日",
+      "title": "会社公式X（エックス）を開設しました",
+      "url": "/news/official-x-20260831/",
+      "image": "/assets/og/news/official-x-20260831.png",
+      "imageAlt": "会社公式X（エックス）を開設しました"
     }
   ]
 }

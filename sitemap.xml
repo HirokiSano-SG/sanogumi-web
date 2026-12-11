@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.sanogumi.biz/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/"/>
@@ -148,7 +148,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/en/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/"/>
@@ -371,7 +371,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/ko/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/"/>
@@ -411,35 +411,39 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/indie-expo-20260925/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/ironwake-partner-20261212/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/kyomaf-creative-20261105/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/official-x-20260831/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/recruit-20260922/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/youtube-20260928/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/news/yumesakura-cf-20261212/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/yumesakura-steam-20261022/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/privacy/</loc>
@@ -524,7 +528,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hans/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/"/>
@@ -699,7 +703,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hant/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/"/>
