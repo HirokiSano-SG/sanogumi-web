@@ -61,3 +61,37 @@
   font-size: 0.85rem;
   color: var(--muted);
 }
+.form3-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+}
+.form3-modes .button {
+  flex: 1 1 12rem;
+  flex-direction: column;
+  margin-top: 0;
+  white-space: normal;
+  text-align: center;
+}
+.form3-modes .button--primary .form3-hint { color: var(--paper); }
+.form3-example {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.form3 textarea.form3-field { min-height: 5.5rem; resize: vertical; }
+.form3-preview { margin-top: 1.25rem; }
+.form3-preview h2 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+.form3-summary { margin: 0.75rem 0 1rem; }
+.form3-summary dt { margin-top: 0.65rem; font-weight: 600; }
+.form3-summary dd { margin: 0.1rem 0 0; overflow-wrap: anywhere; }
+.form3-preview iframe {
+  display: block;
+  width: 100%;
+  height: 28rem;
+  margin-top: 0.75rem;
+  border: var(--border-strong);
+  background: var(--paper);
+}
+.form3-preview a { overflow-wrap: anywhere; }

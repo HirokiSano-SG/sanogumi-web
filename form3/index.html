@@ -15,7 +15,7 @@
   <!-- seo:end ga -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>様式3の提出 — 株式会社佐野組</title>
-  <meta name="description" content="翻訳者から租税条約に関する届出書（様式3）の PDF を受け取るページです。">
+  <meta name="description" content="翻訳者が租税条約に関する届出書（様式3）を画面で記入するか、PDF を提出するページです。">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/assets/logo/favicon-48.png" type="image/png" sizes="48x48">
@@ -24,14 +24,14 @@
   <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/form3.css?v=1">
+  <link rel="stylesheet" href="/assets/css/form3.css?v=2">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
   <!-- seo:begin head -->
   <meta name="robots" content="noindex">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="株式会社佐野組">
   <meta property="og:title" content="様式3の提出 — 株式会社佐野組">
-  <meta property="og:description" content="翻訳者から租税条約に関する届出書（様式3）の PDF を受け取るページです。">
+  <meta property="og:description" content="翻訳者が租税条約に関する届出書（様式3）を画面で記入するか、PDF を提出するページです。">
   <meta property="og:url" content="https://www.sanogumi.biz/form3/">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:image" content="https://www.sanogumi.biz/assets/og/default.jpg">
@@ -82,6 +82,9 @@
       <p class="form3-sub" lang="ko">조세조약에 관한 신고서(서식 3) 제출</p>
       <p class="form3-sub" lang="en">Submission of the Application Form for Income Tax Convention (Form 3)</p>
       <p class="form3-org">株式会社佐野組 / Sanogumi Inc.</p>
+      <p>画面の欄に打ち込むと、届出書の PDF ができます。手元で編集した PDF を送ることもできます。期限は 2026年12月14日です。</p>
+      <p class="form3-sub" lang="ko">칸에 입력하면 신고서 PDF가 만들어집니다. 직접 고친 PDF를 보낼 수도 있습니다. 기한은 2026년 12월 14일입니다.</p>
+      <p class="form3-sub" lang="en">Type into the fields and a PDF of the form is made. You can also send a PDF you edited yourself. The deadline is 14 December 2026.</p>
 
       <noscript>
         <p>このページは JavaScript が必要です。<br>
@@ -100,10 +103,74 @@
         </label>
         <input class="form3-field" type="password" id="pw" name="pw" required>
 
-        <label for="file">届出書の PDF
-          <span class="form3-hint">신고서 PDF / PDF of the form（1ファイル、10MBまで / 파일 1개, 최대 10MB / one file, up to 10MB）</span>
-        </label>
-        <input class="form3-field" type="file" id="file" name="file" accept="application/pdf,.pdf" required>
+        <div class="form3-modes" role="group" aria-label="提出の方法 / 제출 방법 / How to submit">
+          <button class="button button--primary" type="button" id="mode-fill" aria-pressed="true">画面で記入する<br><span class="form3-hint">화면에 작성 / Fill in on screen</span></button>
+          <button class="button" type="button" id="mode-file" aria-pressed="false">PDF を選ぶ<br><span class="form3-hint">PDF 선택 / Choose a PDF</span></button>
+        </div>
+
+        <div id="panel-fill">
+          <p class="form3-note">佐野組が書く欄（税務署、条約、支払者、使用料の内容と金額）は用紙に入っています。個人番号・法人の欄・裏面は空欄のままにします。ここには、ご本人の欄だけが出ます。</p>
+          <p id="draft-note" class="form3-hint" hidden>前回の下書きを戻しました。パスワードは保存していません。<br>이전 초안을 되돌렸습니다. 비밀번호는 저장하지 않습니다.<br>A draft was restored. The password is not saved.</p>
+
+          <label for="name">氏名又は名称
+            <span class="form3-hint">성명 또는 명칭 / Full name。本名を、明細に書いた表記（韓国語または英語）にそろえてください。 / 본명. 명세서에 적은 표기와 같게. / Your legal name, in the same spelling as the statement.</span>
+          </label>
+          <input class="form3-field" type="text" id="name" name="name" maxlength="80" autocomplete="name" spellcheck="false">
+          <p class="form3-example">記入例 / 예 / Example: 홍길동</p>
+
+          <label for="address">住所又は居所
+            <span class="form3-hint">주소 또는 거소 / Domicile or residence。韓国の住所。 / 한국의 주소. / Your address in Korea.</span>
+          </label>
+          <textarea class="form3-field" id="address" name="address" maxlength="180" rows="3" autocomplete="street-address" spellcheck="false"></textarea>
+          <p class="form3-example">記入例 / 예 / Example: 서울특별시 중구 세종대로 110</p>
+
+          <label for="phone">電話番号
+            <span class="form3-hint">전화번호 / Telephone number。空欄でも出せます。 / 비워 두어도 됩니다. / Optional.</span>
+          </label>
+          <input class="form3-field" type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel" spellcheck="false">
+          <p class="form3-example">記入例 / 예 / Example: +82-10-0000-0000</p>
+
+          <label for="nationality">国籍
+            <span class="form3-hint">국적 / Nationality。韓国と書いてください。 / 한국. / Republic of Korea.</span>
+          </label>
+          <input class="form3-field" type="text" id="nationality" name="nationality" maxlength="80" spellcheck="false" value="大韓民国">
+          <p class="form3-example">記入例 / 예 / Example: 大韓民国</p>
+
+          <label for="taxCountry">居住者として課税される国及び納税地
+            <span class="form3-hint">거주자로서 과세되는 국가와 납세지 / Country where you are taxed as a resident, and the place you pay tax。「大韓民国」と、韓国での納税地（市区など）。 / "대한민국"과 한국의 납세지. / "Republic of Korea" and where you pay tax in Korea.</span>
+          </label>
+          <textarea class="form3-field" id="taxCountry" name="taxCountry" maxlength="160" rows="2" spellcheck="false"></textarea>
+          <p class="form3-example">記入例 / 예 / Example: 大韓民国　ソウル特別市</p>
+
+          <label for="tin">納税者番号
+            <span class="form3-hint">납세자 번호 / Taxpayer identification number。韓国の番号を持っているときだけ。無ければ空欄。 / 있는 경우에만. 없으면 비움. / Only if you have one. Otherwise leave blank.</span>
+          </label>
+          <input class="form3-field" type="text" id="tin" name="tin" maxlength="30" spellcheck="false" autocomplete="off">
+
+          <div class="form3-check">
+            <input type="checkbox" id="noPe">
+            <label for="noPe">日本国内に事業所はありません（用紙の「無」）
+              <span class="form3-hint">일본 국내에 고정사업장이 없습니다（「무」） / I have no permanent establishment in Japan ("No"). 事業所がある場合は、この画面では出せません。佐野組に連絡してください。 / 사업장이 있으면 이 화면으로는 낼 수 없습니다. 사노구미에 연락해 주세요. / If you have an office in Japan, do not use this screen. Contact Sanogumi.</span>
+            </label>
+          </div>
+
+          <button class="button" type="button" id="preview-btn">記入内容を確認する / 작성 내용 확인 / Review the form</button>
+          <div id="preview" class="form3-preview" hidden>
+            <h2>できた届出書</h2>
+            <p class="form3-hint">만들어진 신고서 / The completed form。文字が欠けたり、欄からはみ出していないか確かめてください。</p>
+            <dl id="preview-summary" class="form3-summary"></dl>
+            <iframe id="preview-frame" title="記入した届出書の PDF"></iframe>
+            <p><a id="preview-open" href="" target="_blank" rel="noopener">PDF を別のタブで開く / PDF를 새 탭에서 열기 / Open the PDF in a new tab</a></p>
+            <p class="form3-hint">この内容でよければ、下の「私が記入しました」にチェックを入れ、「提出する」を押してください。</p>
+          </div>
+        </div>
+
+        <div id="panel-file" hidden>
+          <label for="file">届出書の PDF
+            <span class="form3-hint">신고서 PDF / PDF of the form（1ファイル、10MBまで / 파일 1개, 최대 10MB / one file, up to 10MB）</span>
+          </label>
+          <input class="form3-field" type="file" id="file" name="file" accept="application/pdf,.pdf">
+        </div>
 
         <div class="form3-check">
           <input type="checkbox" id="confirmed">
@@ -128,7 +195,8 @@
     <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="フッター"><a href="/#notice">公告</a><a href="/privacy/">プライバシー</a><a href="/security/">情報セキュリティ</a></nav><!-- i18n:end footlinks -->
   </main>
   <script src="/form3/config.js?v=1" defer></script>
-  <script src="/assets/js/form3.js?v=1" defer></script>
+  <script src="/form3/fill.js?v=1" defer></script>
+  <script src="/assets/js/form3.js?v=2" defer></script>
   <script src="/assets/js/nav-menu.js" defer></script>
 </body>
 </html>
