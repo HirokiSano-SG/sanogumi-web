@@ -5,8 +5,17 @@
     <link>https://www.sanogumi.biz/blog/</link>
     <description>株式会社佐野組のブログ。AIエージェントの運用、開発環境のトラブル、プレス送付など、実際に見たことを自分の言葉で書いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 07 Nov 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.sanogumi.biz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>佐野組が主催した関西インディー試遊会inひらかたの強みと弱み【振り返りマトリックス】</title>
+      <link>https://www.sanogumi.biz/blog/kansai-indie-shiyukai-1-retro-20261212/</link>
+      <guid isPermaLink="true">https://www.sanogumi.biz/blog/kansai-indie-shiyukai-1-retro-20261212/</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0900</pubDate>
+      <dc:creator>佐野 凛</dc:creator>
+      <category>イベント</category>
+      <description>2026年11月29日（日）、枚方のビィーゴで、関西のインディーゲームの試遊会「関西インディー試遊会inひらかた」の第1回を開きました。支えてくださったみなさまに、心からお礼を申し上げます。第1回の振り返りマトリックスと、第2回の戦略（案）を発表します。</description>
+    </item>
     <item>
       <title>AIの文章を直すスキルを比べてみた「yomiyasu」と「explain-before-shorten」</title>
       <link>https://www.sanogumi.biz/blog/yomiyasu-explain-before-shorten-20261029/</link>
