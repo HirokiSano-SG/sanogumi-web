@@ -978,3 +978,50 @@ html:lang(ja) .blog-index-title { word-break: auto-phrase; text-wrap: balance; }
     letter-spacing: 0.04em;
   }
 }
+
+/* 軸のある小さい表（SWOT・優先度）と、短い3列表（TOWS）。
+   長い仕様表の min-width は使わず、狭い画面ではセル内で折り返す。色は上の mx--* 。 */
+.blog-prose table.mx-axis,
+.blog-prose table.mx-fit {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+.blog-prose table.mx-fit col.mx-fit-k { width: 24%; }
+.blog-prose table.mx-fit col.mx-fit-n { width: 32%; }
+.blog-prose table.mx-axis th,
+.blog-prose table.mx-axis td,
+.blog-prose table.mx-fit th,
+.blog-prose table.mx-fit td {
+  overflow-wrap: break-word;
+}
+.blog-prose table.mx-axis th,
+.blog-prose table.mx-fit th {
+  white-space: normal;
+}
+.blog-prose table.mx-axis th,
+.blog-prose table.mx-axis td {
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.blog-prose table.mx-axis col.mx-axis-corner {
+  width: 4.8rem;
+}
+.blog-prose .table-wrap:has(table.mx-axis),
+.blog-prose .table-wrap:has(table.mx-fit) {
+  overflow-x: visible;
+}
+
+@media (max-width: 40rem) {
+  .blog-prose table.mx-axis th,
+  .blog-prose table.mx-axis td,
+  .blog-prose table.mx-fit th,
+  .blog-prose table.mx-fit td {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.84rem;
+  }
+  .blog-prose table.mx-axis col.mx-axis-corner {
+    width: 3.6rem;
+  }
+}
