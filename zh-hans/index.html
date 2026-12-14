@@ -25,6 +25,7 @@
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/events.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v=3">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4">
   <link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/">
   <link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/">
@@ -99,19 +100,74 @@
           <li><a href="/zh-hans/contact/">联系我们</a></li>
         </ul>
       </div>
-      <figure class="hero-visual">
-        <img src="/assets/works/yumemiru-sakura-zh-hans.png" alt="《梦幻樱色毕业典》主视觉" width="1232" height="706" fetchpriority="high" decoding="async">
-      </figure>
+      <div class="hero-carousel" data-carousel role="region" aria-label="精选页面">
+        <ul class="hero-slides" id="hero-slides">
+          <li class="hero-slide is-active" id="hero-slide-1">
+            <a class="hero-slide-link" href="/zh-hans/works/yumemiru-sakura-steam/">
+              <div class="hero-slide-visual">
+                <img src="/assets/works/yumemiru-sakura-zh-hans.png" alt="《梦幻樱色毕业典》主视觉" width="1232" height="706" fetchpriority="high" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">作品</p>
+                <p class="hero-slide-title">梦幻樱色毕业典</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-2">
+            <a class="hero-slide-link" href="/zh-hans/publishing/ironwake/">
+              <div class="hero-slide-visual">
+                <img src="/assets/og/publishing/ironwake.jpg" alt="IRONWAKE" width="1200" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">发行合作</p>
+                <p class="hero-slide-title">IRONWAKE</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-3" data-ja-only>
+            <a class="hero-slide-link" href="/zh-hans/careers/dev-intern-20260922/">
+              <div class="hero-slide-visual hero-slide-paper">
+                <img class="hero-paper-mark" src="/assets/logo/s-logo-mark.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+                <div class="hero-paper-text">
+                  <p class="hero-paper-lead">正在招募以收益分成方式参与自社游戏作品开发的伙伴。</p>
+                  <p class="hero-paper-sub">不仅是工程师，美术人员也可以参与。</p>
+                </div>
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">征才</p>
+                <p class="hero-slide-title">游戏开发成员招募（收益分成・业务委托）</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-4">
+            <a class="hero-slide-link" href="/zh-hans/publishing/">
+              <div class="hero-slide-visual hero-slide-paper hero-slide-paper--ink">
+                <img class="hero-paper-mark" src="/assets/logo/s-logo-mark.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+                <div class="hero-paper-text">
+                  <p class="hero-paper-lead">承接个人・小型团队的游戏在 Steam 等平台的发行。</p>
+                  <p class="hero-paper-sub">以每部作品的外部合作伙伴关系往来。</p>
+                </div>
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">发行合作</p>
+                <p class="hero-slide-title">发行合作洽询</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="hero-carousel-controls">
+          <button type="button" class="hero-carousel-button hero-carousel-prev" aria-controls="hero-slides" aria-label="上一张"></button>
+          <div class="hero-dots">
+            <button type="button" class="hero-dot" aria-controls="hero-slide-1" aria-label="梦幻樱色毕业典" aria-current="true"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-2" aria-label="IRONWAKE"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-3" aria-label="游戏开发成员招募（收益分成・业务委托）" data-ja-only></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-4" aria-label="发行合作洽询"></button>
+          </div>
+          <button type="button" class="hero-carousel-button hero-carousel-next" aria-controls="hero-slides" aria-label="下一张"></button>
+          <button type="button" class="hero-carousel-button hero-carousel-toggle" aria-controls="hero-slides" aria-label="自动切换" aria-pressed="true"></button>
+        </div>
+      </div>
     </section>
-
-    <section id="company">
-      <h2>公司</h2>
-      <p>株式会社佐野组是一家从事游戏与数字内容企划、开发及发行的公司。已公开及准备中的作品刊登于作品页面。</p>
-      <p>正在寻找发行商的创作者，请参阅<a href="/zh-hans/publishing/">发行合作洽询</a>。</p>
-      <p>我们正在<a href="/zh-hans/careers/dev-intern-20260922/">招募</a>以收益分成方式参与自社游戏开发的伙伴。</p>
-      <p class="more"><a href="/zh-hans/company/">详见公司概要</a>　<a href="/zh-hans/contact/">联系我们</a></p>
-    </section>
-
 
     <section id="topics" aria-labelledby="topics-heading">
       <h2 id="topics-heading">最新消息（日文）</h2>
@@ -169,28 +225,68 @@
       <p class="topics-more more"><a href="/news/">公告列表</a> <a href="/events/">参展活动</a></p>
     </section>
 
-    <section id="culture">
-      <h2>企业风气</h2>
-      <ol class="slogans">
-        <li>欲速则不达</li>
-        <li>不随波逐流、不向低处流</li>
-        <li>百闻不如一见</li>
-        <li>失败的经验是下一步的路标</li>
-        <li>将困难分而治之</li>
-      </ol>
+    <section id="works" aria-labelledby="works-heading">
+      <h2 id="works-heading">作品</h2>
+      <div class="workcards" data-workcards>
+        <!-- i18n:begin workcards -->
+        <ul class="workcards-list">
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/zh-hans/works/yumemiru-sakura-steam/">
+              <span class="workcards-visual"><img src="/assets/works/yumemiru-sakura-zh-hans.png" alt="" width="1232" height="706" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">梦幻樱色毕业典</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/zh-hans/works/ganbare-aibou/">
+              <span class="workcards-visual"><img src="/assets/creators/goodluck.webp" alt="" width="1280" height="705" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">奋斗吧姐妹</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/primary-bloom/">
+              <span class="workcards-visual"><img src="/assets/works/primary-bloom.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">Primary Bloom（プライマリ・ブルーム）</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/pazuholo/">
+              <span class="workcards-visual"><img src="/assets/works/pazuholo.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">ぱずホロ</span>
+            </a>
+          </li>
+        </ul>
+        <!-- i18n:end workcards -->
+      </div>
+      <p class="more workcards-more"><a href="/zh-hans/works/">作品列表</a></p>
     </section>
 
-    <section id="works">
-      <h2>作品</h2>
-      <noscript><p class="works-status">作品列表读取自 works.json。请激活 JavaScript，或直接查看 works.json。</p></noscript>
-      <div data-prerendered data-works data-works-src="/zh-hans/works.json" data-works-home>
-<!-- seo:begin render --><div class="works-list"><article class="card work-card" id="yumemiru-sakura-steam"><figure class="work-visual"><img src="/assets/works/yumemiru-sakura-zh-hans.png" alt="梦幻樱色毕业典" width="1232" height="706" loading="lazy"></figure><h3 class="work-title"><a href="/zh-hans/works/yumemiru-sakura-steam/">梦幻樱色毕业典</a></h3><p class="work-alias">梦樱</p><p class="work-title-en">Dreamy Sakura&#x27;s Graduation Ceremony</p><p class="work-blurb">每一次重复，毕业典礼都在步向崩溃。</p><dl class="work-meta"><dt>类型</dt><dd>短篇恐怖互动声画读物</dd></dl><div class="work-edition"><p class="work-edition-label">商业版</p><dl class="work-meta"><dt>价格</dt><dd>人民币 ¥22（中国区，2026年11月14日查询，未打折）／ NT$ 117（台湾）／ HK$ 30.00（香港）／ S$5.89（新加坡）</dd><dt>对应平台</dt><dd>Steam（Windows / Mac / Linux）</dd></dl><ul class="work-links work-actions"><li><a href="https://store.steampowered.com/app/5292500/" target="_blank" rel="noopener noreferrer">Steam</a></li><li><a href="https://x.com/yumesakurakarma" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="ganbare-aibou"><figure class="work-visual"><img src="/assets/creators/goodluck.webp" alt="奋斗吧姐妹" width="1280" height="705" loading="lazy"></figure><h3 class="work-title"><a href="/zh-hans/works/ganbare-aibou/">奋斗吧姐妹</a></h3><p class="work-title-en">Don&#x27;t Give Up, Pal</p><p class="work-blurb">为了不让她死去。为了不让她崩坏。为了让她能多活一点点。我推着她的背向前。</p><dl class="work-meta"><dt>类型</dt><dd>反复改造与出击的战斗模拟游戏</dd></dl><div class="work-edition"><p class="work-edition-label">正式版（预计2027年发售）</p></div><div class="work-edition"><p class="work-edition-label">Jam 版（Unity 1周游戏开发大赛 题目「あい」）</p><dl class="work-meta"><dt>价格</dt><dd>免费</dd><dt>对应平台</dt><dd>浏览器（unityroom）</dd></dl><ul class="work-links work-actions"><li><a href="https://unityroom.com/games/goodluck" target="_blank" rel="noopener noreferrer">在 unityroom 游玩（Jam 版）</a></li></ul></div></article><article class="card work-card" id="primary-bloom"><figure class="work-visual"><img src="/assets/works/primary-bloom.webp" alt="Primary Bloom（プライマリ・ブルーム）" width="1920" height="1080" loading="lazy"></figure><h3 class="work-title"><a href="/works/primary-bloom/">Primary Bloom（プライマリ・ブルーム）</a></h3><p class="work-title-en">Primary Bloom</p><p class="work-blurb">因高度 AI 技术的发展而大幅改变的世界。主角 Xania 是唯一一人，为了找回由人类亲手创造的植物而持续研究。在房间里培育植物，再把绽放的花朵通过社交网站分享给全世界，是一款像素风・横向卷轴的科幻×园艺模拟游戏。</p><dl class="work-meta"><dt>类型</dt><dd>像素风・横向卷轴的科幻×园艺模拟游戏</dd></dl><div class="work-edition"><p class="work-edition-label">正式版（预计2027年发售）</p><dl class="work-meta"><dt>对应平台</dt><dd>Steam（Windows / Mac / Linux）</dd></dl><ul class="work-links work-actions"><li><a href="https://x.com/Primary_Bloom" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="pazuholo"><figure class="work-visual"><img src="/assets/works/pazuholo.webp" alt="ぱずホロ" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/works/pazuholo/">ぱずホロ</a></h3><p class="work-blurb">『ぱずホロ』是非官方的二次创作作品。</p><dl class="work-meta"><dt>类型</dt><dd>在三种操作模式间切换的休闲益智游戏</dd></dl><div class="work-edition"><p class="work-edition-label">开发中・非官方二次创作（hololive production）</p></div></article><article class="card work-card" id="praefatio-conii"><figure class="work-visual"><img src="/assets/works/praefatio-conii-placeholder.webp" alt="Praefatio CoNii（图片准备中）" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/zh-hans/works/praefatio-conii/">プラーエファティオ・コニィ</a></h3><p class="work-alias">プラコニ</p><p class="work-title-en">Praefatio CoNii</p><dl class="work-meta"><dt>类型</dt><dd>堕落奇幻 × 据点出发冒险</dd></dl><div class="work-edition"><p class="work-edition-label">商业版</p><dl class="work-meta"><dt>价格</dt><dd>980日圆＋税（预定价格）</dd><dt>对应平台</dt><dd>PC（Steam）/ iOS / Android 等</dd></dl></div><ul class="work-links work-actions"><li><a href="https://praconii.sanogumi.biz" target="_blank" rel="noopener noreferrer">HP</a></li><li><a href="https://x.com/praconii" target="_blank" rel="noopener noreferrer">X</a></li></ul></article></div><!-- seo:end render --></div>
-      <p class="more"><a href="/zh-hans/works/">作品列表</a></p>
-    </section>
-
-    <section id="overview">
-      <h2>公司概要</h2>
-      <p>总公司位于大阪市北区的股份有限公司。商号、代表人、注册资本、设立日期、公告方式等信息，请见<a href="/zh-hans/company/">公司概要</a>。</p>
+    <section id="culture" class="culture" aria-labelledby="culture-heading">
+      <h2 id="culture-heading">企业风气</h2>
+      <div class="culture-board">
+        <svg class="culture-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="culture-draw" maskUnits="userSpaceOnUse" x="0" y="-20" width="1000" height="160"><rect class="culture-mask" x="0" y="-20" width="1000" height="160" fill="#fff"/></mask></defs><path mask="url(#culture-draw)" d="M0 60 C 60 60 70 20 100 20 S 140 100 200 100 S 260 20 300 20 S 340 100 400 100 S 460 60 500 60 S 560 20 600 20 S 640 100 700 100 S 760 20 800 20 S 860 100 900 100 S 960 60 1000 60"/></svg>
+        <ol class="slogans culture-steps">
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 20v-8a7 7 0 0 1 7-7h0a7 7 0 0 1 7 7v8"/><path d="M15.5 16.5 19 20l3.5-3.5"/><circle cx="5" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">欲速则不达</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1"/><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/></svg></span>
+          <p class="culture-text">不随波逐流、不向低处流</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">百闻不如一见</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20"/><path d="M8 22h8"/><path d="M4 5h12l3.5 3L16 11H4z"/><path d="M20 13H8l-3.5 3L8 19h12z"/></svg></span>
+          <p class="culture-text">失败的经验是下一步的路标</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="2.5" width="8" height="8"/><rect x="13.5" y="2.5" width="8" height="8"/><rect x="2.5" y="13.5" width="8" height="8"/><rect x="13.5" y="13.5" width="8" height="8"/></svg></span>
+          <p class="culture-text">将困难分而治之</p>
+        </li>
+        </ol>
+      </div>
     </section>
 
     <section id="notice" class="ledger" aria-labelledby="notice-title">
@@ -206,7 +302,8 @@
     <p class="foot">© 2026 株式会社佐野组</p>
     <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="页脚"><a href="/zh-hans/#notice">公告</a><a href="/zh-hans/privacy/">隐私权</a><a href="/zh-hans/security/">信息安全</a></nav><!-- i18n:end footlinks -->
   </main>
-  <script src="/assets/js/works.js?v=22"></script>
+  <script src="/assets/js/home-motion.js?v=1" defer></script>
+  <script src="/assets/js/home-carousel.js?v=1" defer></script>
   <script src="/assets/js/nav-menu.js" defer></script>
 </body>
 </html>

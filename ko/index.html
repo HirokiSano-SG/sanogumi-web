@@ -25,6 +25,7 @@
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/events.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v=3">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4">
   <link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/">
   <link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/">
@@ -98,18 +99,58 @@
           <li><a href="/ko/contact/">문의</a></li>
         </ul>
       </div>
-      <figure class="hero-visual">
-        <img src="/assets/works/yumemiru-sakura-ko.png" alt="꿈꾸는 사쿠라의 졸업식" width="1232" height="706" fetchpriority="high" decoding="async">
-      </figure>
+      <div class="hero-carousel" data-carousel role="region" aria-label="주요 페이지">
+        <ul class="hero-slides" id="hero-slides">
+          <li class="hero-slide is-active" id="hero-slide-1">
+            <a class="hero-slide-link" href="/en/works/yumemiru-sakura-steam/">
+              <div class="hero-slide-visual">
+                <img src="/assets/works/yumemiru-sakura-ko.png" alt="꿈꾸는 사쿠라의 졸업식" width="1232" height="706" fetchpriority="high" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">작품</p>
+                <p class="hero-slide-title">꿈꾸는 사쿠라의 졸업식</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-2">
+            <a class="hero-slide-link" href="/en/publishing/ironwake/">
+              <div class="hero-slide-visual">
+                <img src="/assets/og/publishing/ironwake.jpg" alt="IRONWAKE" width="1200" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">퍼블리싱</p>
+                <p class="hero-slide-title">IRONWAKE</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-4">
+            <a class="hero-slide-link" href="/en/publishing/">
+              <div class="hero-slide-visual hero-slide-paper hero-slide-paper--ink">
+                <img class="hero-paper-mark" src="/assets/logo/s-logo-mark.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+                <div class="hero-paper-text">
+                  <p class="hero-paper-lead">개인・소규모 팀의 게임을 Steam 등에 출시하는 퍼블리싱을 맡습니다.</p>
+                  <p class="hero-paper-sub">작품마다 외부 파트너로서 함께합니다.</p>
+                </div>
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">퍼블리싱</p>
+                <p class="hero-slide-title">퍼블리싱 상담</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="hero-carousel-controls">
+          <button type="button" class="hero-carousel-button hero-carousel-prev" aria-controls="hero-slides" aria-label="이전 슬라이드"></button>
+          <div class="hero-dots">
+            <button type="button" class="hero-dot" aria-controls="hero-slide-1" aria-label="꿈꾸는 사쿠라의 졸업식" aria-current="true"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-2" aria-label="IRONWAKE"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-4" aria-label="퍼블리싱 상담"></button>
+          </div>
+          <button type="button" class="hero-carousel-button hero-carousel-next" aria-controls="hero-slides" aria-label="다음 슬라이드"></button>
+          <button type="button" class="hero-carousel-button hero-carousel-toggle" aria-controls="hero-slides" aria-label="자동으로 넘기기" aria-pressed="true"></button>
+        </div>
+      </div>
     </section>
-
-    <section id="company">
-      <h2>회사</h2>
-      <p>株式会社佐野組（K.K. Sano-Gumi）는 게임과 디지털 콘텐츠의 기획・개발・퍼블리싱을 하는 회사입니다. 공개 중인 작품과 준비 중인 작품은 작품 페이지에서 소개하고 있습니다.</p>
-      <p>퍼블리셔를 찾고 계신 크리에이터는 <a href="/en/publishing/">퍼블리싱 상담</a>(영어) 페이지를 참고해 주세요.</p>
-      <p class="more"><a href="/ko/company/">회사 개요 자세히 보기</a>　<a href="/ko/contact/">문의하기</a></p>
-    </section>
-
 
     <section id="topics" aria-labelledby="topics-heading">
       <h2 id="topics-heading">소식</h2>
@@ -167,28 +208,68 @@
       <p class="topics-more more"><a href="/news/">소식 목록</a> <a href="/events/">이벤트 출전</a></p>
     </section>
 
-    <section id="culture">
-      <h2>사풍</h2>
-      <ol class="slogans">
-        <li>급할수록 돌아가라</li>
-        <li>쉬운 길로 흐르지 않는다</li>
-        <li>백문이 불여일견</li>
-        <li>실패의 경험이 다음 이정표</li>
-        <li>어려움은 나누어 풀어라</li>
-      </ol>
+    <section id="works" aria-labelledby="works-heading">
+      <h2 id="works-heading">작품</h2>
+      <div class="workcards" data-workcards>
+        <!-- i18n:begin workcards -->
+        <ul class="workcards-list">
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/en/works/yumemiru-sakura-steam/">
+              <span class="workcards-visual"><img src="/assets/works/yumemiru-sakura-ko.png" alt="" width="1232" height="706" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">꿈꾸는 사쿠라의 졸업식</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/ko/works/ganbare-aibou/">
+              <span class="workcards-visual"><img src="/assets/creators/goodluck.webp" alt="" width="1280" height="705" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">힘내라파트너</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/primary-bloom/">
+              <span class="workcards-visual"><img src="/assets/works/primary-bloom.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">Primary Bloom</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/pazuholo/">
+              <span class="workcards-visual"><img src="/assets/works/pazuholo.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">ぱずホロ</span>
+            </a>
+          </li>
+        </ul>
+        <!-- i18n:end workcards -->
+      </div>
+      <p class="more workcards-more"><a href="/en/works/">작품 목록</a>(영어)</p>
     </section>
 
-    <section id="works">
-      <h2>작품</h2>
-      <noscript><p class="works-status">작품 목록은 works.json을 읽어 표시합니다. JavaScript를 켜거나 works.json을 직접 확인해 주세요.</p></noscript>
-      <div data-prerendered data-works data-works-src="/ko/works.json" data-works-home>
-<!-- seo:begin render --><div class="works-list"><article class="card work-card" id="yumemiru-sakura-steam"><figure class="work-visual"><img src="/assets/works/yumemiru-sakura-ko.png" alt="꿈꾸는 사쿠라의 졸업식" width="1232" height="706" loading="lazy"></figure><h3 class="work-title"><a href="/en/works/yumemiru-sakura-steam/">꿈꾸는 사쿠라의 졸업식</a></h3><p class="work-alias">ゆめサクラ</p><p class="work-title-en">Dreamy Sakura&#x27;s Graduation Ceremony</p><p class="work-blurb">반복될 때마다 무너져 가는 졸업식.</p><dl class="work-meta"><dt>장르</dt><dd>호러 노벨 게임</dd></dl><div class="work-edition"><p class="work-edition-label">상용 버전</p><dl class="work-meta"><dt>가격</dt><dd>₩ 5,450</dd><dt>지원 플랫폼</dt><dd>Steam (Windows / Mac / Linux)</dd></dl><ul class="work-links work-actions"><li><a href="https://store.steampowered.com/app/5292500/" target="_blank" rel="noopener noreferrer">Steam</a></li><li><a href="https://x.com/yumesakurakarma" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="ganbare-aibou"><figure class="work-visual"><img src="/assets/creators/goodluck.webp" alt="힘내라파트너" width="1280" height="705" loading="lazy"></figure><h3 class="work-title"><a href="/ko/works/ganbare-aibou/">힘내라파트너</a></h3><p class="work-title-en">Don&#x27;t Give Up, Pal</p><p class="work-blurb">죽지 않도록. 부서지지 않도록. 조금이라도 더 오래 살 수 있도록. 나는 그녀의 등을 떠민다.</p><dl class="work-meta"><dt>장르</dt><dd>개조와 출격을 반복하는 전투 시뮬레이션</dd></dl><div class="work-edition"><p class="work-edition-label">정식 버전(2027년 발매 예정)</p></div><div class="work-edition"><p class="work-edition-label">게임잼 버전(Unity 1주일 게임잼 주제 「あい」)</p><dl class="work-meta"><dt>가격</dt><dd>무료</dd><dt>지원 플랫폼</dt><dd>브라우저(unityroom)</dd></dl><ul class="work-links work-actions"><li><a href="https://unityroom.com/games/goodluck" target="_blank" rel="noopener noreferrer">unityroom에서 플레이(게임잼 버전)</a></li></ul></div></article><article class="card work-card" id="primary-bloom"><figure class="work-visual"><img src="/assets/works/primary-bloom.webp" alt="Primary Bloom" width="1920" height="1080" loading="lazy"></figure><h3 class="work-title"><a href="/works/primary-bloom/">Primary Bloom</a></h3><p class="work-title-en">Primary Bloom</p><p class="work-blurb">고도의 AI 기술 발전으로 크게 달라진 세계. 주인공 자니아는 단 한 사람, 사람의 손으로 만들어진 식물들을 되찾기 위해 연구를 이어 갑니다. 방에서 식물을 키우고, 피어난 꽃을 SNS로 세상에 퍼뜨리는 도트 그래픽・횡스크롤 SF×가든 시뮬레이션입니다.</p><dl class="work-meta"><dt>장르</dt><dd>도트 그래픽・횡스크롤 SF×가든 시뮬레이션</dd></dl><div class="work-edition"><p class="work-edition-label">정식 버전(2027년 발매 예정)</p><dl class="work-meta"><dt>지원 플랫폼</dt><dd>Steam (Windows / Mac / Linux)</dd></dl><ul class="work-links work-actions"><li><a href="https://x.com/Primary_Bloom" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="pazuholo"><figure class="work-visual"><img src="/assets/works/pazuholo.webp" alt="ぱずホロ" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/works/pazuholo/">ぱずホロ</a></h3><p class="work-blurb">『ぱずホロ』는 비공식 2차 창작 작품입니다.</p><dl class="work-meta"><dt>장르</dt><dd>세 가지 조작 모드가 전환되는 캐주얼 퍼즐</dd></dl><div class="work-edition"><p class="work-edition-label">개발 중・비공식 2차 창작(hololive production)</p></div></article><article class="card work-card" id="praefatio-conii"><figure class="work-visual"><img src="/assets/works/praefatio-conii-placeholder.webp" alt="Praefatio CoNii (이미지 준비 중)" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/en/works/praefatio-conii/">Praefatio CoNii</a></h3><p class="work-alias">プラコニ</p><p class="work-title-en">Praefatio CoNii</p><dl class="work-meta"><dt>장르</dt><dd>다운폴른 판타지 × 거점 출발 어드벤처</dd></dl><div class="work-edition"><p class="work-edition-label">상용 버전</p><dl class="work-meta"><dt>가격</dt><dd>980엔+세금(예정 가격)</dd><dt>지원 플랫폼</dt><dd>PC (Steam) / iOS / Android 등</dd></dl></div><ul class="work-links work-actions"><li><a href="https://praconii.sanogumi.biz" target="_blank" rel="noopener noreferrer">HP</a></li><li><a href="https://x.com/praconii" target="_blank" rel="noopener noreferrer">X</a></li></ul></article></div><!-- seo:end render --></div>
-      <p class="more"><a href="/en/works/">작품 목록</a>(영어)</p>
-    </section>
-
-    <section id="overview">
-      <h2>회사 개요</h2>
-      <p>오사카시 기타구에 본점을 둔 주식회사입니다. 상호, 대표자, 자본금, 설립일, 공고 방법 등은 <a href="/ko/company/">회사 개요</a>에서 보실 수 있습니다.</p>
+    <section id="culture" class="culture" aria-labelledby="culture-heading">
+      <h2 id="culture-heading">사풍</h2>
+      <div class="culture-board">
+        <svg class="culture-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="culture-draw" maskUnits="userSpaceOnUse" x="0" y="-20" width="1000" height="160"><rect class="culture-mask" x="0" y="-20" width="1000" height="160" fill="#fff"/></mask></defs><path mask="url(#culture-draw)" d="M0 60 C 60 60 70 20 100 20 S 140 100 200 100 S 260 20 300 20 S 340 100 400 100 S 460 60 500 60 S 560 20 600 20 S 640 100 700 100 S 760 20 800 20 S 860 100 900 100 S 960 60 1000 60"/></svg>
+        <ol class="slogans culture-steps">
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 20v-8a7 7 0 0 1 7-7h0a7 7 0 0 1 7 7v8"/><path d="M15.5 16.5 19 20l3.5-3.5"/><circle cx="5" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">급할수록 돌아가라</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1"/><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/></svg></span>
+          <p class="culture-text">쉬운 길로 흐르지 않는다</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">백문이 불여일견</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20"/><path d="M8 22h8"/><path d="M4 5h12l3.5 3L16 11H4z"/><path d="M20 13H8l-3.5 3L8 19h12z"/></svg></span>
+          <p class="culture-text">실패의 경험이 다음 이정표</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="2.5" width="8" height="8"/><rect x="13.5" y="2.5" width="8" height="8"/><rect x="2.5" y="13.5" width="8" height="8"/><rect x="13.5" y="13.5" width="8" height="8"/></svg></span>
+          <p class="culture-text">어려움은 나누어 풀어라</p>
+        </li>
+        </ol>
+      </div>
     </section>
 
     <section id="notice" class="ledger" aria-labelledby="notice-title">
@@ -204,7 +285,8 @@
     <p class="foot">© 2026 株式会社佐野組（K.K. Sano-Gumi）</p>
     <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="하단 메뉴"><a href="/ko/#notice">공고</a><a href="/en/privacy/">개인정보 처리방침</a><a href="/en/security/">정보 보안</a></nav><!-- i18n:end footlinks -->
   </main>
-  <script src="/assets/js/works.js?v=22"></script>
+  <script src="/assets/js/home-motion.js?v=1" defer></script>
+  <script src="/assets/js/home-carousel.js?v=1" defer></script>
   <script src="/assets/js/nav-menu.js" defer></script>
 </body>
 </html>

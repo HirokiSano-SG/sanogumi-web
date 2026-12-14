@@ -25,6 +25,7 @@
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/events.css">
+  <link rel="stylesheet" href="/assets/css/home.css?v=3">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4">
   <link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/">
   <link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/">
@@ -99,19 +100,74 @@
           <li><a href="/en/contact/">Contact</a></li>
         </ul>
       </div>
-      <figure class="hero-visual">
-        <img src="/assets/works/yumemiru-sakura-en.png" alt="Dreamy Sakura's Graduation Ceremony" width="1232" height="706" fetchpriority="high" decoding="async">
-      </figure>
+      <div class="hero-carousel" data-carousel role="region" aria-label="Featured pages">
+        <ul class="hero-slides" id="hero-slides">
+          <li class="hero-slide is-active" id="hero-slide-1">
+            <a class="hero-slide-link" href="/en/works/yumemiru-sakura-steam/">
+              <div class="hero-slide-visual">
+                <img src="/assets/works/yumemiru-sakura-en.png" alt="Dreamy Sakura's Graduation Ceremony" width="1232" height="706" fetchpriority="high" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">Works</p>
+                <p class="hero-slide-title">Dreamy Sakura's Graduation Ceremony</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-2">
+            <a class="hero-slide-link" href="/en/publishing/ironwake/">
+              <div class="hero-slide-visual">
+                <img src="/assets/og/publishing/ironwake.jpg" alt="IRONWAKE" width="1200" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">Publishing</p>
+                <p class="hero-slide-title">IRONWAKE</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-3" data-ja-only>
+            <a class="hero-slide-link" href="/en/careers/dev-intern-20260922/">
+              <div class="hero-slide-visual hero-slide-paper">
+                <img class="hero-paper-mark" src="/assets/logo/s-logo-mark.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+                <div class="hero-paper-text">
+                  <p class="hero-paper-lead">We are looking for people to join the development of our own game titles on a revenue-share basis.</p>
+                  <p class="hero-paper-sub">Artists are welcome as well as engineers.</p>
+                </div>
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">Careers</p>
+                <p class="hero-slide-title">Game Development Members Wanted (Revenue Share, Contract for Services)</p>
+              </div>
+            </a>
+          </li>
+          <li class="hero-slide" id="hero-slide-4">
+            <a class="hero-slide-link" href="/en/publishing/">
+              <div class="hero-slide-visual hero-slide-paper hero-slide-paper--ink">
+                <img class="hero-paper-mark" src="/assets/logo/s-logo-mark.svg" alt="" width="240" height="240" loading="lazy" decoding="async">
+                <div class="hero-paper-text">
+                  <p class="hero-paper-lead">We provide publishing for games by individuals and small teams on Steam and other stores.</p>
+                  <p class="hero-paper-sub">We work with you as an external partner on a per-title basis.</p>
+                </div>
+              </div>
+              <div class="hero-slide-caption">
+                <p class="hero-slide-kind">Publishing</p>
+                <p class="hero-slide-title">Publishing Inquiries</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="hero-carousel-controls">
+          <button type="button" class="hero-carousel-button hero-carousel-prev" aria-controls="hero-slides" aria-label="Previous slide"></button>
+          <div class="hero-dots">
+            <button type="button" class="hero-dot" aria-controls="hero-slide-1" aria-label="Dreamy Sakura's Graduation Ceremony" aria-current="true"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-2" aria-label="IRONWAKE"></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-3" aria-label="Game Development Members Wanted (Revenue Share, Contract for Services)" data-ja-only></button>
+            <button type="button" class="hero-dot" aria-controls="hero-slide-4" aria-label="Publishing Inquiries"></button>
+          </div>
+          <button type="button" class="hero-carousel-button hero-carousel-next" aria-controls="hero-slides" aria-label="Next slide"></button>
+          <button type="button" class="hero-carousel-button hero-carousel-toggle" aria-controls="hero-slides" aria-label="Rotate slides automatically" aria-pressed="true"></button>
+        </div>
+      </div>
     </section>
-
-    <section id="company">
-      <h2>Company</h2>
-      <p>K.K. Sano-Gumi is a company that plans, develops, and publishes games and digital content. Released and upcoming titles are listed on the Works page.</p>
-      <p>Creators looking for a publisher, please see <a href="/en/publishing/">Publishing Inquiries</a>.</p>
-      <p>We are <a href="/en/careers/dev-intern-20260922/">looking for people</a> to join the development of our own games on a revenue-share basis.</p>
-      <p class="more"><a href="/en/company/">Company overview</a>　<a href="/en/contact/">Contact us</a></p>
-    </section>
-
 
     <section id="topics" aria-labelledby="topics-heading">
       <h2 id="topics-heading">News (Japanese)</h2>
@@ -169,28 +225,68 @@
       <p class="topics-more more"><a href="/news/">All news</a> <a href="/events/">Events</a></p>
     </section>
 
-    <section id="culture">
-      <h2>Our Culture</h2>
-      <ol class="slogans">
-        <li>More haste, less speed</li>
-        <li>Don't take the easy way down</li>
-        <li>Seeing is believing</li>
-        <li>Failure is the signpost to the next path</li>
-        <li>Divide the difficulty</li>
-      </ol>
+    <section id="works" aria-labelledby="works-heading">
+      <h2 id="works-heading">Works</h2>
+      <div class="workcards" data-workcards>
+        <!-- i18n:begin workcards -->
+        <ul class="workcards-list">
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/en/works/yumemiru-sakura-steam/">
+              <span class="workcards-visual"><img src="/assets/works/yumemiru-sakura-en.png" alt="" width="1232" height="706" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">Dreamy Sakura's Graduation Ceremony</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/en/works/ganbare-aibou/">
+              <span class="workcards-visual"><img src="/assets/creators/goodluck.webp" alt="" width="1280" height="705" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">Don't Give Up, Pal</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/primary-bloom/">
+              <span class="workcards-visual"><img src="/assets/works/primary-bloom.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">Primary Bloom</span>
+            </a>
+          </li>
+          <li class="workcards-item">
+            <a class="card workcards-card" href="/works/pazuholo/">
+              <span class="workcards-visual"><img src="/assets/works/pazuholo.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+              <span class="workcards-title">ぱずホロ</span>
+            </a>
+          </li>
+        </ul>
+        <!-- i18n:end workcards -->
+      </div>
+      <p class="more workcards-more"><a href="/en/works/">All works</a></p>
     </section>
 
-    <section id="works">
-      <h2>Works</h2>
-      <noscript><p class="works-status">The works list is loaded from works.json. Please enable JavaScript, or view works.json directly.</p></noscript>
-      <div data-prerendered data-works data-works-src="/en/works.json" data-works-home>
-<!-- seo:begin render --><div class="works-list"><article class="card work-card" id="yumemiru-sakura-steam"><figure class="work-visual"><img src="/assets/works/yumemiru-sakura-en.png" alt="Dreamy Sakura&#x27;s Graduation Ceremony" width="1232" height="706" loading="lazy"></figure><h3 class="work-title"><a href="/en/works/yumemiru-sakura-steam/">Dreamy Sakura&#x27;s Graduation Ceremony</a></h3><p class="work-alias">Yume-Sakura</p><p class="work-title-en">Dreamy Sakura&#x27;s Graduation Ceremony</p><p class="work-blurb">A graduation ceremony that breaks a little more with every repeat.</p><dl class="work-meta"><dt>Genre</dt><dd>Horror novel game</dd></dl><div class="work-edition"><p class="work-edition-label">Commercial edition</p><dl class="work-meta"><dt>Price</dt><dd>US $4.99</dd><dt>Platforms</dt><dd>Steam (Windows / Mac / Linux)</dd></dl><ul class="work-links work-actions"><li><a href="https://store.steampowered.com/app/5292500/" target="_blank" rel="noopener noreferrer">Steam</a></li><li><a href="https://x.com/yumesakurakarma" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="ganbare-aibou"><figure class="work-visual"><img src="/assets/creators/goodluck.webp" alt="Don&#x27;t Give Up, Pal" width="1280" height="705" loading="lazy"></figure><h3 class="work-title"><a href="/en/works/ganbare-aibou/">Don&#x27;t Give Up, Pal</a></h3><p class="work-title-en">Don&#x27;t Give Up, Pal</p><p class="work-blurb">So she won&#x27;t die. So she won&#x27;t break. So she can live even a little longer. I push her forward.</p><dl class="work-meta"><dt>Genre</dt><dd>Combat simulation of repeated upgrades and sorties</dd></dl><div class="work-edition"><p class="work-edition-label">Full release (planned for 2027)</p></div><div class="work-edition"><p class="work-edition-label">Game jam version (Unity 1-Week Game Jam, theme “あい”)</p><dl class="work-meta"><dt>Price</dt><dd>Free</dd><dt>Platforms</dt><dd>Browser (unityroom)</dd></dl><ul class="work-links work-actions"><li><a href="https://unityroom.com/games/goodluck" target="_blank" rel="noopener noreferrer">Play on unityroom (jam version)</a></li></ul></div></article><article class="card work-card" id="primary-bloom"><figure class="work-visual"><img src="/assets/works/primary-bloom.webp" alt="Primary Bloom" width="1920" height="1080" loading="lazy"></figure><h3 class="work-title"><a href="/works/primary-bloom/">Primary Bloom</a></h3><p class="work-title-en">Primary Bloom</p><p class="work-blurb">A world transformed by the rise of advanced AI. Xania, the only one left, continues her research to bring back plants created by human hands. Grow plants in your room and share the flowers that bloom with the world on social media in this pixel-art, side-scrolling sci-fi gardening simulation.</p><dl class="work-meta"><dt>Genre</dt><dd>A pixel-art, side-scrolling sci-fi gardening simulation</dd></dl><div class="work-edition"><p class="work-edition-label">Full release (planned for 2027)</p><dl class="work-meta"><dt>Platforms</dt><dd>Steam (Windows / Mac / Linux)</dd></dl><ul class="work-links work-actions"><li><a href="https://x.com/Primary_Bloom" target="_blank" rel="noopener noreferrer">X</a></li></ul></div></article><article class="card work-card" id="pazuholo"><figure class="work-visual"><img src="/assets/works/pazuholo.webp" alt="ぱずホロ" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/works/pazuholo/">ぱずホロ</a></h3><p class="work-blurb">“ぱずホロ” is an unofficial fan-made work.</p><dl class="work-meta"><dt>Genre</dt><dd>A casual puzzle game that switches between three control modes</dd></dl><div class="work-edition"><p class="work-edition-label">In development; an unofficial fan-made work (hololive production)</p></div></article><article class="card work-card" id="praefatio-conii"><figure class="work-visual"><img src="/assets/works/praefatio-conii-placeholder.webp" alt="Praefatio CoNii (image coming soon)" width="1280" height="720" loading="lazy"></figure><h3 class="work-title"><a href="/en/works/praefatio-conii/">Praefatio CoNii</a></h3><p class="work-alias">PraCoNi</p><p class="work-title-en">Praefatio CoNii</p><dl class="work-meta"><dt>Genre</dt><dd>Downfallen fantasy × base-departure adventure</dd></dl><div class="work-edition"><p class="work-edition-label">Commercial edition</p><dl class="work-meta"><dt>Price</dt><dd>¥980 + tax (Planned price)</dd><dt>Platforms</dt><dd>PC (Steam) / iOS / Android, and more</dd></dl></div><ul class="work-links work-actions"><li><a href="https://praconii.sanogumi.biz" target="_blank" rel="noopener noreferrer">HP</a></li><li><a href="https://x.com/praconii" target="_blank" rel="noopener noreferrer">X</a></li></ul></article></div><!-- seo:end render --></div>
-      <p class="more"><a href="/en/works/">All works</a></p>
-    </section>
-
-    <section id="overview">
-      <h2>Company Overview</h2>
-      <p>A stock company (kabushiki kaisha) headquartered in Kita-ku, Osaka. Our company name, representative, capital, date of establishment, method of public notice, and other details are listed on the <a href="/en/company/">Company Overview</a> page.</p>
+    <section id="culture" class="culture" aria-labelledby="culture-heading">
+      <h2 id="culture-heading">Our Culture</h2>
+      <div class="culture-board">
+        <svg class="culture-path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><mask id="culture-draw" maskUnits="userSpaceOnUse" x="0" y="-20" width="1000" height="160"><rect class="culture-mask" x="0" y="-20" width="1000" height="160" fill="#fff"/></mask></defs><path mask="url(#culture-draw)" d="M0 60 C 60 60 70 20 100 20 S 140 100 200 100 S 260 20 300 20 S 340 100 400 100 S 460 60 500 60 S 560 20 600 20 S 640 100 700 100 S 760 20 800 20 S 860 100 900 100 S 960 60 1000 60"/></svg>
+        <ol class="slogans culture-steps">
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 20v-8a7 7 0 0 1 7-7h0a7 7 0 0 1 7 7v8"/><path d="M15.5 16.5 19 20l3.5-3.5"/><circle cx="5" cy="20" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">More haste, less speed</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.6 5-1"/><path d="M12 15V3"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/></svg></span>
+          <p class="culture-text">Don't take the easy way down</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <p class="culture-text">Seeing is believing</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20"/><path d="M8 22h8"/><path d="M4 5h12l3.5 3L16 11H4z"/><path d="M20 13H8l-3.5 3L8 19h12z"/></svg></span>
+          <p class="culture-text">Failure is the signpost to the next path</p>
+        </li>
+        <li class="culture-step">
+          <span class="culture-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="2.5" width="8" height="8"/><rect x="13.5" y="2.5" width="8" height="8"/><rect x="2.5" y="13.5" width="8" height="8"/><rect x="13.5" y="13.5" width="8" height="8"/></svg></span>
+          <p class="culture-text">Divide the difficulty</p>
+        </li>
+        </ol>
+      </div>
     </section>
 
     <section id="notice" class="ledger" aria-labelledby="notice-title">
@@ -206,7 +302,8 @@
     <p class="foot">© 2026 K.K. Sano-Gumi</p>
     <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="Footer"><a href="/en/#notice">Public Notices</a><a href="/en/privacy/">Privacy</a><a href="/en/security/">Information Security</a></nav><!-- i18n:end footlinks -->
   </main>
-  <script src="/assets/js/works.js?v=22"></script>
+  <script src="/assets/js/home-motion.js?v=1" defer></script>
+  <script src="/assets/js/home-carousel.js?v=1" defer></script>
   <script src="/assets/js/nav-menu.js" defer></script>
 </body>
 </html>

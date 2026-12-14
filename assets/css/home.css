@@ -1,0 +1,481 @@
+/* トップページだけの見た目。切り替わるバナー（.hero-carousel）、作品のサムネ（.workcards）、社風（.culture）。
+   動きは site.css の決まり（300ms 以内、動きを減らす設定では透明度だけ）に合わせる */
+
+/* ---- ヒーロー：左に見出し、右に切り替わるバナー ---- */
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+.hero-carousel { position: relative; min-width: 0; }
+.hero-slides {
+  display: grid;
+  touch-action: pan-y;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-slide { grid-area: 1 / 1; margin: 0; min-width: 0; }
+/* JS が動かないときは1枚目だけを見せる（リンクはそのまま効く） */
+.hero-carousel:not(.is-ready) .hero-slide:not(:first-child) { display: none; }
+.hero-carousel:not(.is-ready) .hero-carousel-controls { display: none; }
+.hero-carousel.is-ready .hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms var(--ease), visibility 0s linear 300ms;
+}
+.hero-carousel.is-ready .hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms var(--ease), visibility 0s linear 0s;
+}
+.hero-slide-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  background: var(--paper);
+  border: var(--border-soft);
+  container-type: inline-size; /* 紙のスライドの字と余白は、バナーの幅（cqi）で決める */
+  transition: border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out);
+}
+.hero-slide-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-slide-link:hover { border-color: var(--ink); box-shadow: var(--shadow-lift); }
+  .hero-slide-link:hover .hero-slide-visual img:not(.hero-paper-mark) { scale: 1.015; }
+}
+.hero-slide-visual {
+  position: relative;
+  aspect-ratio: 40 / 21;
+  overflow: hidden;
+  background: #111;
+}
+.hero-slide-visual > img:not(.hero-paper-mark) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 300ms var(--ease-out);
+}
+.hero-slide-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border-top: var(--border-soft);
+  min-height: 3.5rem;
+}
+.hero-slide-caption::after {
+  content: "→" / "";
+  margin-left: auto;
+  flex: none;
+  color: var(--seal);
+  font-weight: 600;
+  transition: translate var(--dur-lift) var(--ease-out);
+}
+.hero-slide-link:hover .hero-slide-caption::after,
+.hero-slide-link:focus-visible .hero-slide-caption::after { translate: 4px 0; }
+.hero-slide-kind {
+  flex: none;
+  margin: 0;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  background: var(--seal);
+}
+.hero-slide-title {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+html:lang(ja) .hero-slide-title { word-break: auto-phrase; }
+
+/* 素材の無いスライドは、紙の地・方眼・朱の帯と社章で組む（topics サムネと同じ考え方） */
+.hero-slide-paper {
+  display: flex;
+  align-items: center;
+  gap: 5cqi;
+  padding: 0 7cqi 0 9cqi;
+  color: var(--ink);
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 4cqi 4cqi;
+}
+.hero-slide-paper::before {
+  content: "";
+  position: absolute;
+  left: 4.5cqi;
+  top: 12%;
+  bottom: 12%;
+  width: 0.9cqi;
+  background: var(--seal);
+}
+.hero-paper-text { flex: 1; min-width: 0; order: 1; }
+.hero-paper-mark {
+  order: 2;
+  flex: none;
+  width: 27cqi;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 2.5cqi;
+  background: var(--paper);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1.2cqi 3cqi -1.5cqi rgba(0, 0, 0, 0.25);
+  rotate: -4deg;
+}
+.hero-paper-lead {
+  margin: 0 0 2.4cqi;
+  font-family: var(--font-serif);
+  font-size: max(0.95rem, 3.9cqi);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+html:lang(ja) .hero-paper-lead { word-break: auto-phrase; text-wrap: balance; }
+.hero-paper-sub {
+  margin: 0;
+  font-size: max(0.75rem, 2.5cqi);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.hero-slide-paper--ink {
+  color: var(--paper);
+  background-color: #141414;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+.hero-slide-paper--ink .hero-paper-sub { color: #c9c9c9; }
+.hero-slide-paper--ink .hero-paper-mark { rotate: 4deg; border-color: transparent; }
+
+/* 送りのボタン（JS が動くときだけ出す） */
+.hero-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.6rem;
+}
+.hero-carousel-button {
+  position: relative;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: var(--border-soft);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur-color) var(--ease), background-color var(--dur-color) var(--ease), scale var(--dur-press) var(--ease-out);
+}
+.hero-carousel-button:hover { border-color: var(--ink); }
+.hero-carousel-button:active { scale: var(--press-scale); }
+.hero-carousel-button:focus-visible, .hero-dot:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hero-carousel-prev::before, .hero-carousel-next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+.hero-carousel-prev::before { rotate: -135deg; translate: 2px 0; }
+.hero-carousel-next::before { rotate: 45deg; translate: -2px 0; }
+.hero-carousel-toggle { margin-left: auto; }
+/* 自動で切り替えているあいだは「一時停止」の形、止めているあいだは「再生」の形 */
+.hero-carousel-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 10px;
+  height: 12px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+.hero-carousel-toggle[aria-pressed="false"]::before {
+  width: 0;
+  height: 0;
+  border-left: 11px solid currentColor;
+  border-right: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  translate: 2px 0;
+}
+.hero-dots { display: flex; align-items: center; }
+.hero-dot {
+  position: relative;
+  width: 36px;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero-dot::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--radius-pill);
+  background: var(--rule);
+  transition: background-color var(--dur-color) var(--ease);
+}
+.hero-dot:hover::before { background: var(--muted); }
+.hero-dot[aria-current="true"]::before { background: var(--ink); }
+/* 自動で切り替えているあいだ、いまのスライドの帯に残り時間を朱で伸ばす */
+.hero-dot::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: var(--seal);
+}
+.hero-carousel.is-running .hero-dot[aria-current="true"]::after {
+  animation: hero-dot-fill var(--hero-delay, 6000ms) linear forwards;
+}
+@keyframes hero-dot-fill { from { width: 0; } to { width: calc(100% - 12px); } }
+
+/* ---- 作品：サムネと題名だけ。詳しくは作品ページと作品一覧で ---- */
+.workcards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 40rem) {
+  .workcards-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (min-width: 64rem) {
+  .workcards-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+}
+.workcards-item { margin: 0; min-width: 0; }
+.card.workcards-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.card.workcards-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .card.workcards-card:hover { border-color: var(--ink); box-shadow: var(--shadow-lift); }
+  .card.workcards-card:hover .workcards-title { color: var(--seal); }
+}
+.workcards-visual {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f3f3f3;
+  border-bottom: var(--border-soft);
+}
+.workcards-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.workcards-title {
+  display: block;
+  padding: 0.65rem 0.8rem 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-color) var(--ease);
+}
+html:lang(ja) .workcards-title { word-break: auto-phrase; }
+
+/* ---- 社風：五つの言葉を、回り道の線でつないだ短冊にする ---- */
+.culture-board {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 3vw, 2.5rem);
+  background-color: #fbf8f1;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: var(--border-soft);
+  overflow: hidden;
+}
+.culture-path {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(clamp(1.5rem, 3vw, 2.75rem) + 6px);
+  width: 100%;
+  height: 72px;
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+.culture-path path { vector-effect: non-scaling-stroke; }
+.culture-steps {
+  position: relative;
+  counter-reset: culture;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.culture-step {
+  counter-increment: culture;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0 0 clamp(1rem, 2vw, 1.75rem);
+  min-width: 0;
+  background: var(--paper);
+  border: var(--border-soft);
+  border-top: 3px solid var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 24px -14px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--dur-color) var(--ease), translate var(--dur-lift) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out);
+}
+.culture-step:nth-child(even) { margin-top: clamp(1rem, 3vw, 2.5rem); }
+@media (hover: hover) and (pointer: fine) {
+  .culture-step:hover { border-top-color: var(--seal); translate: 0 -4px; box-shadow: var(--shadow-lift); }
+  .culture-step:hover .culture-icon { color: var(--seal); }
+}
+/* 番号は朱の判（CSS の counter。文には入れない） */
+.culture-step::before {
+  content: counter(culture, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: -1.4rem;
+  border-radius: 50%;
+  background: var(--seal);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 4px #fbf8f1;
+}
+.culture-icon { display: block; color: var(--ink); transition: color var(--dur-color) var(--ease); }
+.culture-icon svg { display: block; width: clamp(28px, 3vw, 44px); height: auto; }
+.culture-text {
+  margin: 0;
+  padding: 0 0.75rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-align: center;
+  font-size: clamp(1rem, 0.8rem + 0.6vw, 1.35rem);
+  line-height: 1.45;
+}
+/* 日本語は縦書きの短冊にする */
+html:lang(ja) .culture-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: clamp(1.1rem, 0.7rem + 1.5vw, 2.4rem);
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  min-height: 9.5em;
+  padding: 0;
+}
+
+@media (max-width: 40rem) {
+  .culture-path { display: none; }
+  html:not(:lang(ja)) .culture-steps { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  html:not(:lang(ja)) .culture-step { flex-direction: row; justify-content: flex-start; padding: 0.9rem 1rem; gap: 0.9rem; margin-top: 0; }
+  html:not(:lang(ja)) .culture-step::before { margin-top: 0; flex: none; }
+  html:not(:lang(ja)) .culture-text { text-align: left; padding: 0; }
+  html:lang(ja) .culture-steps { gap: 0.4rem; }
+  html:lang(ja) .culture-step { gap: 0.6rem; }
+  html:lang(ja) .culture-step::before { width: 2rem; height: 2rem; margin-top: -1rem; font-size: 0.75rem; }
+  html:lang(ja) .culture-text { font-size: 1.15rem; letter-spacing: 0.1em; min-height: 0; }
+  .culture-step:nth-child(even) { margin-top: 0; }
+  html:lang(ja) .culture-step:nth-child(even) { margin-top: 1.25rem; }
+}
+
+/* ---- おもちゃの動き（#252 の追加）----
+   動かすのは transform（translate・rotate・scale）と opacity だけ。
+   スクロールで出す動き（.reveal）は home-motion.js が .motion を付けたときだけ隠すので、JS が動かないときは最初から全部見える。
+   動きを減らす設定のときは、ここは丸ごと効かない（JS も .motion を付けない）。
+   出てくる動きと判の弾みだけ 420ms、バナーの絵の寄りは 450ms（site.css の 300ms の例外）。 */
+:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+@media (prefers-reduced-motion: no-preference) {
+  /* スクロールで見えてきたら、少しずつずらして下から出す */
+  .motion .reveal {
+    transition: opacity 420ms var(--ease-out) var(--reveal-delay, 0ms), translate 420ms var(--ease-out) var(--reveal-delay, 0ms), rotate 420ms var(--ease-out) var(--reveal-delay, 0ms);
+  }
+  .motion .reveal:not(.is-in) { opacity: 0; translate: 0 28px; }
+  .motion .culture-step.reveal:not(.is-in) { translate: 0 36px; rotate: -3deg; }
+
+  /* カードは乗せると少し浮いて、カーソルのほうへ傾く（--rx・--ry は home-motion.js）。押すと沈む */
+  .card.topics-card, .card.workcards-card {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+    transition: transform 200ms var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out), opacity 420ms var(--ease-out) var(--reveal-delay, 0ms), translate 420ms var(--ease-out) var(--reveal-delay, 0ms);
+    will-change: transform;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card.topics-card:has(.topics-card-link:hover), .card.workcards-card:hover {
+      --lift: -6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 32px -14px rgba(0, 0, 0, 0.3);
+    }
+  }
+  .card.topics-card:has(.topics-card-link:active), .card.workcards-card:active { scale: 0.97; --lift: -1px; }
+
+  /* バナー：切り替えのときに奥から寄ってくる。乗せると絵が少し寄る。押すと沈む */
+  .hero-carousel.is-ready .hero-slide {
+    scale: 0.965;
+    transition: opacity 300ms var(--ease), scale 300ms var(--ease-out), visibility 0s linear 300ms;
+  }
+  .hero-carousel.is-ready .hero-slide.is-active {
+    scale: 1;
+    transition: opacity 300ms var(--ease), scale 300ms var(--ease-out), visibility 0s linear 0s;
+  }
+  .hero-slide.is-active .hero-slide-visual > img:not(.hero-paper-mark) { animation: hero-settle 450ms var(--ease-out) both; }
+  .hero-slide.is-active .hero-paper-mark { animation: hero-mark-in 420ms var(--spring) 60ms both; }
+  .hero-slide.is-active .hero-paper-text { animation: hero-text-in 300ms var(--ease-out) 40ms both; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-slide-link:hover .hero-slide-visual img:not(.hero-paper-mark) { scale: 1.04; }
+    .hero-slide-link:hover .hero-paper-mark { scale: 1.06; }
+  }
+  .hero-paper-mark { transition: scale 300ms var(--spring); }
+  .hero-slide-link { transition: border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out), scale var(--dur-press) var(--ease-out); }
+  .hero-slide-link:active { scale: 0.985; }
+
+  /* 社風：朱の点線はスクロールに合わせて引かれる（--draw は home-motion.js）。判は出てくるときに弾む */
+  .motion .culture-board { --draw: 0; }
+  .motion .culture-step.is-in::before { animation: culture-pop 420ms var(--spring) calc(var(--reveal-delay, 0ms) + 140ms) both; }
+  @media (hover: hover) and (pointer: fine) {
+    .culture-step:hover .culture-icon svg { animation: culture-wiggle 420ms var(--spring); }
+    .culture-step:nth-child(2):hover .culture-icon svg { animation-name: culture-hop; }
+    .culture-step:nth-child(3):hover .culture-icon svg { animation-name: culture-blink; }
+    .culture-step:nth-child(5):hover .culture-icon svg { animation-name: culture-pulse; }
+  }
+}
+.culture-mask { transform-box: fill-box; transform-origin: left center; transform: scaleX(var(--draw, 1)); }
+@keyframes hero-settle { from { scale: 1.06; } to { scale: 1; } }
+@keyframes hero-mark-in { from { opacity: 0; scale: 0.8; rotate: -18deg; } }
+@keyframes hero-text-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes culture-pop { 0% { scale: 0.4; } 60% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes culture-wiggle { 0%, 100% { rotate: 0deg; } 30% { rotate: -14deg; } 65% { rotate: 9deg; } }
+@keyframes culture-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -6px; } 70% { translate: 0 1px; } }
+@keyframes culture-blink { 0%, 100% { scale: 1 1; } 45% { scale: 1 0.15; } }
+@keyframes culture-pulse { 0%, 100% { scale: 1; } 45% { scale: 1.22; } }
