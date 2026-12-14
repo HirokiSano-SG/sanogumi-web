@@ -1,5 +1,5 @@
 /* トップページだけの見た目。切り替わるバナー（.hero-carousel）、作品のサムネ（.workcards）、社風（.culture）。
-   動きは site.css の決まり（300ms 以内、動きを減らす設定では透明度だけ）に合わせる */
+   動きを減らす設定では透明度だけ（site.css）。スクロールで入る動きだけは、オーナーの指示で 300ms より長い（下の「おもちゃの動き」） */
 
 /* ---- ヒーロー：左に見出し、右に切り替わるバナー ---- */
 @media (min-width: 52rem) {
@@ -412,26 +412,143 @@ html:lang(ja) .culture-text {
   html:lang(ja) .culture-step:nth-child(even) { margin-top: 1.25rem; }
 }
 
-/* ---- おもちゃの動き（#252 の追加）----
-   動かすのは transform（translate・rotate・scale）と opacity だけ。
+/* ---- おもちゃの動き（序破急）----
+   動かすのは transform（translate・rotate・scale）と opacity、社風の枠の clip-path だけ。
    スクロールで出す動き（.reveal）は home-motion.js が .motion を付けたときだけ隠すので、JS が動かないときは最初から全部見える。
+   セクションごとに三段で入る。
+     序：見出しが入り、下線が伸びる。社風は枠が開く。
+     破：少し間を置いて、カードや短冊がずれながら入る。向き・傾き・遅れはカードごとに少しずつ違う（並び順から決まる値で、毎回同じ）。
+     急：あとのものほど間隔を詰めて、最後はすっと決まる。
+   画面から完全に出たら隠し直し（そのときは動かさずに一瞬で戻す）、また入ったら入ってきた向きから出る。--from は 1 が下から、-1 が上から。
    動きを減らす設定のときは、ここは丸ごと効かない（JS も .motion を付けない）。
-   出てくる動きと判の弾みだけ 420ms、バナーの絵の寄りは 450ms（site.css の 300ms の例外）。 */
-:root { --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+   入る動きは 1〜1.7 秒。オーナーの指示で site.css の「300ms 以内」から外している。
+   乗せたときの傾きと押したときの沈みは、反応が遅く感じないように短いまま。
+   調整は下の :root の数字だけ変えればよい（JS も同じ値を読む）。 */
+:root {
+  /* カーブ（名前付き） */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1); /* 減速して止まる */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* もっと強く減速して、ふわっと止まる */
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1); /* 少し行きすぎて戻る */
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1); /* ゆっくり出て、ゆっくり止まる */
+  --ease-spring: var(--ease-out-back); /* ばね。linear() が使えるブラウザでは下の @supports で本物のばねに差し替える */
+  --spring: var(--ease-out-back); /* 乗せたときの小さな弾み（社章・アイコン） */
+
+  /* 序：見出し・下線・枠 */
+  --block-dur: 1000ms; /* 見出しが入る時間、社風の枠が開く時間 */
+  --block-ease: var(--ease-in-out-cubic); /* 見出しと枠のカーブ */
+  --block-shift: 20px; /* 見出しが動く距離 */
+  --rule-dur: 1100ms; /* 見出しの赤い下線が伸びる時間 */
+  --rule-delay: 250ms; /* 見出しが入り始めてから、下線と枠が動き始めるまで */
+  --act-gap: 550ms; /* 序から破までの間（見出しが入り始めてから、カードや短冊が入り始めるまで） */
+
+  /* 破：カード（お知らせ・作品） */
+  --card-dur: 1300ms; /* カード1枚が入る時間 */
+  --card-ease: var(--ease-out-quint); /* カードのカーブ */
+  --card-shift: 64px; /* カードが縦に動く距離 */
+  --card-drift: 22px; /* カードを横に散らす最大の幅（カードごとに向きと大きさが違う） */
+  --card-tilt: 3deg; /* カードの傾きの最大 */
+  --card-stagger: 220ms; /* カード1枚目と2枚目の間隔 */
+
+  /* 破：短冊（社風） */
+  --strip-dur: 1700ms; /* 短冊1枚が入る時間 */
+  --strip-ease: var(--ease-spring); /* 短冊の動きのカーブ（少し行きすぎて戻る） */
+  --strip-fade-ease: var(--ease-out-quint); /* 短冊が濃くなるカーブ */
+  --strip-shift: 80px; /* 短冊が縦に動く距離 */
+  --strip-drift: 10px; /* 短冊を横に散らす最大の幅 */
+  --strip-tilt: 6deg; /* 短冊の傾きの最大 */
+  --strip-stagger: 280ms; /* 短冊1枚目と2枚目の間隔 */
+
+  /* 急：あとのものほど詰める */
+  --stagger-decay: 0.85; /* 間隔に毎回掛ける数（1 で等間隔、小さいほど早く詰まる） */
+  --jitter: 90ms; /* カードや短冊ごとの遅れのばらつきの最大 */
+
+  /* 番号の丸（社風） */
+  --badge-dur: 900ms; /* 丸が弾む時間 */
+  --badge-ease: var(--ease-out-back); /* 丸のカーブ（少し大きくなって戻る） */
+  --badge-delay: 650ms; /* 短冊が入り始めてから、丸が弾むまで */
+
+  /* 社風の点線 */
+  --line-dur: 2200ms; /* 破が始まってから点線を引き終えるまで（スクロールの位置より先には引かない） */
+  --line-follow: 160ms; /* スクロールに点線が追いつく時間 */
+
+  /* バナー */
+  --hero-fade: 700ms; /* 切り替えで前の絵が消え、次の絵が出る時間 */
+  --hero-zoom: 1000ms; /* 次の絵が奥から寄ってくる時間 */
+  --hero-settle: 1200ms; /* 絵の拡大が戻る時間 */
+  --hero-mark: 1100ms; /* 社章が回りながら出る時間 */
+  --hero-mark-delay: 200ms; /* 切り替えから社章が出始めるまで */
+  --hero-text: 1000ms; /* バナーの文が出る時間 */
+  --hero-text-delay: 150ms; /* 切り替えから文が出始めるまで */
+  --hero-ease: var(--ease-out-expo); /* バナーのカーブ */
+
+  /* 触ったときの反応（速いまま） */
+  --tilt-dur: 260ms; /* 乗せたときにカードが傾く時間 */
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root { --ease-spring: linear(0, 0.0256, 0.0924, 0.187, 0.2979, 0.4155, 0.5326, 0.6434, 0.7442, 0.8325, 0.9071, 0.9677, 1.0148, 1.0496, 1.0733, 1.0875, 1.094, 1.0942, 1.0898, 1.0821, 1.0723, 1.0614, 1.0502, 1.0393, 1.0292, 1.0202, 1.0124, 1.006, 1.0008, 0.9969, 0.9941, 0.9923, 0.9913, 0.991, 0.9912, 0.9918, 0.9926, 0.9936, 0.9947, 0.9957, 1); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* スクロールで見えてきたら、少しずつずらして下から出す */
+  /* 入る動き。時間とカーブは種類ごとに下で決める */
   .motion .reveal {
-    transition: opacity 420ms var(--ease-out) var(--reveal-delay, 0ms), translate 420ms var(--ease-out) var(--reveal-delay, 0ms), rotate 420ms var(--ease-out) var(--reveal-delay, 0ms);
+    transition:
+      opacity var(--r-dur) var(--r-fade) var(--reveal-delay, 0ms),
+      translate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms),
+      rotate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms);
   }
-  .motion .reveal:not(.is-in) { opacity: 0; translate: 0 28px; }
-  .motion .culture-step.reveal:not(.is-in) { translate: 0 36px; rotate: -3deg; }
+  .motion .reveal-block { --r-dur: var(--block-dur); --r-ease: var(--block-ease); --r-fade: var(--block-ease); }
+  .motion .reveal-card { --r-dur: var(--card-dur); --r-ease: var(--card-ease); --r-fade: var(--card-ease); }
+  .motion .reveal-strip { --r-dur: var(--strip-dur); --r-ease: var(--strip-ease); --r-fade: var(--strip-fade-ease); }
+
+  /* 序：見出しが入り、下線が左から伸びる */
+  .motion .reveal-block:not(.is-in) { opacity: 0; translate: 0 calc(var(--from, 1) * var(--block-shift)); }
+  .motion .reveal-block::after { transform-origin: left center; transition: scale var(--rule-dur) var(--block-ease) calc(var(--reveal-delay, 0ms) + var(--rule-delay)); }
+  .motion .reveal-block:not(.is-in)::after { scale: 0 1; }
+  /* 序：社風の枠が、入ってきた向きから開く。
+     枠そのものを切ると中の短冊が IntersectionObserver から見えなくなるので、地と枠線だけを ::before に移して切る */
+  .motion .reveal-board { background: transparent; border-color: transparent; isolation: isolate; }
+  .motion .reveal-board::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background-color: #fbf8f1;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: var(--border-soft);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--block-dur) var(--block-ease) calc(var(--reveal-delay, 0ms) + var(--rule-delay));
+  }
+  .motion .reveal-board:not(.is-in)::before { clip-path: inset(calc((1 - var(--from, 1)) * 50%) 0 calc((1 + var(--from, 1)) * 50%) 0); }
+
+  /* 破：カードと短冊は、それぞれ少し違う向き・傾きで入る（--vx・--vr は home-motion.js が並び順から決める） */
+  .motion .reveal-card:not(.is-in) {
+    opacity: 0;
+    translate: calc(var(--vx, 0) * var(--card-drift)) calc(var(--from, 1) * var(--card-shift));
+    rotate: calc(var(--vr, 0) * var(--card-tilt));
+  }
+  .motion .reveal-strip:not(.is-in) {
+    opacity: 0;
+    translate: calc(var(--vx, 0) * var(--strip-drift)) calc(var(--from, 1) * var(--strip-shift));
+    rotate: calc(var(--vr, 1) * var(--strip-tilt));
+  }
 
   /* カードは乗せると少し浮いて、カーソルのほうへ傾く（--rx・--ry は home-motion.js）。押すと沈む */
   .card.topics-card, .card.workcards-card {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-    transition: transform 200ms var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out), opacity 420ms var(--ease-out) var(--reveal-delay, 0ms), translate 420ms var(--ease-out) var(--reveal-delay, 0ms);
+    transition: transform var(--tilt-dur) var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out);
     will-change: transform;
   }
+  .motion .card.topics-card.reveal {
+    transition:
+      transform var(--tilt-dur) var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out),
+      opacity var(--r-dur) var(--r-fade) var(--reveal-delay, 0ms), translate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms), rotate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms);
+  }
+  /* 入り終えた短冊は、乗せたときの反応を元の速さに戻す（.is-done は home-motion.js が付ける） */
+  .motion .culture-step.reveal.is-in.is-done { transition: border-color var(--dur-color) var(--ease), translate var(--dur-lift) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out), rotate var(--dur-lift) var(--ease-out); }
+  /* 隠し直すときは画面の外なので、動かさずに一瞬で戻す */
+  .motion .reveal:not(.is-in), .motion .reveal:not(.is-in)::after, .motion .card.topics-card.reveal:not(.is-in) { transition-duration: 0s; transition-delay: 0s; }
   @media (hover: hover) and (pointer: fine) {
     .card.topics-card:has(.topics-card-link:hover), .card.workcards-card:hover {
       --lift: -6px;
@@ -442,29 +559,31 @@ html:lang(ja) .culture-text {
 
   /* バナー：切り替えのときに奥から寄ってくる。乗せると絵が少し寄る。押すと沈む */
   .hero-carousel.is-ready .hero-slide {
-    scale: 0.965;
-    transition: opacity 300ms var(--ease), scale 300ms var(--ease-out), visibility 0s linear 300ms;
+    scale: 0.96;
+    transition: opacity var(--hero-fade) var(--ease), scale var(--hero-zoom) var(--hero-ease), visibility 0s linear var(--hero-fade);
   }
   .hero-carousel.is-ready .hero-slide.is-active {
     scale: 1;
-    transition: opacity 300ms var(--ease), scale 300ms var(--ease-out), visibility 0s linear 0s;
+    transition: opacity var(--hero-fade) var(--ease), scale var(--hero-zoom) var(--hero-ease), visibility 0s linear 0s;
   }
-  .hero-slide.is-active .hero-slide-visual > img:not(.hero-paper-mark) { animation: hero-settle 450ms var(--ease-out) both; }
-  .hero-slide.is-active .hero-paper-mark { animation: hero-mark-in 420ms var(--spring) 60ms both; }
-  .hero-slide.is-active .hero-paper-text { animation: hero-text-in 300ms var(--ease-out) 40ms both; }
+  .hero-slide.is-active .hero-slide-visual > img:not(.hero-paper-mark) { animation: hero-settle var(--hero-settle) var(--hero-ease) both; }
+  .hero-slide.is-active .hero-paper-mark { animation: hero-mark-in var(--hero-mark) var(--ease-out-back) var(--hero-mark-delay) both; }
+  .hero-slide.is-active .hero-paper-text { animation: hero-text-in var(--hero-text) var(--hero-ease) var(--hero-text-delay) both; }
   @media (hover: hover) and (pointer: fine) {
     .hero-slide-link:hover .hero-slide-visual img:not(.hero-paper-mark) { scale: 1.04; }
     .hero-slide-link:hover .hero-paper-mark { scale: 1.06; }
   }
-  .hero-paper-mark { transition: scale 300ms var(--spring); }
+  .hero-paper-mark { transition: scale 400ms var(--spring); }
+  .hero-slide-visual > img:not(.hero-paper-mark) { transition: scale 400ms var(--ease-out); }
   .hero-slide-link { transition: border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out), scale var(--dur-press) var(--ease-out); }
   .hero-slide-link:active { scale: 0.985; }
 
-  /* 社風：朱の点線はスクロールに合わせて引かれる（--draw は home-motion.js）。判は出てくるときに弾む */
-  .motion .culture-board { --draw: 0; }
-  .motion .culture-step.is-in::before { animation: culture-pop 420ms var(--spring) calc(var(--reveal-delay, 0ms) + 140ms) both; }
+  /* 社風：朱の点線は破に合わせて引かれる。スクロールの位置より先には引かず、戻すと巻き戻る（home-motion.js が mask の rect を scaleX で動かす）。
+     番号の丸は、短冊が入ってくるたびに弾む */
+  .motion .culture-mask { transform: scaleX(0); transition: transform var(--line-follow) linear; }
+  .motion .culture-step.is-in::before { animation: culture-pop var(--badge-dur) var(--badge-ease) calc(var(--reveal-delay, 0ms) + var(--badge-delay)) both; }
   @media (hover: hover) and (pointer: fine) {
-    .culture-step:hover .culture-icon svg { animation: culture-wiggle 420ms var(--spring); }
+    .culture-step:hover .culture-icon svg { animation: culture-wiggle 520ms var(--spring); }
     .culture-step:nth-child(2):hover .culture-icon svg { animation-name: culture-hop; }
     .culture-step:nth-child(3):hover .culture-icon svg { animation-name: culture-blink; }
     .culture-step:nth-child(5):hover .culture-icon svg { animation-name: culture-pulse; }
@@ -474,7 +593,7 @@ html:lang(ja) .culture-text {
 @keyframes hero-settle { from { scale: 1.06; } to { scale: 1; } }
 @keyframes hero-mark-in { from { opacity: 0; scale: 0.8; rotate: -18deg; } }
 @keyframes hero-text-in { from { opacity: 0; translate: 0 12px; } }
-@keyframes culture-pop { 0% { scale: 0.4; } 60% { scale: 1.18; } 100% { scale: 1; } }
+@keyframes culture-pop { from { scale: 0; } to { scale: 1; } }
 @keyframes culture-wiggle { 0%, 100% { rotate: 0deg; } 30% { rotate: -14deg; } 65% { rotate: 9deg; } }
 @keyframes culture-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -6px; } 70% { translate: 0 1px; } }
 @keyframes culture-blink { 0%, 100% { scale: 1 1; } 45% { scale: 1 0.15; } }
