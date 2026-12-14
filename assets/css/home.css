@@ -412,6 +412,12 @@ html:lang(ja) .culture-text {
   html:lang(ja) .culture-step:nth-child(even) { margin-top: 1.25rem; }
 }
 
+/* ---- 横にはみ出さない ----
+   出る前のカードは横に散らして傾けてある（--card-drift・--card-tilt）。スマホでは画面の端からはみ出して、ページが横に 4px ほど広がり、横スクロールが効いていた。
+   本文（main）で横だけ切る。clip はスクロールの箱を作らないので、ヘッダーの sticky も縦のスクロールも変わらない。clip を知らない古いブラウザは hidden を使う。
+   main の左右には余白（.wrap の padding）があるので、乗せたときの影は切れない */
+main#main { overflow-x: hidden; overflow-x: clip; }
+
 /* ---- おもちゃの動き（序破急）----
    動かすのは transform（translate・rotate・scale）と opacity、社風の枠の clip-path だけ。
    スクロールで出す動き（.reveal）は home-motion.js が .motion を付けたときだけ隠すので、JS が動かないときは最初から全部見える。
@@ -419,6 +425,7 @@ html:lang(ja) .culture-text {
      序：見出しが入り、下線が伸びる。社風は枠が開く。
      破：少し間を置いて、カードや短冊がずれながら入る。向き・傾き・遅れはカードごとに少しずつ違う（並び順から決まる値で、毎回同じ）。
      急：あとのものほど間隔を詰めて、最後はすっと決まる。
+   1枚ずつ出すのは home-motion.js がタイマーで .is-in を付けて行う（CSS の遅れは使わない）。社風の短冊は並び全体で1回だけ判定する。
    画面から完全に出たら隠し直し（そのときは動かさずに一瞬で戻す）、また入ったら入ってきた向きから出る。--from は 1 が下から、-1 が上から。
    動きを減らす設定のときは、ここは丸ごと効かない（JS も .motion を付けない）。
    入る動きは 1〜1.7 秒。オーナーの指示で site.css の「300ms 以内」から外している。
@@ -463,9 +470,9 @@ html:lang(ja) .culture-text {
   --jitter: 90ms; /* カードや短冊ごとの遅れのばらつきの最大 */
 
   /* 番号の丸（社風） */
-  --badge-dur: 900ms; /* 丸が弾む時間 */
+  --badge-dur: 800ms; /* 丸が弾む時間 */
   --badge-ease: var(--ease-out-back); /* 丸のカーブ（少し大きくなって戻る） */
-  --badge-delay: 650ms; /* 短冊が入り始めてから、丸が弾むまで */
+  --badge-delay: 200ms; /* 短冊が入り始めてから丸が弾むまで（短冊と一緒に出る。短冊より先には出ない） */
 
   /* 社風の点線 */
   --line-dur: 2200ms; /* 破が始まってから点線を引き終えるまで（スクロールの位置より先には引かない） */
@@ -491,9 +498,9 @@ html:lang(ja) .culture-text {
   /* 入る動き。時間とカーブは種類ごとに下で決める */
   .motion .reveal {
     transition:
-      opacity var(--r-dur) var(--r-fade) var(--reveal-delay, 0ms),
-      translate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms),
-      rotate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms);
+      opacity var(--r-dur) var(--r-fade),
+      translate var(--r-dur) var(--r-ease),
+      rotate var(--r-dur) var(--r-ease);
   }
   .motion .reveal-block { --r-dur: var(--block-dur); --r-ease: var(--block-ease); --r-fade: var(--block-ease); }
   .motion .reveal-card { --r-dur: var(--card-dur); --r-ease: var(--card-ease); --r-fade: var(--card-ease); }
@@ -501,7 +508,7 @@ html:lang(ja) .culture-text {
 
   /* 序：見出しが入り、下線が左から伸びる */
   .motion .reveal-block:not(.is-in) { opacity: 0; translate: 0 calc(var(--from, 1) * var(--block-shift)); }
-  .motion .reveal-block::after { transform-origin: left center; transition: scale var(--rule-dur) var(--block-ease) calc(var(--reveal-delay, 0ms) + var(--rule-delay)); }
+  .motion .reveal-block::after { transform-origin: left center; transition: scale var(--rule-dur) var(--block-ease) var(--rule-delay); }
   .motion .reveal-block:not(.is-in)::after { scale: 0 1; }
   /* 序：社風の枠が、入ってきた向きから開く。
      枠そのものを切ると中の短冊が IntersectionObserver から見えなくなるので、地と枠線だけを ::before に移して切る */
@@ -518,7 +525,7 @@ html:lang(ja) .culture-text {
     background-size: 24px 24px;
     border: var(--border-soft);
     clip-path: inset(0 0 0 0);
-    transition: clip-path var(--block-dur) var(--block-ease) calc(var(--reveal-delay, 0ms) + var(--rule-delay));
+    transition: clip-path var(--block-dur) var(--block-ease) var(--rule-delay);
   }
   .motion .reveal-board:not(.is-in)::before { clip-path: inset(calc((1 - var(--from, 1)) * 50%) 0 calc((1 + var(--from, 1)) * 50%) 0); }
 
@@ -543,7 +550,7 @@ html:lang(ja) .culture-text {
   .motion .card.topics-card.reveal {
     transition:
       transform var(--tilt-dur) var(--ease-out), scale var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease), box-shadow var(--dur-lift) var(--ease-out),
-      opacity var(--r-dur) var(--r-fade) var(--reveal-delay, 0ms), translate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms), rotate var(--r-dur) var(--r-ease) var(--reveal-delay, 0ms);
+      opacity var(--r-dur) var(--r-fade), translate var(--r-dur) var(--r-ease), rotate var(--r-dur) var(--r-ease);
   }
   /* 入り終えた短冊は、乗せたときの反応を元の速さに戻す（.is-done は home-motion.js が付ける） */
   .motion .culture-step.reveal.is-in.is-done { transition: border-color var(--dur-color) var(--ease), translate var(--dur-lift) var(--ease-out), box-shadow var(--dur-lift) var(--ease-out), rotate var(--dur-lift) var(--ease-out); }
@@ -581,7 +588,7 @@ html:lang(ja) .culture-text {
   /* 社風：朱の点線は破に合わせて引かれる。スクロールの位置より先には引かず、戻すと巻き戻る（home-motion.js が mask の rect を scaleX で動かす）。
      番号の丸は、短冊が入ってくるたびに弾む */
   .motion .culture-mask { transform: scaleX(0); transition: transform var(--line-follow) linear; }
-  .motion .culture-step.is-in::before { animation: culture-pop var(--badge-dur) var(--badge-ease) calc(var(--reveal-delay, 0ms) + var(--badge-delay)) both; }
+  .motion .culture-step.is-in::before { animation: culture-pop var(--badge-dur) var(--badge-ease) var(--badge-delay) both; }
   @media (hover: hover) and (pointer: fine) {
     .culture-step:hover .culture-icon svg { animation: culture-wiggle 520ms var(--spring); }
     .culture-step:nth-child(2):hover .culture-icon svg { animation-name: culture-hop; }

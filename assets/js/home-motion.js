@@ -1,6 +1,9 @@
 /* トップのおもちゃの動き（序破急）。スクロールで見えてきたものを出し、画面の外に出たら隠し直す（何度でも繰り返す）。
    セクションごとに、序（見出しと下線、社風の枠）→ 破（カードや短冊がずれながら入る）→ 急（あとほど間隔を詰めて決まる）の順に入る。
    上から入ってきたものは上から、下から入ってきたものは下から出る。カードを傾ける。社風の点線を破に合わせて引く。
+   1枚ずつ出すのは、CSS の遅れ（transition-delay）ではなく、この JS がタイマーで1枚ずつ .is-in を付けて行う。
+   社風の短冊は、短冊ごとではなく並び全体で1回だけ判定する（短冊ごとに判定すると、縦にずれた短冊が別々の判定になり、ずらしが崩れていた）。
+   カードは1枚ずつ判定するが、続けて入ってきたものは、進んでいる並びの続きに入れる。
    時間や間隔は home.css の :root の値を読む（数字はそちらだけ変えればよい）。
    動きを減らす設定や IntersectionObserver が無いときは何もしない（中身は最初から全部見えたまま）。
    隠すのは、このファイルが html に .motion を付けてから（home.css）。 */
@@ -28,20 +31,23 @@
     stripStagger: ms("--strip-stagger", 280), // 短冊の最初の間隔
     decay: ms("--stagger-decay", 0.85), // 間隔に毎回掛ける数
     jitter: ms("--jitter", 90), // 遅れのばらつき
-    badgeEnd: ms("--badge-delay", 650) + ms("--badge-dur", 900),
+    badgeEnd: ms("--badge-delay", 200) + ms("--badge-dur", 900),
     lineDur: ms("--line-dur", 2200)
   };
 
   var targets = [];
   var mask = document.querySelector(".culture-mask");
   var board = document.querySelector(".culture-board");
+  var stripList = document.querySelector(".culture-steps");
+  var strips = stripList ? Array.prototype.slice.call(stripList.children) : [];
   var stopped = false;
   var lineStart = Infinity; // 点線を引き始める時刻（破の始まり）
+  var kick = function () {};
 
   function showAll() {
     stopped = true;
     html.classList.remove("motion");
-    targets.forEach(function (el) { el.classList.add("is-in", "is-done"); });
+    targets.forEach(function (el) { clearTimeout(el._showTimer); clearTimeout(el._doneTimer); el.classList.add("is-in", "is-done"); });
     if (mask) mask.style.removeProperty("transform");
   }
   if (media && media.addEventListener) media.addEventListener("change", function () { if (media.matches) showAll(); });
@@ -55,94 +61,114 @@
     return el._kind === "strip" ? Math.max(T.stripDur, T.badgeEnd) : el._kind === "card" ? T.cardDur : T.blockDur + T.ruleDelay;
   }
   function order(a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; }
+  function vh() { return window.innerHeight || document.documentElement.clientHeight || 1; }
 
-  function reveal(el, delay) {
-    delay = Math.round(delay);
-    el.style.setProperty("--reveal-delay", delay + "ms");
-    el.classList.remove("is-done");
-    el.classList.add("is-in");
-    // 入り終えたら遅れを消して .is-done を付ける（乗せたときの反応を遅らせない）
-    clearTimeout(el._revealTimer);
-    el._revealTimer = setTimeout(function () {
-      el.style.removeProperty("--reveal-delay");
-      el.classList.add("is-done");
-    }, delay + durOf(el) + 100);
+  // delay ミリ秒後に .is-in を付ける。入り終えたら .is-done（乗せたときの反応を元の速さに戻す）
+  function show(el, delay) {
+    clearTimeout(el._showTimer);
+    clearTimeout(el._doneTimer);
+    el._pending = true;
+    el._showTimer = setTimeout(function () {
+      el._pending = false;
+      if (stopped) return;
+      el.classList.remove("is-done");
+      el.classList.add("is-in");
+      el._doneTimer = setTimeout(function () { el.classList.add("is-done"); }, durOf(el) + 100);
+    }, Math.max(0, Math.round(delay)));
+  }
+  // 隠し直す（画面の外なので一瞬で）。from は次に入ってくる向き
+  function hide(el, from) {
+    clearTimeout(el._showTimer);
+    clearTimeout(el._doneTimer);
+    el._pending = false;
+    el.style.setProperty("--from", from);
+    el.classList.remove("is-in", "is-done");
+  }
+  function fromOf(r) {
+    if (r.bottom <= 0) return "-1";
+    if (r.top >= vh()) return "1";
+    return "";
+  }
+
+  // 序：見出しや枠を出す
+  function showBlock(el) {
+    if (el.classList.contains("is-in") || el._pending) return;
+    show(el, 0);
+    if (el._kind === "block") el._sec._joAt = performance.now();
+    if (el._kind === "board") { lineStart = performance.now() + T.actGap; kick(); }
+  }
+  // 破と急：items を1枚ずつ出す。序が始まっていればその間を待つ。進んでいる並びがあれば、その続きに入れる
+  function runSequence(sec, items, step) {
+    var now = performance.now();
+    var seq = sec._seq || (sec._seq = { at: 0, k: 0 });
+    var start = now + (sec._joAt ? Math.max(0, T.actGap - (now - sec._joAt)) : 0);
+    if (seq.at > now) start = Math.max(start, seq.at); else seq.k = 0;
+    var first = start;
+    items.forEach(function (el) {
+      show(el, start - now + el._jit);
+      // 急：あとのものほど間隔を詰める
+      start += step * Math.pow(T.decay, seq.k);
+      seq.k += 1;
+    });
+    seq.at = start;
+    return first;
   }
 
   // 出すのは、画面の下 10% より上に 15% 以上入ったとき。隠すのは、画面から完全に出たとき。
   // 出す線と隠す線を離して、境目で出たり消えたりを繰り返さないようにする
+  var SHOW = { rootMargin: "0px 0px -10% 0px", threshold: 0.15 };
   var showIO = new IntersectionObserver(function (entries) {
     if (stopped) return;
-    var now = performance.now();
     var groups = [];
     entries.forEach(function (e) {
       var el = e.target;
-      if (!e.isIntersecting || el.classList.contains("is-in")) return;
+      if (!e.isIntersecting || el.classList.contains("is-in") || el._pending) return;
       if (groups.indexOf(el._sec) < 0) groups.push(el._sec);
       (el._sec._batch = el._sec._batch || []).push(el);
     });
     groups.forEach(function (sec) {
-      var batch = sec._batch; sec._batch = null;
-      var blocks = batch.filter(function (el) { return el._kind === "block" || el._kind === "board"; }).sort(order);
-      var items = batch.filter(function (el) { return el._kind === "card" || el._kind === "strip"; }).sort(order);
-      // 序：見出しはすぐ、枠は下線と同じころ
-      blocks.forEach(function (el) {
-        reveal(el, 0);
-        if (el._kind === "block") sec._joAt = now;
-        if (el._kind === "board") lineStart = now + T.actGap;
-      });
-      if (!items.length) return;
+      var batch = sec._batch.sort(order); sec._batch = null;
+      batch.filter(function (el) { return el._kind !== "card"; }).forEach(showBlock);
+      var cards = batch.filter(function (el) { return el._kind === "card"; });
+      if (!cards.length) return;
       // 上から戻ってきたときは、画面の端に近い下のものから
-      if (items[0].style.getPropertyValue("--from") === "-1") items.reverse();
-      // 破：序が始まっていれば、その間を待つ
-      var base = sec._joAt ? Math.max(0, T.actGap - (now - sec._joAt)) : 0;
-      var step = items[0]._kind === "strip" ? T.stripStagger : T.cardStagger;
-      var acc = 0;
-      items.forEach(function (el, k) {
-        reveal(el, base + acc + el._jit);
-        // 急：あとのものほど間隔を詰める
-        acc += step * Math.pow(T.decay, k);
-      });
-      if (sec === (board && board._sec) && lineStart === Infinity) lineStart = now + base;
-      kick();
+      if (cards[0].style.getPropertyValue("--from") === "-1") cards.reverse();
+      runSequence(sec, cards, T.cardStagger);
     });
-  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+  }, SHOW);
 
   var hideIO = new IntersectionObserver(function (entries) {
     if (stopped) return;
     entries.forEach(function (e) {
       if (e.isIntersecting) return;
       var el = e.target;
-      var r = e.boundingClientRect;
-      var vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
       // 上へ出たら次は上から、下へ出たら次は下から出す
-      if (r.bottom <= 0) el.style.setProperty("--from", "-1");
-      else if (r.top >= vh) el.style.setProperty("--from", "1");
-      else return;
-      clearTimeout(el._revealTimer);
-      el.style.removeProperty("--reveal-delay");
-      el.classList.remove("is-in", "is-done");
+      var from = fromOf(e.boundingClientRect);
+      if (!from) return;
+      hide(el, from);
       if (el._kind === "block") el._sec._joAt = 0;
       if (el._kind === "board") { lineStart = Infinity; kick(); }
     });
   }, { threshold: 0 });
 
   var count = 0;
-  function watch(el, kind) {
+  function prepare(el, kind) {
     var i = count++;
     el._kind = kind;
     el._sec = el.closest("section") || document.body;
     el.classList.add("reveal", "reveal-" + kind);
     if (kind === "card" || kind === "strip") {
-      // 横の向きと傾きは、左右交互を基本に大きさだけ変える。遅れも少しずつ違う
+      // 横の向きと傾きは、左右交互を基本に大きさだけ変える。遅れも少しずつ違う（間隔より小さいので順番は入れ替わらない）
       var side = i % 2 ? 1 : -1;
       el.style.setProperty("--vx", (side * (0.35 + 0.65 * hash(i, 1))).toFixed(2));
       el.style.setProperty("--vr", (-side * (0.45 + 0.55 * hash(i, 2))).toFixed(2));
       el._jit = Math.round(hash(i, 3) * T.jitter);
     }
-    var r = el.getBoundingClientRect();
-    if (r.bottom <= 0) el.style.setProperty("--from", "-1");
+    if (el.getBoundingClientRect().bottom <= 0) el.style.setProperty("--from", "-1");
     targets.push(el);
+  }
+  function watch(el, kind) {
+    prepare(el, kind);
     showIO.observe(el);
     hideIO.observe(el);
   }
@@ -150,11 +176,43 @@
   Array.prototype.forEach.call(document.querySelectorAll("#topics > h2, #works > h2, #culture > h2"), function (el) { watch(el, "block"); });
   if (board) watch(board, "board");
   Array.prototype.forEach.call(document.querySelectorAll(".topics-list > .topics-card, .workcards-list > .workcards-item"), function (el) { watch(el, "card"); });
-  Array.prototype.forEach.call(document.querySelectorAll(".culture-steps > .culture-step"), function (el) { watch(el, "strip"); });
+
+  // 社風の短冊：並び全体で1回だけ判定して、1枚ずつ出す。並び全体が画面から出たら、まとめて隠し直す
+  if (stripList && strips.length) {
+    strips.forEach(function (el) { prepare(el, "strip"); });
+    var sec = strips[0]._sec;
+    var stripsIn = false;
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      if (stopped || !e.isIntersecting || stripsIn) return;
+      stripsIn = true;
+      // 見出しがまだで画面に見えているなら、先に序を始める（判定の届く順に左右されないように）
+      var h2 = sec.querySelector("h2");
+      if (h2 && !h2.classList.contains("is-in") && !h2._pending) {
+        var r = h2.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh()) showBlock(h2);
+      }
+      if (board && !board.classList.contains("is-in") && !board._pending) showBlock(board);
+      var list = strips.slice();
+      if (list[0].style.getPropertyValue("--from") === "-1") list.reverse();
+      sec._seq = null;
+      var first = runSequence(sec, list, T.stripStagger);
+      lineStart = Math.min(lineStart, first);
+      kick();
+    }, SHOW).observe(stripList);
+    new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      if (stopped || e.isIntersecting) return;
+      var from = fromOf(e.boundingClientRect);
+      if (!from) return;
+      stripsIn = false;
+      sec._seq = null;
+      strips.forEach(function (el) { hide(el, from); });
+    }, { threshold: 0 }).observe(stripList);
+  }
 
   // 社風の点線：破の始まりから --line-dur かけて引く。ただしスクロールの位置より先には引かない
   // （ボードの上端が画面の下 85% から 35% まで上がるあいだに引ける範囲が広がる）。戻すと巻き戻る
-  var kick = function () {};
   if (board && mask) {
     var ticking = false, watching = false, last = -1;
     var easeInOutCubic = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -162,14 +220,14 @@
       ticking = false;
       if (stopped) return;
       var now = performance.now();
-      var vh = window.innerHeight || 1;
+      var h = vh();
       var top = board.getBoundingClientRect().top;
-      var scrollP = Math.min(1, Math.max(0, (vh * 0.85 - top) / (vh * 0.5)));
+      var scrollP = Math.min(1, Math.max(0, (h * 0.85 - top) / (h * 0.5)));
       var t = (now - lineStart) / T.lineDur;
       var timeP = t <= 0 || lineStart === Infinity ? 0 : t >= 1 ? 1 : easeInOutCubic(t);
       var p = Math.round(Math.min(scrollP, timeP) * 500) / 500;
       if (p !== last) { last = p; mask.style.transform = "scaleX(" + p + ")"; }
-      // 時間で引いているあいだは毎フレーム見る
+      // 時間で引いているあいだ（引き始める前も含む）は毎フレーム見る
       if (lineStart !== Infinity && t < 1) kick();
     };
     kick = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
