@@ -6,7 +6,7 @@
    X・LINE・Facebook・はてなブックマークはただのリンクなので JS は要らない。
    JS が動かないときは、ここで扱うボタンを出さない（data-share-js-item は hidden のまま）。外部のスクリプトは読まない。 */
 (function () {
-  var box = document.querySelector('.blog-share');
+  var box = document.querySelector('.share');
   if (!box) return;
   var status = box.querySelector('[data-share-status]');
   var timer;
@@ -151,11 +151,11 @@
       var host = load(svc);
       if (!host) return;
       var span = document.createElement('span');
-      span.className = 'blog-share-saved-item';
+      span.className = 'share-saved-item';
       span.appendChild(document.createTextNode(SERVICES[svc].name + '：' + host + ' '));
       var change = document.createElement('button');
       change.type = 'button';
-      change.className = 'blog-share-change';
+      change.className = 'share-change';
       change.textContent = 'サーバーを変更';
       change.setAttribute('aria-label', SERVICES[svc].name + ' のサーバーを変更');
       change.addEventListener('click', function () { openForm(svc); });

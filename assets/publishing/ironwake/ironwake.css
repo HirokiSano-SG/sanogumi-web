@@ -546,10 +546,10 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   .iw-body .site-header:has(.nav-menu[open]) .nav .lang-bar { border-top: 1px solid var(--iw-steel); }
 }
 
-/* ---------- 共有（seo.py の .blog-share。このページの色と書体。blog.css は読まない） ----------
+/* ---------- 共有（seo.py の .share。このページの色と書体。blog.css は読まない） ----------
    アイコンは各社の公式素材のまま。大きさ・余白は blog.css と同じ（48×48、マーク 24px、間隔 12px、
    見出しやクレジットから 36px 以上）。X だけ、暗い地では公式の白版にする（黒版を反転。形は同じ）。 */
-.iw .blog-share {
+.iw .share {
   margin: 2.75rem auto 0;
   padding: 0;
   border: 0;
@@ -558,7 +558,7 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   font-family: var(--iw-sans);
   text-align: center;
 }
-.iw .blog-share-title {
+.iw .share-title {
   margin: 0 0 24px;
   font-family: var(--iw-mono);
   font-size: 0.8rem;
@@ -568,7 +568,7 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   color: var(--iw-phos);
   text-shadow: 0 0 12px rgba(125, 255, 163, 0.35);
 }
-.iw .blog-share-title::after {
+.iw .share-title::after {
   content: "";
   display: block;
   width: 2.5rem;
@@ -576,7 +576,7 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   margin: 0.55rem auto 0;
   background: var(--iw-alarm);
 }
-.iw .blog-share-list {
+.iw .share-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -585,9 +585,9 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   padding: 0;
   list-style: none;
 }
-.iw .blog-share-list li { margin: 0; }
-.iw .blog-share-list li[hidden] { display: none; }
-.iw .blog-share-btn {
+.iw .share-list li { margin: 0; }
+.iw .share-list li[hidden] { display: none; }
+.iw .share-btn {
   appearance: none;
   display: flex;
   align-items: center;
@@ -602,39 +602,39 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   font: inherit;
   cursor: pointer;
 }
-.iw a.blog-share-btn:hover,
-.iw button.blog-share-btn:hover,
-.iw button.blog-share-btn[aria-expanded="true"] {
+.iw a.share-btn:hover,
+.iw button.share-btn:hover,
+.iw button.share-btn[aria-expanded="true"] {
   background: rgba(211, 216, 213, 0.12);
   color: var(--iw-ash);
 }
-.iw button.blog-share-btn:hover .blog-share-icon--copy { color: var(--iw-phos); }
-.iw .blog-share-btn:focus-visible { outline: 2px solid var(--iw-phos); outline-offset: 0; }
-.iw .blog-share-btn:active { transform: scale(var(--press-scale)); }
-.iw .blog-share-icon {
+.iw button.share-btn:hover .share-icon--copy { color: var(--iw-phos); }
+.iw .share-btn:focus-visible { outline: 2px solid var(--iw-phos); outline-offset: 0; }
+.iw .share-btn:active { transform: scale(var(--press-scale)); }
+.iw .share-icon {
   display: block;
   flex: none;
   width: 24px;
   height: 24px;
   max-width: none;
 }
-.iw .blog-share-icon--x {
+.iw .share-icon--x {
   width: 23.47px;
   height: 24px;
   filter: invert(1);
 }
-.iw .blog-share-icon--facebook {
+.iw .share-icon--facebook {
   width: 33.6px;
   height: 33.6px;
   margin: -4.8px;
 }
-.iw .blog-share-icon--misskey {
+.iw .share-icon--misskey {
   width: 30px;
   height: 30px;
   margin: -3px;
 }
-.iw .blog-share-icon--mastodon { width: 22.78px; height: 24px; }
-.iw .blog-share-hatena {
+.iw .share-icon--mastodon { width: 22.78px; height: 24px; }
+.iw .share-hatena {
   position: relative;
   display: flex;
   align-items: center;
@@ -642,15 +642,15 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   width: 48px;
   height: 48px;
 }
-.iw .blog-share-hatena-hit {
+.iw .share-hatena-hit {
   position: absolute;
   inset: 0;
   z-index: 0;
   border-radius: 6px;
 }
-.iw .blog-share-hatena-hit:hover,
-.iw .blog-share-hatena:hover .blog-share-hatena-hit { background: rgba(211, 216, 213, 0.12); }
-.iw .blog-share-hatena .hatena-bookmark-button {
+.iw .share-hatena-hit:hover,
+.iw .share-hatena:hover .share-hatena-hit { background: rgba(211, 216, 213, 0.12); }
+.iw .share-hatena .hatena-bookmark-button {
   position: relative;
   z-index: 1;
   display: flex;
@@ -659,23 +659,23 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   width: 48px;
   height: 48px;
 }
-.iw .blog-share-hatena iframe { position: relative; z-index: 1; display: block; }
-.iw .blog-share-credit {
+.iw .share-hatena iframe { position: relative; z-index: 1; display: block; }
+.iw .share-credit {
   margin: 0.2rem 0 0;
   font-size: 0.72rem;
   line-height: 1.6;
   color: var(--iw-dim);
 }
-.iw .blog-share-credit a { color: var(--iw-dim); }
-.iw .blog-share-credit a:hover { color: var(--iw-phos); }
-.iw .blog-share-status {
+.iw .share-credit a { color: var(--iw-dim); }
+.iw .share-credit a:hover { color: var(--iw-phos); }
+.iw .share-status {
   min-height: 1.4em;
   margin: 0;
   font-family: var(--iw-mono);
   font-size: 0.8rem;
   color: var(--iw-phos);
 }
-.iw .blog-share-link {
+.iw .share-link {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -693,8 +693,8 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   white-space: nowrap;
   cursor: pointer;
 }
-.iw .blog-share-link:hover { background: var(--iw-ash); color: var(--iw-void); border-color: var(--iw-ash); }
-.iw .blog-share-fedi {
+.iw .share-link:hover { background: var(--iw-ash); color: var(--iw-void); border-color: var(--iw-ash); }
+.iw .share-fedi {
   margin: 0.8rem auto 0;
   padding: 0.9rem 1rem;
   border: 1px solid var(--iw-steel);
@@ -702,9 +702,9 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   text-align: left;
   max-width: 28rem;
 }
-.iw .blog-share-fedi[hidden],
-.iw .blog-share-saved[hidden] { display: none; }
-.iw .blog-share-fedi-label {
+.iw .share-fedi[hidden],
+.iw .share-saved[hidden] { display: none; }
+.iw .share-fedi-label {
   display: block;
   margin: 0 0 0.45rem;
   font-family: var(--iw-mono);
@@ -713,8 +713,8 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   letter-spacing: 0.06em;
   color: var(--iw-dim);
 }
-.iw .blog-share-fedi-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.iw .blog-share-fedi-input {
+.iw .share-fedi-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.iw .share-fedi-input {
   flex: 1 1 12rem;
   min-width: 0;
   min-height: 44px;
@@ -726,11 +726,11 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   font-family: var(--iw-mono);
   font-size: 1rem;
 }
-.iw .blog-share-fedi-input:focus { outline: 2px solid var(--iw-phos); outline-offset: 1px; }
-.iw .blog-share-fedi-input[aria-invalid="true"] { border-color: var(--iw-alarm); }
-.iw .blog-share-fedi-note { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--iw-dim); }
-.iw .blog-share-fedi:has([aria-invalid="true"]) .blog-share-fedi-note { color: var(--iw-alarm); }
-.iw .blog-share-saved {
+.iw .share-fedi-input:focus { outline: 2px solid var(--iw-phos); outline-offset: 1px; }
+.iw .share-fedi-input[aria-invalid="true"] { border-color: var(--iw-alarm); }
+.iw .share-fedi-note { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--iw-dim); }
+.iw .share-fedi:has([aria-invalid="true"]) .share-fedi-note { color: var(--iw-alarm); }
+.iw .share-saved {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -740,7 +740,7 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   font-size: 0.8rem;
   color: var(--iw-dim);
 }
-.iw .blog-share-change {
+.iw .share-change {
   appearance: none;
   padding: 0;
   border: 0;
@@ -750,9 +750,9 @@ html:lang(ja) .iw-end-title { word-break: auto-phrase; }
   text-decoration: underline;
   cursor: pointer;
 }
-.iw .blog-share-change:hover { color: var(--iw-phos); }
+.iw .share-change:hover { color: var(--iw-phos); }
 @media (max-width: 40rem) {
-  .iw .blog-share-list { max-width: 228px; }
-  .iw .blog-share-fedi-input { flex-basis: 100%; }
-  .iw .blog-share-fedi-row .blog-share-link { flex: 1 1 0; }
+  .iw .share-list { max-width: 228px; }
+  .iw .share-fedi-input { flex-basis: 100%; }
+  .iw .share-fedi-row .share-link { flex: 1 1 0; }
 }
