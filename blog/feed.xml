@@ -5,8 +5,18 @@
     <link>https://www.sanogumi.biz/blog/</link>
     <description>株式会社佐野組のブログ。AIエージェントの運用、開発環境のトラブル、プレス送付など、実際に見たことを自分の言葉で書いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.sanogumi.biz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード</title>
+      <link>https://www.sanogumi.biz/blog/goodluck-code-review-20261226/</link>
+      <guid isPermaLink="true">https://www.sanogumi.biz/blog/goodluck-code-review-20261226/</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0900</pubDate>
+      <dc:creator>佐野 薫</dc:creator>
+      <category>開発</category>
+      <category>Unity</category>
+      <description>unity1week で作られた「がんばれ相棒」のスクリプトを公開したリポジトリ u1w-Team-Up/goodluck を、README の案内どおり GameManager.cs から読み、設計上の割り切りがコードのどこに表れているかを見ていきます。</description>
+    </item>
     <item>
       <title>SWOTの起源と、知られていない相棒TOWS【振り返りマトリックスの副読本】</title>
       <link>https://www.sanogumi.biz/blog/swot-tows-primer-20261212/</link>

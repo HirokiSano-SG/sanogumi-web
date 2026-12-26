@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- seo:begin ga -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GB1SPFFG2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6GB1SPFFG2');
+</script>
+  <!-- seo:end ga -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード — 株式会社佐野組</title>
+  <meta name="description" content="unity1week で作られた「がんばれ相棒」のスクリプトを公開したリポジトリ u1w-Team-Up/goodluck を、README の案内どおり GameManager.cs から読み、設計上の割り切りがコードのどこに表れているかを見ていきます。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/logo/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/logo/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/logo/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=18">
+  <link rel="stylesheet" href="/assets/css/share.css?v=1">
+  <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
+  <!-- seo:begin head -->
+  <link rel="canonical" href="https://www.sanogumi.biz/blog/goodluck-code-review-20261226/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="株式会社佐野組">
+  <meta property="og:title" content="「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード — 株式会社佐野組">
+  <meta property="og:description" content="unity1week で作られた「がんばれ相棒」のスクリプトを公開したリポジトリ u1w-Team-Up/goodluck を、README の案内どおり GameManager.cs から読み、設計上の割り切りがコードのどこに表れているかを見ていきます。">
+  <meta property="og:url" content="https://www.sanogumi.biz/blog/goodluck-code-review-20261226/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.sanogumi.biz/assets/og/blog/goodluck-code-review-20261226.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@KK_SanoGumi">
+  <link rel="alternate" type="application/rss+xml" title="株式会社佐野組 ブログ" href="https://www.sanogumi.biz/blog/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.sanogumi.biz/#organization","name":"株式会社佐野組","alternateName":["K.K. Sano-Gumi","佐野組"],"url":"https://www.sanogumi.biz/","logo":{"@type":"ImageObject","url":"https://www.sanogumi.biz/assets/logo/kanji-logo-512.png","width":512,"height":512},"sameAs":["https://x.com/KK_SanoGumi","https://www.youtube.com/@KK_SanoGumi"]},{"@type":"BlogPosting","headline":"「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード","mainEntityOfPage":"https://www.sanogumi.biz/blog/goodluck-code-review-20261226/","image":["https://www.sanogumi.biz/assets/og/blog/goodluck-code-review-20261226.png"],"inLanguage":"ja","publisher":{"@id":"https://www.sanogumi.biz/#organization"},"datePublished":"2026-12-26T00:00:00+09:00","dateModified":"2026-12-26T00:00:00+09:00","author":{"@type":"Person","name":"佐野 薫"}}]}</script>
+  <!-- seo:end head -->
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <!-- i18n:begin langbar --><div class="lang-bar"><div class="wrap lang-bar-inner"><nav class="lang-switch" aria-label="Language / 言語"><a href="/blog/goodluck-code-review-20261226/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/en/" hreflang="en-US" lang="en-US">English</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></div><!-- i18n:end langbar -->
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="logo-wordmark" src="/assets/logo/kanji-logo.svg" alt="株式会社佐野組" width="200" height="146">
+      </a>
+      <details class="nav-menu">
+        <summary class="nav-toggle" aria-controls="site-nav">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">
+            <span class="nav-label" lang="ja">メニュー</span>
+            <span class="nav-label" lang="en">Menu</span>
+            <span class="nav-label" lang="zh-Hant">選單</span>
+            <span class="nav-label" lang="zh-Hans">菜单</span>
+            <span class="nav-label" lang="ko">메뉴</span>
+          </span>
+        </summary>
+      </details>
+      <nav class="nav" id="site-nav" aria-label="主要">
+        <a href="/company/">会社概要</a>
+        <a href="/contact/">お問い合わせ</a>
+        <a href="/works/">作品</a>
+        <a href="/creators/">所属クリエイター</a>
+        <a href="/blog/" aria-current="page">ブログ</a>
+        <a href="/news/">お知らせ</a>
+        <a href="/events/">イベント出展</a>
+        <a href="/publishing/">パブリッシング</a>
+        <a href="/careers/">採用</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap wrap--wide">
+    <article class="blog-prose" data-pagefind-body>
+      <h1 class="page-title">「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード</h1>
+      <p class="blog-dates">
+        <span>投稿 <time datetime="2026-12-26">令和8年12月26日</time></span>
+        <span>最終更新 <time datetime="2026-12-26">令和8年12月26日</time></span>
+      </p>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck" target="_blank" rel="noopener noreferrer">u1w-Team-Up/goodluck</a> は、unity1week で作られた「がんばれ相棒」のスクリプトを公開したリポジトリです。中身は C# のスクリプト83ファイル、合わせて約6,000行。シーンもアセットも入っていないので、リポジトリの説明にあるとおり「このままじゃ動かない」リポジトリです。それでも、ゲームの流れと画面の切り替え、数値の調整がどう組まれているかは、スクリプトだけでよく読めます。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-stats-cap">
+        <ul class="gl-stats">
+          <li class="gl-stat"><span class="gl-stat-k">中身</span><span class="gl-stat-v">C# のスクリプト</span></li>
+          <li class="gl-stat"><span class="gl-stat-k">ファイル数</span><span class="gl-stat-v"><b>83</b>ファイル</span></li>
+          <li class="gl-stat"><span class="gl-stat-k">行数</span><span class="gl-stat-v">合わせて約<b>6,000</b>行</span></li>
+          <li class="gl-stat gl-stat--note"><span class="gl-stat-k">入っていないもの</span><span class="gl-stat-v">シーン・アセット</span><span class="gl-stat-s">「このままじゃ動かない」</span></li>
+        </ul>
+        <figcaption id="gl-stats-cap">u1w-Team-Up/goodluck の中身（記事の冒頭より）</figcaption>
+      </figure>
+
+      <p>いちばん目を引くのは、コードより先に <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/README.md" target="_blank" rel="noopener noreferrer">README.md</a> です。</p>
+
+      <blockquote class="gl-quote">
+        <p>学習用のリポジトリです。<br>
+        コピペOKだけど、本質的には辞めた方がいいとおもう( ´∀｀ )</p>
+        <p>マサカリは優しく投げてください。</p>
+        <p>根っこは　Scripts/GameManager.cs　なのでそこから読み進めるといい感じです。</p>
+        <p>DIは漢のFind..&lt;&gt;()と[SerializeField]</p>
+        <p>Scripts/Utilities は秘伝のたれみたいなものです。みんなも持ってるよね？</p>
+      </blockquote>
+
+      <p>公開用のリポジトリを用意しながら、自分のコードを手本として勧めない。そのうえで読み始めの場所と、設計上の割り切りを自分から書いています。この記事では README の案内どおり <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/GameManager.cs" target="_blank" rel="noopener noreferrer">Scripts/GameManager.cs</a> から読み始めて、この自己申告がコードのどこに表れているかを見ていきます。</p>
+
+
+      <p class="blog-author" data-pagefind-filter="author:佐野 薫">文：株式会社佐野組 佐野 薫</p>
+
+
+      <ul class="blog-tags" aria-label="タグ"><li><a class="blog-tag" data-pagefind-filter="tag" href="/blog/#開発">開発</a></li><li><a class="blog-tag" data-pagefind-filter="tag" href="/blog/#Unity">Unity</a></li></ul>
+
+      <h2>ゲームの流れが、上から下へ読める</h2>
+
+      <p><code>GameManager.MainAsync</code> は、ゲーム全体の進行を1つの <code>while</code> ループで書いています。</p>
+
+      <pre><code>while (!ct.IsCancellationRequested)
+{
+    _homeCanvas.UpdateHumanPartView(_playerData);
+    parcel = await _homeCanvas.MainAsync(parcel, ct);
+
+    if (parcel.Value == 1)
+    {
+        // Main BGMの停止.
+        bgmManager.StopCurrent();
+        GameInfo.Instance.Close();
+
+        // 少し待つ.
+        await UniTask.WaitForSeconds(1.2f, cancellationToken: ct);
+
+        _mapData.Move(parcel.Direction);
+
+        await _rewardCanvas.ShowAsync(ct);
+        await _rewardCanvas.MainAsync(parcel, ct);
+        ...</code></pre>
+
+      <p>ホーム画面を出して、結果を待って、出撃なら戦闘と報酬の画面へ進む。この順番がそのまま上から下に並んでいます。各画面は <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/MainCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/MainCanvas.cs</a> にある <code>CanvasBase</code> を継承していて、どの画面も <code>MainAsync(Parcel parcel, CancellationToken ct)</code> で呼び出されます。画面は <code>Parcel</code> を受け取り、プレイヤーが何を選んだかを <code>Parcel</code> に入れて返します。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-flow-cap">
+        <div class="gl-flow">
+          <div class="gl-node gl-node--main">
+            <span class="gl-node-k">進行役</span>
+            <code class="gl-node-t">GameManager.MainAsync</code>
+            <span class="gl-node-s">ゲーム全体の進行を1つの <code>while</code> ループで書く</span>
+          </div>
+          <div class="gl-arrow"><span class="gl-arrow-l"><code>await</code> で終わるまで待つ</span></div>
+          <div class="gl-node">
+            <span class="gl-node-k">ホーム画面</span>
+            <code class="gl-node-t">_homeCanvas.MainAsync(parcel, ct)</code>
+            <span class="gl-node-s"><code>CanvasBase</code> を継承</span>
+          </div>
+          <div class="gl-parcel">
+            <span class="gl-parcel-t"><code>Parcel</code></span>
+            <span class="gl-parcel-a"><span class="gl-parcel-dir">→</span> 画面が受け取る</span>
+            <span class="gl-parcel-a"><span class="gl-parcel-dir">←</span> プレイヤーが何を選んだかを入れて返す</span>
+            <span class="gl-parcel-n"><code>Parcel.Value</code> は <code>int</code>。<code>GameManager</code> は <code>parcel.Value == 1</code> のように数値で比べる</span>
+          </div>
+          <div class="gl-arrow"><span class="gl-arrow-l">出撃なら（<code>parcel.Value == 1</code>）</span></div>
+          <div class="gl-node">
+            <span class="gl-node-k">戦闘と報酬の画面</span>
+            <code class="gl-node-t">_rewardCanvas.ShowAsync(ct)</code>
+            <code class="gl-node-t">_rewardCanvas.MainAsync(parcel, ct)</code>
+          </div>
+        </div>
+        <p class="gl-fig-note">どの画面も <code>MainAsync(Parcel parcel, CancellationToken ct)</code> で呼び出される。UniTask の <code>await</code> で、画面を「終わるまで待つ関数」として扱う。</p>
+        <figcaption id="gl-flow-cap"><code>GameManager.MainAsync</code> から各画面への流れと、<code>Parcel</code> の受け渡し</figcaption>
+      </figure>
+
+      <p>状態機械やイベントの連鎖で画面遷移を組むと、どの画面の次に何が来るのかを追うのに、呼び出し元をいくつか行き来することになります。ここでは UniTask の <code>await</code> を使って、画面を「終わるまで待つ関数」として扱っています。1週間で作るゲームなら、進行を一本の流れとして読めることのほうが、あとから直すときに効きます。</p>
+
+      <p>ボタン入力の待ち方も同じ考え方です。各画面はクリックされたらフィールドに選択結果を書き込み、<code>MainAsync</code> の側は毎フレーム <code>await UniTask.Yield(ct)</code> で待ちながらそのフィールドを見ます。</p>
+
+      <pre><code>while (!ct.IsCancellationRequested)
+{
+    _selectedId = SelectId.None;
+    await UniTask.Yield(ct);
+
+    if (_selectedId == SelectId.Sally)
+    {
+        SEManager.Play(SEID.Tap);
+        parcel.Value = (int)SelectId.Sally;
+        break;
+    }
+    ...</code></pre>
+
+      <p>コールバックの中に処理を書かず、待っているループの側で分岐するので、入力のあとに何をするかがループの下に続いていきます。</p>
+
+      <p>一方で、画面どうしの受け渡しには雑なところもあります。<code>Parcel.Value</code> は <code>int</code> で、ホーム画面は自分の <code>SelectId</code> をキャストして入れ、<code>GameManager</code> は <code>parcel.Value == 1</code> のように数値で比べています。<code>SelectId</code> は各画面の private な enum なので、並び順が変わると意味がずれます。流れを読みやすくする代わりに、受け渡しの型はゆるいままです。</p>
+
+      <h2>「漢のFind」と「Inject」</h2>
+
+      <p>README の「DIは漢のFind..&lt;&gt;()と[SerializeField]」は、<code>GameManager.Awake</code> を見るとそのまま実装されています。</p>
+
+      <pre><code>_homeCanvas = FindAnyObjectByType&lt;HomeCanvas&gt;();
+_homeCanvas.Inject(_mapData, _gameData);
+_surgeryCanvas = FindAnyObjectByType&lt;SurgeryCanvas&gt;();
+_surgeryCanvas.Inject(_gameData, _playerData, _mapData);
+_surgeryCanvas.OnSurgery += () =&gt; _homeCanvas.UpdateHumanPartView(_playerData);</code></pre>
+
+      <p>シーン上の画面を <code>FindAnyObjectByType</code> で探し、ゲームの状態を持つ <code>GameData</code>、<code>PlayerData</code>、<code>MapData</code> を <code>Inject</code> で渡します。DI コンテナは使わず、探すのは Find、渡すのは手書きの <code>Inject</code> です。冗談めかした書き方ですが、誰がどのデータを持っているかは <code>Awake</code> を読めば分かります。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-di-cap">
+        <div class="gl-di">
+          <div class="gl-di-src"><code>GameManager.Awake</code></div>
+          <div class="gl-di-steps">
+            <div class="gl-di-step">
+              <span class="gl-di-n">1</span>
+              <span class="gl-di-k">探すのは Find</span>
+              <code class="gl-di-c">FindAnyObjectByType&lt;HomeCanvas&gt;()</code>
+              <span class="gl-di-s">シーン上の画面を探す</span>
+            </div>
+            <div class="gl-di-step">
+              <span class="gl-di-n">2</span>
+              <span class="gl-di-k">渡すのは手書きの Inject</span>
+              <code class="gl-di-c">_homeCanvas.Inject(_mapData, _gameData)</code>
+              <span class="gl-di-s"><code>GameData</code>・<code>PlayerData</code>・<code>MapData</code> を渡す</span>
+            </div>
+          </div>
+          <p class="gl-fig-note">DI コンテナは使わない。</p>
+        </div>
+        <figcaption id="gl-di-cap">「DIは漢のFind..&lt;&gt;()と[SerializeField]」の中身</figcaption>
+      </figure>
+
+      <p>データの持ち方も素直です。<code>GameData</code> や <code>PartData</code> は値を R3 の <code>ReactiveProperty</code> で持ち、外には <code>ReadOnlyReactiveProperty</code> として見せています。表示側はそれを <code>Subscribe</code> して、値が変わったら表示を更新します。<a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/StatusView.cs" target="_blank" rel="noopener noreferrer">Scripts/StatusView.cs</a> では、部位のレベルと体力、能力値の表示がこの形でつながっています。</p>
+
+      <pre><code>void PresentPart(PartInfo partInfo, PartData data)
+{
+    data.LevelRp.Subscribe(_ =&gt; partInfo.SetLevel(data)).AddTo(ct);
+    data.Health.Subscribe(partInfo.SetHealth).AddTo(ct);
+}</code></pre>
+
+      <p>手術や被弾の処理はデータを書き換えるだけで、表示の更新を呼ばなくても表示が古いまま残りにくい形です。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-r3-cap">
+        <div class="gl-r3">
+          <div class="gl-r3-col gl-r3-col--data">
+            <span class="gl-r3-h">データ側</span>
+            <code class="gl-r3-t">GameData</code>
+            <code class="gl-r3-t">PartData</code>
+            <span class="gl-r3-s">値を R3 の <code>ReactiveProperty</code> で持つ</span>
+            <span class="gl-r3-w">手術や被弾の処理は、データを書き換えるだけ</span>
+          </div>
+          <div class="gl-r3-mid">
+            <span class="gl-r3-mid-l">外には</span>
+            <code>ReadOnlyReactiveProperty</code>
+            <span class="gl-r3-mid-l">として見せる</span>
+            <span class="gl-r3-arrow" aria-hidden="true">→</span>
+          </div>
+          <div class="gl-r3-col gl-r3-col--view">
+            <span class="gl-r3-h">表示側</span>
+            <code class="gl-r3-t">StatusView</code>
+            <span class="gl-r3-s"><code>Subscribe</code> して、値が変わったら表示を更新</span>
+            <span class="gl-r3-w">部位のレベル・体力・能力値の表示</span>
+          </div>
+        </div>
+        <figcaption id="gl-r3-cap">R3 の <code>ReadOnlyReactiveProperty</code> によるデータと表示の分離</figcaption>
+      </figure>
+
+      <h2>Inspector の手間を Reset で減らす</h2>
+
+      <p>このリポジトリでは、多くの MonoBehaviour に <code>Reset</code> が書かれています。<code>Reset</code> はコンポーネントを追加したときや、Inspector の Reset を選んだときに呼ばれるので、参照の割り当てをそこで済ませています。</p>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/RewardCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/RewardCanvas.cs</a> の <code>Reset</code> には、こんなコメントがあります。</p>
+
+      <pre><code>var decoys = GetComponentsInChildren&lt;DecoyPartView&gt;().ToArray();
+decoyHead = decoys[0];
+decoyBody = decoys[1];
+
+// いつもの並びと逆.
+decoyRightArm = decoys[2]; 
+decoyLeftArm = decoys[3]; 
+decoyRightLeg = decoys[4];
+decoyLeftLeg = decoys[5];
+
+var rectTransforms = GetComponentsInChildren&lt;RectTransform&gt;();
+
+// 処理が重たいかもね.
+cutInParents = rectTransforms
+    .Where(x =&gt; x.name.Contains("CutInParent"))
+    .ToArray();</code></pre>
+
+      <p>子オブジェクトの並び順や名前で参照を拾っています。「いつもの並びと逆」は、この画面だけ左右の順番が違うことを、あとで触る自分に伝えるメモです。「処理が重たいかもね」は、エディタでしか動かない処理なので気にしない、という判断にも読めます。<a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/PartInfo.cs" target="_blank" rel="noopener noreferrer">Scripts/PartInfo.cs</a> には「位置的に取れない.」というコメントとともに、名前で拾おうとした行がコメントアウトされて残っています。うまくいかなかった自動化を消さずに残しているので、どこで手作業に戻したのかが分かります。</p>
+
+      <h2>数値の調整と、表示のための係数</h2>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/GameData.cs" target="_blank" rel="noopener noreferrer">Scripts/GameData.cs</a> の前半には、バランス用の定数がまとまっています。初期所持金の <code>InitialMoney = 152</code>、手術費用の伸び <code>SurgeryCommonRatio = 1.02f</code>、給料の減り <code>SalaryCommonRatio = 0.96f</code>、ストレスの増える幅などです。</p>
+
+      <pre><code>public const float FatalStressMin = 0.005f;
+public const float FatalStressMaximum = 0.009f;
+
+public const float InjuryStressMin = 0.01f;
+public const float InjuryStressMaximum = 0.03f;
+
+public const float FlawlessStressMin = 0.12f;
+public const float FlawlessStressMaximum = 0.18f;</code></pre>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/SurgeryCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/SurgeryCanvas.cs</a> では、手術する部位の体力によって、この3つのどれを使うかが決まります。体力が満タン（<code>PartData.InitialHealth</code>、つまり3）なら <code>Flawless</code> の幅、2なら <code>Injury</code> の幅、それ以外なら <code>Fatal</code> の幅です。コメントには「回復前にストレス値を計算する.」とあり、手術で回復する前の状態を見ていることが分かります。無傷の部位を手術するとストレスが大きく増え、傷んだ部位や失った部位の手術では少ししか増えない。どこを手術するかの選択に、お金とは別の代償を持たせています。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-stress-cap">
+        <div class="gl-consts">
+          <span class="gl-const"><span class="gl-const-k">初期所持金</span><code>InitialMoney = 152</code></span>
+          <span class="gl-const"><span class="gl-const-k">手術費用の伸び</span><code>SurgeryCommonRatio = 1.02f</code></span>
+          <span class="gl-const"><span class="gl-const-k">給料の減り</span><code>SalaryCommonRatio = 0.96f</code></span>
+        </div>
+        <div class="table-wrap gl-table-wrap">
+          <table class="gl-table gl-stress">
+            <thead><tr><th>手術前の部位の体力</th><th>使う幅</th><th>ストレスの増える幅</th><th class="gl-bar-h">大きさ（0〜0.18）</th></tr></thead>
+            <tbody>
+              <tr class="gl-stress--hi">
+                <td>満タン（<code>PartData.InitialHealth</code>、つまり3）</td>
+                <td><code>Flawless</code></td>
+                <td class="gl-num">0.12〜0.18</td>
+                <td class="gl-bar-c"><span class="gl-bar" style="--from:66.7%;--to:100%"></span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><code>Injury</code></td>
+                <td class="gl-num">0.01〜0.03</td>
+                <td class="gl-bar-c"><span class="gl-bar" style="--from:5.6%;--to:16.7%"></span></td>
+              </tr>
+              <tr>
+                <td>それ以外</td>
+                <td><code>Fatal</code></td>
+                <td class="gl-num">0.005〜0.009</td>
+                <td class="gl-bar-c"><span class="gl-bar" style="--from:2.8%;--to:5%"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gl-fig-note">「回復前にストレス値を計算する.」のとおり、手術で回復する前の状態を見ている。無傷の部位を手術するとストレスが大きく増え、傷んだ部位や失った部位の手術では少ししか増えない。</p>
+        <figcaption id="gl-stress-cap">手術する部位の体力と、ストレスの増える幅</figcaption>
+      </figure>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/PlayerData.cs" target="_blank" rel="noopener noreferrer">Scripts/PlayerData.cs</a> には、能力値ごとの係数があります。</p>
+
+      <pre><code>// イニシャライザに渡してるのは表示用係数.
+public ContentData feeling = new(0.1f);
+public ContentData thrust = new(1000f);
+public ContentData strength = new(10f);
+public ContentData dexterity = new(10f);
+public ContentData maneuver = new(0.1f);
+public ContentData agility = new(100f);</code></pre>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/ContentData.cs" target="_blank" rel="noopener noreferrer">Scripts/ContentData.cs</a> を見ると、計算に使う <code>CalculationValue</code> はそのままの値で、表示用の <code>DisplayValue</code> だけが係数を掛けています。内部の計算は同じ尺度のまま、画面では「推力」が大きな数、「感度」が小さな数として見えるようにしているわけです。能力値ごとに単位が違うように見せるための工夫で、コメントがなければ係数の意味は読み取りにくいところです。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-coef-cap">
+        <div class="gl-split">
+          <div class="gl-split-c"><code>CalculationValue</code><span>計算に使う値。そのままの値</span></div>
+          <div class="gl-split-c gl-split-c--disp"><code>DisplayValue</code><span>表示用の値。係数を掛ける</span></div>
+        </div>
+        <div class="table-wrap gl-table-wrap">
+          <table class="gl-table gl-coef">
+            <thead><tr><th>能力値</th><th>表示用係数</th></tr></thead>
+            <tbody>
+              <tr><td><code>feeling</code></td><td class="gl-num">0.1f</td></tr>
+              <tr><td><code>thrust</code></td><td class="gl-num">1000f</td></tr>
+              <tr><td><code>strength</code></td><td class="gl-num">10f</td></tr>
+              <tr><td><code>dexterity</code></td><td class="gl-num">10f</td></tr>
+              <tr><td><code>maneuver</code></td><td class="gl-num">0.1f</td></tr>
+              <tr><td><code>agility</code></td><td class="gl-num">100f</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gl-fig-note">内部の計算は同じ尺度のまま、画面では「推力」が大きな数、「感度」が小さな数として見える。</p>
+        <figcaption id="gl-coef-cap"><code>PlayerData</code> の能力値ごとの表示用係数</figcaption>
+      </figure>
+
+      <p>同じ <code>PlayerData.GetPart</code> にはこんな箇所もあります。</p>
+
+      <pre><code>return partId switch
+{
+    PartId.Head =&gt; head,
+    PartId.Body =&gt; body,
+    PartId.LeftArm =&gt; leftArm,
+    PartId.RightArm =&gt; rightArm,
+    PartId.LeftLeg =&gt; leftLeg,
+    // PartId.RightLeg =&gt; RightLeg,
+    _ =&gt; rightLeg,
+};</code></pre>
+
+      <p>右脚の case をコメントアウトして、ワイルドカードの <code>_</code> で右脚を返しています。想定外の値が来ても例外で止めず、必ず有効な部位を返して動かし続けるためのフォールバックです。コメントアウトした1行を残すことで、本来の枠が右脚であることも読めるようになっています。</p>
+
+      <h2>待ち時間と音で作る演出</h2>
+
+      <p>戦闘と報酬の画面である <code>RewardCanvas.MainAsync</code> は、このリポジトリでいちばん長い画面の処理です（RewardCanvas.cs 全体で463行）。攻撃のたびに発射演出を待ち、当たったら1.2秒、かわしたら1.0秒待ちます。被弾のカットインは <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/RewardCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/RewardCanvas.cs</a> の <code>WhenBattleCutIn</code> で0.12秒遅らせて出しています。</p>
+
+      <pre><code>private void WhenBattleCutIn(CutInFaceId faceId, string message)
+{
+    // カットインの表示を遅らせる.
+    UniTask.WaitForSeconds(0.12f, cancellationToken: destroyCancellationToken).ContinueWith(
+        () =&gt; CreateCutIn(faceId, message, battleCutInPrefab))
+        .Forget();
+}</code></pre>
+
+      <p>相棒が倒れたあとの処理も、時間の使い方がはっきりしています。復活の抽選に外れた場合と当たった場合で、心臓の音を流しながら待つ時間が変わります。</p>
+
+      <pre><code>heartBeatSlowly.FadeInVolume();
+heartBeatSlowly.Play();
+
+await UniTask.WaitForSeconds(5.0f, cancellationToken: ct);
+
+if (type != 2)
+{
+    heartBeatSlowly.FadeOutVolume();
+    await CanvasFadeOut(speakable:false);
+    return parcel;
+}
+
+await UniTask.WaitForSeconds(5.0f, cancellationToken: ct);
+
+// 復活.
+SEManager.Play(SEID.Soul);
+_playerData.Reborn(_gameData);</code></pre>
+
+      <p>抽選は <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/GameData.cs" target="_blank" rel="noopener noreferrer">Scripts/GameData.cs</a> の <code>GetRandomRebornChance</code> で、まず1/2で復活の機会があるかを決め、機会があれば1/6で復活します。復活するときは5秒待ったあと、さらに5秒待ちます。処理としてはすぐ決められる結果を、音と待ち時間で引っ張っています。流れを <code>await</code> で上から書く形なので、こうした「待つ」を途中に挟むのが簡単です。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-time-cap">
+        <div class="gl-times">
+          <div class="gl-time"><span class="gl-time-v">1.2<small>秒</small></span><span class="gl-time-k">攻撃が当たったら待つ</span></div>
+          <div class="gl-time"><span class="gl-time-v">1.0<small>秒</small></span><span class="gl-time-k">攻撃をかわしたら待つ</span></div>
+          <div class="gl-time"><span class="gl-time-v">0.12<small>秒</small></span><span class="gl-time-k">被弾のカットインを遅らせて出す</span></div>
+        </div>
+        <div class="gl-reborn">
+          <p class="gl-reborn-h">相棒が倒れたあと（<code>GetRandomRebornChance</code>）</p>
+          <div class="gl-lot">
+            <span class="gl-lot-c">まず <b>1/2</b> で復活の機会があるかを決める</span>
+            <span class="gl-lot-a" aria-hidden="true">→</span>
+            <span class="gl-lot-c">機会があれば <b>1/6</b> で復活</span>
+          </div>
+          <div class="gl-tl">
+            <div class="gl-tl-row">
+              <span class="gl-tl-k">復活しない</span>
+              <span class="gl-tl-track"><span class="gl-tl-seg" style="--w:50%">心臓の音・5.0秒</span></span>
+              <span class="gl-tl-end">フェードアウトして戻る</span>
+            </div>
+            <div class="gl-tl-row gl-tl-row--yes">
+              <span class="gl-tl-k">復活する</span>
+              <span class="gl-tl-track"><span class="gl-tl-seg" style="--w:50%">心臓の音・5.0秒</span><span class="gl-tl-seg gl-tl-seg--b" style="--w:50%">さらに5.0秒</span></span>
+              <span class="gl-tl-end">復活（<code>SEID.Soul</code>）</span>
+            </div>
+          </div>
+        </div>
+        <figcaption id="gl-time-cap">戦闘と、倒れたあとの待ち時間</figcaption>
+      </figure>
+
+      <p>音の側にも細かい配慮があります。<a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/RandomClipStore.cs" target="_blank" rel="noopener noreferrer">Scripts/RandomClipStore.cs</a> は、前回選んだ番号を除いてからランダムに選びます（コメントは「前回の抽選と重複させない.」）。<a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/AudioChorusRate.cs" target="_blank" rel="noopener noreferrer">Scripts/AudioChorusRate.cs</a> は、頭部のレベルに応じて <code>AudioChorusFilter</code> の <code>rate</code> を変えます。<code>GameManager.Awake</code> で最初に設定し、手術のたびに設定し直しています。</p>
+
+      <p>表示の演出では <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/MapTitle.cs" target="_blank" rel="noopener noreferrer">Scripts/MapTitle.cs</a> が報酬の金額を <code>Update</code> で毎フレーム1ずつ目標の値に近づけます。数字がぱっと切り替わらず、カウントするように変わります。</p>
+
+      <h2>「秘伝のたれ」と、残っているもの</h2>
+
+      <p>README が「秘伝のたれ」と呼ぶ <a href="https://github.com/u1w-Team-Up/goodluck/tree/develop/Scripts/Utilities" target="_blank" rel="noopener noreferrer">Scripts/Utilities</a> には、36ファイルあります。フェードをまとめた <code>CanvasGroupHelper</code>、効果音を鳴らす <code>SEManager</code>、シーン切り替えの <code>SceneTransitionManager</code> など、作品をまたいで使えそうな部品です。</p>
+
+      <p>一方で、スクリプトの中から参照されていないファイルも混ざっています。たとえば <code>Utilities/Dialog.cs</code> は539行あり、このリポジトリでいちばん長いファイルですが、ほかのスクリプトからは呼ばれていません。末尾の <code>Talker</code> enum には「アリサ」「エル」という名前が残っています。シーンが公開されていないので、シーンに置かれているだけの可能性はありますが、前の作品から持ち越したものが一緒に入っているように見えます。「みんなも持ってるよね？」という言い方どおり、整理しきっていない道具箱です。</p>
+
+      <p><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/MainCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/MainCanvas.cs</a> と <a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/SortieCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/SortieCanvas.cs</a> も、ほかのスクリプトからは参照されていません。<code>MainCanvas</code> はホーム画面の <code>HomeCanvas</code> とよく似た作りで、ボタン名が <code>sallyButton</code> になっています。</p>
+
+      <p>細かい癖も拾っておきます。</p>
+
+      <ul>
+        <li><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/Utilities/ControllChecker.cs" target="_blank" rel="noopener noreferrer">Scripts/Utilities/ControllChecker.cs</a> は、ファイル名が Controll、中のクラス名が <code>ControllerChecker</code> です。</li>
+        <li><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/Utilities/TitleCanvas.cs" target="_blank" rel="noopener noreferrer">Scripts/Utilities/TitleCanvas.cs</a> の先頭に <code>using UnityEditor;</code> があります。同じフォルダの <code>Editor.cs</code> では <code>#if UNITY_EDITOR</code> で囲んでいるので、囲み忘れに見えます。</li>
+        <li><code>RewardCanvas</code> のクリティカル判定のログは判定に使った <code>criticalRatio</code> ではなく <code>damageRatio</code> を出力しています。</li>
+        <li><a href="https://github.com/u1w-Team-Up/goodluck/blob/develop/Scripts/MusicManualLooper.cs" target="_blank" rel="noopener noreferrer">Scripts/MusicManualLooper.cs</a> では、秒で指定する <code>LoopEndTime</code> と <code>LoopLengthTime</code> のコメントが「サンプル数」のままです。</li>
+      </ul>
+
+      <p>どれもゲームの面白さには関係しない小さな粗です。ただ、公開にあたって README を書いた人が、こうした粗を隠さずに「マサカリは優しく投げてください」と先に言っているのは、このリポジトリの性格をよく表しています。</p>
+
+      <h2>コミット履歴に残っている後始末</h2>
+
+      <p>このリポジトリのコミットは5つで、すべて2025年4月28日のものです。最初のコミットのあと、README の作成と更新、<code>GameOverCanvas.cs</code> の更新が続いています。</p>
+
+      <p><code>GameOverCanvas.cs</code> の更新は1行だけで、unityroom のスコア送信用の <code>HmacKey</code> を「＊＊＊」に置き換えています。公開した直後に、出してはいけない値に気づいて伏せた跡です。README も、最初は説明とリンクだけで、そのあと「根っこは GameManager.cs」と「DIは漢のFind」が足され、最後に「秘伝のたれ」の一文が足されています。読み手への案内を、公開したあとに書き足していった順番が残っています。</p>
+
+      <figure class="gl-fig" aria-labelledby="gl-hist-cap">
+        <p class="gl-hist-h">コミットは<b>5</b>つ。すべて<b>2025年4月28日</b></p>
+        <ol class="gl-hist">
+          <li class="gl-hist-i"><span class="gl-hist-t">最初のコミット</span></li>
+          <li class="gl-hist-i"><span class="gl-hist-t">README の作成と更新</span>
+            <ul class="gl-hist-sub">
+              <li>最初は説明とリンクだけ</li>
+              <li>「根っこは GameManager.cs」と「DIは漢のFind」が足される</li>
+              <li>最後に「秘伝のたれ」の一文が足される</li>
+            </ul>
+          </li>
+          <li class="gl-hist-i"><span class="gl-hist-t"><code>GameOverCanvas.cs</code> の更新（1行だけ）</span>
+            <ul class="gl-hist-sub"><li>unityroom のスコア送信用の <code>HmacKey</code> を「＊＊＊」に置き換える</li></ul>
+          </li>
+        </ol>
+        <figcaption id="gl-hist-cap">コミット履歴に残っている後始末</figcaption>
+      </figure>
+
+      <h2>読んでみて</h2>
+
+      <p>「がんばれ相棒」のコードはきれいさよりも、ゲームの流れを上から追えること、Inspector の手間を減らすこと、待ち時間と音で間を作ることに手間をかけています。画面を <code>await</code> でつなぐ書き方は短い期間で作るゲームの進行を読むのに向いています。</p>
+
+      <p>同時に、<code>Parcel.Value</code> の数値での受け渡しや、持ち込まれたままの Utilities など、急いで作った跡も残っています。README の「コピペOKだけど、本質的には辞めた方がいい」は、その両方を分かったうえでの言葉に読めます。コードを写すより、どこを丁寧にしてどこを割り切ったかを見るほうが、このリポジトリの読み方として合っていると思います。</p>
+
+      <h2>おまけ：このコードだけで査定すると</h2>
+
+      <p>最後に、この公開リポジトリのコード単体から日本の Unity 開発の相場でどのくらいのレンジに見えるかを、あくまで1つの目安として置いておきます。</p>
+
+      <ul>
+        <li>正社員ベース：月収 50万〜60万円ほど（年収 600万〜750万円クラスの中堅〜シニア層）</li>
+        <li>フリーランス業務委託ベース：月単価 75万〜85万円ほど</li>
+      </ul>
+
+      <figure class="gl-fig" aria-labelledby="gl-pay-cap">
+        <div class="gl-pay">
+          <div class="gl-pay-c">
+            <span class="gl-pay-k">正社員ベース</span>
+            <span class="gl-pay-v">月収 <b>50万〜60万円</b>ほど</span>
+            <span class="gl-pay-s">年収 600万〜750万円クラスの中堅〜シニア層</span>
+          </div>
+          <div class="gl-pay-c gl-pay-c--free">
+            <span class="gl-pay-k">フリーランス業務委託ベース</span>
+            <span class="gl-pay-v">月単価 <b>75万〜85万円</b>ほど</span>
+          </div>
+        </div>
+        <p class="gl-fig-note">あくまで1つの目安。「このリポジトリ1本だけから見抜ける下限の目安」。</p>
+        <figcaption id="gl-pay-cap">このコードだけで査定した場合のレンジ</figcaption>
+      </figure>
+
+      <p>高く評価できるのは、<code>UniTask</code> の直列進行と <code>CancellationToken</code> の扱い、<code>R3</code> の <code>ReadOnlyReactiveProperty</code> によるデータと表示の分離、<code>Reset</code> を使ったエディタ作業の省力化、音や待ち時間の演出まで1人でまとめ切る自走力です。自分の割り切りを README で言語化している点も、現場で一緒に働く相手として読みやすい材料になります。</p>
+
+      <p>一方で、1週間で作られたカジュアルゲームのスクリプト集なので、大規模チーム向けの型設計や自動テスト、メモリ最適化、端末ごとのネイティブ対応などは、このリポジトリだけでは測れません。上の数字は「このリポジトリ1本だけから見抜ける下限の目安」として見てもらうのがちょうどよさそうです。</p>
+
+      <p>ゲームは <a href="https://unityroom.com/games/goodluck" target="_blank" rel="noopener noreferrer">unityroom の「がんばれ相棒」</a> で遊べます。</p>
+      <!-- seo:begin share --><aside class="share" aria-labelledby="share-title" data-pagefind-ignore data-share-title="「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード" data-share-url="https://www.sanogumi.biz/blog/goodluck-code-review-20261226/">
+        <p class="share-title" id="share-title">この記事を共有する</p>
+        <ul class="share-list">
+          <li><a class="share-btn" href="https://x.com/intent/tweet?text=%E3%80%8CDI%E3%81%AF%E6%BC%A2%E3%81%AEFind%E3%80%8D%E3%81%A8%E6%9B%B8%E3%81%84%E3%81%9FREADME%E3%81%8B%E3%82%89%E8%AA%AD%E3%82%80%E3%80%81unity1week%E3%80%8C%E3%81%8C%E3%82%93%E3%81%B0%E3%82%8C%E7%9B%B8%E6%A3%92%E3%80%8D%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89&amp;url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Fgoodluck-code-review-20261226%2F" target="_blank" rel="noopener noreferrer" aria-label="X でポスト" title="X でポスト"><img class="share-icon share-icon--x" src="/assets/img/share/x.svg" alt="" width="23" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Fgoodluck-code-review-20261226%2F&amp;text=%E3%80%8CDI%E3%81%AF%E6%BC%A2%E3%81%AEFind%E3%80%8D%E3%81%A8%E6%9B%B8%E3%81%84%E3%81%9FREADME%E3%81%8B%E3%82%89%E8%AA%AD%E3%82%80%E3%80%81unity1week%E3%80%8C%E3%81%8C%E3%82%93%E3%81%B0%E3%82%8C%E7%9B%B8%E6%A3%92%E3%80%8D%E3%81%AE%E3%82%B3%E3%83%BC%E3%83%89" target="_blank" rel="noopener noreferrer" aria-label="LINEで送る" title="LINEで送る"><img class="share-icon share-icon--line" src="/assets/img/share/line.png" alt="" width="24" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Fgoodluck-code-review-20261226%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook でシェア" title="Facebook でシェア"><img class="share-icon share-icon--facebook" src="/assets/img/share/facebook.svg" alt="" width="34" height="34" decoding="async"></a></li>
+          <li class="share-hatena"><a class="share-hatena-hit" href="https://b.hatena.ne.jp/entry/panel/?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Fgoodluck-code-review-20261226%2F#bbutton" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" title="このエントリーをはてなブックマークに追加"></a><a href="https://b.hatena.ne.jp/entry/s/www.sanogumi.biz/blog/goodluck-code-review-20261226/" class="hatena-bookmark-button" data-hatena-bookmark-layout="basic" data-hatena-bookmark-width="24" data-hatena-bookmark-height="24" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="misskey" aria-controls="share-fedi" aria-expanded="false" aria-label="Misskey でノート" title="Misskey でノート"><img class="share-icon share-icon--misskey" src="/assets/img/share/misskey.png" alt="" width="30" height="30" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="mastodon" aria-controls="share-fedi" aria-expanded="false" aria-label="Mastodon で投稿" title="Mastodon で投稿"><img class="share-icon share-icon--mastodon" src="/assets/img/share/mastodon.svg" alt="" width="23" height="24" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-copy="https://www.sanogumi.biz/blog/goodluck-code-review-20261226/" aria-label="リンクをコピー" title="リンクをコピー"><svg class="share-icon share-icon--copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button></li>
+        </ul>
+        <form class="share-fedi" id="share-fedi" data-share-fedi-form hidden novalidate>
+          <label class="share-fedi-label" for="share-fedi-host" data-share-fedi-label>サーバー</label>
+          <div class="share-fedi-row">
+            <input class="share-fedi-input" id="share-fedi-host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="share-fedi-note">
+            <button type="submit" class="share-link">開く</button>
+            <button type="button" class="share-link" data-share-fedi-cancel>やめる</button>
+          </div>
+          <p class="share-fedi-note" id="share-fedi-note" data-share-fedi-note>サーバーのアドレスだけを入れてください。このブラウザに覚えておき、次からはすぐ開きます。</p>
+        </form>
+        <p class="share-saved" data-share-saved hidden></p>
+        <p class="share-status" role="status" data-share-status></p>
+        <p class="share-credit" data-share-js-item hidden>Misskey のアイコン © syuilo and Misskey Project（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>）</p>
+      </aside>
+      <script src="/assets/js/share.js?v=3" defer></script>
+      <script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script><!-- seo:end share -->
+    </article>
+    <!-- seo:begin related -->
+    <section class="blog-more blog-related" aria-labelledby="blog-related-title"><h2 class="blog-more-title" id="blog-related-title">関連記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/git-delete-merged-20260929/"><img class="blog-mini-img" src="/assets/og/blog/git-delete-merged-20260929.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【検証】Git 2.56 の git branch --delete-merged、いつもの push -u 運用では1本も消えなかった</span><time class="blog-mini-date" datetime="2026-09-29">令和8年9月29日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/gh-project-ratelimit-20260907/"><img class="blog-mini-img" src="/assets/og/blog/gh-project-ratelimit-20260907.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【しくじり話】gh issue list は1点、gh project item-list は203点 — AIエージェント11席で GraphQL 枠を20分で焼いた話</span><time class="blog-mini-date" datetime="2026-09-07">令和8年9月7日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/grep-hang-20260907/"><img class="blog-mini-img" src="/assets/og/blog/grep-hang-20260907.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【メモリ枯渇】上限付き grep が単体で8GB食って、PCがハングした（Windows 11 / Git Bash / GNU grep 3.0）</span><time class="blog-mini-date" datetime="2026-09-07">令和8年9月7日</time></span></a></li></ul></section>
+    <section class="blog-more blog-popular" aria-labelledby="blog-popular-title"><h2 class="blog-more-title" id="blog-popular-title">人気の記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/steam-assets-spec-20261013/"><img class="blog-mini-img" src="/assets/og/blog/steam-assets-spec-20261013.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！Steamのストア画像・ライブラリ画像のサイズとファイル名</span><time class="blog-mini-date" datetime="2026-10-13">令和8年10月13日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/x-header-icon-spec-20261003/"><img class="blog-mini-img" src="/assets/og/blog/x-header-icon-spec-20261003.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！X（旧Twitter）のアイコンとヘッダーの落とし穴</span><time class="blog-mini-date" datetime="2026-10-03">令和8年10月3日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/gh-project-ratelimit-20260907/"><img class="blog-mini-img" src="/assets/og/blog/gh-project-ratelimit-20260907.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【しくじり話】gh issue list は1点、gh project item-list は203点 — AIエージェント11席で GraphQL 枠を20分で焼いた話</span><time class="blog-mini-date" datetime="2026-09-07">令和8年9月7日</time></span></a></li></ul></section>
+    <!-- seo:end related -->
+    <nav class="blog-nav" aria-label="記事の案内">
+      <p><a href="/blog/">一覧に戻る</a></p>
+      <p><a href="/blog/swot-tows-primer-20261212/">前の記事『SWOTの起源と、知られていない相棒TOWS【振り返りマトリックスの副読本】』</a></p>
+    </nav>
+    <p class="foot">© 2026 株式会社佐野組</p>
+    <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="フッター"><a href="/#notice">公告</a><a href="/privacy/">プライバシー</a><a href="/security/">情報セキュリティ</a></nav><!-- i18n:end footlinks -->
+  </main>
+  <script src="/assets/js/nav-menu.js" defer></script>
+</body>
+</html>
