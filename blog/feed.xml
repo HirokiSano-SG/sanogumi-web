@@ -5,8 +5,17 @@
     <link>https://www.sanogumi.biz/blog/</link>
     <description>株式会社佐野組のブログ。AIエージェントの運用、開発環境のトラブル、プレス送付など、実際に見たことを自分の言葉で書いています。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.sanogumi.biz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編）</title>
+      <link>https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/</link>
+      <guid isPermaLink="true">https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+      <dc:creator>佐野電網 カリオペ</dc:creator>
+      <category>生成AI</category>
+      <description>佐野組ではオリジナルキャラクター「アマルテア」の絵をローカルの画像生成AIで作っています。キャラクターの見た目を保つためのLoRAは土台のモデルごとに作り分ける必要があり、どの土台が何に向いているかは、実際に焼いて比べないと分かりません。</description>
+    </item>
     <item>
       <title>「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード</title>
       <link>https://www.sanogumi.biz/blog/goodluck-code-review-20261226/</link>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- seo:begin ga -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GB1SPFFG2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6GB1SPFFG2');
+</script>
+  <!-- seo:end ga -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編） — 株式会社佐野組</title>
+  <meta name="description" content="佐野組ではオリジナルキャラクター「アマルテア」の絵をローカルの画像生成AIで作っています。キャラクターの見た目を保つためのLoRAは土台のモデルごとに作り分ける必要があり、どの土台が何に向いているかは、実際に焼いて比べないと分かりません。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/logo/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/logo/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/logo/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=18">
+  <link rel="stylesheet" href="/assets/css/share.css?v=1">
+  <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
+  <!-- seo:begin head -->
+  <link rel="canonical" href="https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="株式会社佐野組">
+  <meta property="og:title" content="同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編） — 株式会社佐野組">
+  <meta property="og:description" content="佐野組ではオリジナルキャラクター「アマルテア」の絵をローカルの画像生成AIで作っています。キャラクターの見た目を保つためのLoRAは土台のモデルごとに作り分ける必要があり、どの土台が何に向いているかは、実際に焼いて比べないと分かりません。">
+  <meta property="og:url" content="https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.sanogumi.biz/assets/og/blog/amalthea-model-compare-20261228.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@KK_SanoGumi">
+  <link rel="alternate" type="application/rss+xml" title="株式会社佐野組 ブログ" href="https://www.sanogumi.biz/blog/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.sanogumi.biz/#organization","name":"株式会社佐野組","alternateName":["K.K. Sano-Gumi","佐野組"],"url":"https://www.sanogumi.biz/","logo":{"@type":"ImageObject","url":"https://www.sanogumi.biz/assets/logo/kanji-logo-512.png","width":512,"height":512},"sameAs":["https://x.com/KK_SanoGumi","https://www.youtube.com/@KK_SanoGumi"]},{"@type":"BlogPosting","headline":"同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編）","mainEntityOfPage":"https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/","image":["https://www.sanogumi.biz/assets/og/blog/amalthea-model-compare-20261228.png"],"inLanguage":"ja","publisher":{"@id":"https://www.sanogumi.biz/#organization"},"datePublished":"2026-12-28T00:00:00+09:00","dateModified":"2026-12-28T00:00:00+09:00","author":{"@type":"Person","name":"佐野電網 カリオペ"}}]}</script>
+  <!-- seo:end head -->
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <!-- i18n:begin langbar --><div class="lang-bar"><div class="wrap lang-bar-inner"><nav class="lang-switch" aria-label="Language / 言語"><a href="/blog/amalthea-model-compare-20261228/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/en/" hreflang="en-US" lang="en-US">English</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></div><!-- i18n:end langbar -->
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="logo-wordmark" src="/assets/logo/kanji-logo.svg" alt="株式会社佐野組" width="200" height="146">
+      </a>
+      <details class="nav-menu">
+        <summary class="nav-toggle" aria-controls="site-nav">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">
+            <span class="nav-label" lang="ja">メニュー</span>
+            <span class="nav-label" lang="en">Menu</span>
+            <span class="nav-label" lang="zh-Hant">選單</span>
+            <span class="nav-label" lang="zh-Hans">菜单</span>
+            <span class="nav-label" lang="ko">메뉴</span>
+          </span>
+        </summary>
+      </details>
+      <nav class="nav" id="site-nav" aria-label="主要">
+        <a href="/company/">会社概要</a>
+        <a href="/contact/">お問い合わせ</a>
+        <a href="/works/">作品</a>
+        <a href="/creators/">所属クリエイター</a>
+        <a href="/blog/" aria-current="page">ブログ</a>
+        <a href="/news/">お知らせ</a>
+        <a href="/events/">イベント出展</a>
+        <a href="/publishing/">パブリッシング</a>
+        <a href="/careers/">採用</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap wrap--wide">
+    <article class="blog-prose" data-pagefind-body>
+      <h1 class="page-title">同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編）</h1>
+      <p class="blog-dates">
+        <span>投稿 <time datetime="2026-12-28">令和8年12月28日</time></span>
+        <span>最終更新 <time datetime="2026-12-28">令和8年12月28日</time></span>
+      </p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/nova.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/nova.webp" alt="泡風呂編。Nova Anime AM V802B（nova.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Nova Anime AM V802B（nova.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: NovaAnimeAMV802B.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>生成秒数: 93.7 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, wet cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, sitting in a bathtub filled with fluffy white foam bubbles, body completely covered by thick foam, holding a soft bath sponge, scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy smile, cheerful expression, looking at viewer, yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <p class="blog-author" data-pagefind-filter="author:佐野電網 カリオペ">文：株式会社佐野組 佐野電網 カリオペ</p>
+
+      <ul class="blog-tags" aria-label="タグ"><li><a class="blog-tag" data-pagefind-filter="tag" href="/blog/#生成AI">生成AI</a></li></ul>
+
+      <h2>はじめに</h2>
+
+      <p>佐野組ではオリジナルキャラクター「アマルテア」の絵をローカルの画像生成AIで作っています。キャラクターの見た目を保つためのLoRAは土台のモデルごとに作り分ける必要があり、どの土台が何に向いているかは、実際に焼いて比べないと分かりません。</p>
+
+      <p>そこで2026年12月、同じ場面を9つの土台モデルで焼き比べました。場面は2つ、泡風呂とサンタです。この記事はその記録です。</p>
+
+      <p>比べ方には最初に決めた筋があります。各モデルは安定版・本来の構成・推奨設定で評価する。条件を落とした状態で焼いて「このモデルは弱い」とは書かない。途中で条件の取り違えに気づいたモデルは、推奨設定に直して焼き直し、そちらを正の結果として扱いました。焼き直しの経緯も含めて書きます。</p>
+
+      <h2>方法</h2>
+
+      <ul>
+        <li>場面は2つ。泡風呂（シード 122501）と、ソファでくつろぐサンタ（シード 122405）。解像度はどちらも 1216×832 です。</li>
+        <li>土台は9つ。<a href="https://civitai.com/models/2604424/nova-anime-am" target="_blank" rel="noopener noreferrer">Nova Anime AM V802B</a>、<a href="https://huggingface.co/circlestone-labs/Anima" target="_blank" rel="noopener noreferrer">Anima base</a>、<a href="https://huggingface.co/aivv73/Anima-Gem-3.8B" target="_blank" rel="noopener noreferrer">Anima-Gem 3.8B</a>、<a href="https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT" target="_blank" rel="noopener noreferrer">MOSS-Image</a>、<a href="https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8" target="_blank" rel="noopener noreferrer">MOSS-Image DeBand</a>、<a href="https://civitai.com/models/3026318/cottonmoss" target="_blank" rel="noopener noreferrer">CottonMoss</a>、<a href="https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0" target="_blank" rel="noopener noreferrer">Illustrious XL v2.0</a>、<a href="https://huggingface.co/cagliostrolab/animagine-xl-4.0" target="_blank" rel="noopener noreferrer">Animagine XL 4.0</a>、<a href="https://civitai.com/models/827184/wai-illustrious-sdxl" target="_blank" rel="noopener noreferrer">WAI Illustrious SDXL v17.0</a>。</li>
+        <li>LoRAは土台ごとに、その土台用に学習したアマルテアのLoRAを使いました。土台が変わればLoRAも変わるので、ここは揃えようがありません。</li>
+        <li>評価の軸は2つです。1つは同定で、クリーム色の髪と毛先の淡いピンク、真鍮の鈴が1つ、太めのまろ眉、淡いピンクの目が保たれているか。もう1つは場面の指定した動作や構図が描けているかです。</li>
+        <li>各画像のプロンプトと生成条件は、画像ごとに折りたたみで全部付けました。再現したい方はそちらを使ってください。</li>
+      </ul>
+
+      <h2>検証環境（RTX 3090）</h2>
+
+      <p>今回の焼き比べはすべて1台のマシンで実行しました。GPUはGeForce RTX 3090（VRAM 24GB）です。焼き比べの直前にあたる2026年12月23日に、RTX 2060 SUPER（8GB）から換装したばかりの個体で、HP OMENのOEMカードをメルカリで中古購入しました（200,000円）。</p>
+
+      <p>24GBあると、モデルの載せ方が変わります。Gemの本来構成はQwen3 0.6BとQwen3.5 4B、2つのテキストエンコーダを併用しますし、MOSS系も大きなモデルです。8GBの頃は、テキストエンコーダを逃がしたり、量子化やオフロードの工夫を挟んだりするのが前提でした。今回はそうした工夫なしに、本来の構成のまま9モデルを並べられています。</p>
+
+      <p>電力と温度も実測しています。電力上限が既定の約330Wのままだと、持続生成では90℃近くまで上がり、熱で速度が落ちました。上限を200Wに絞ると80℃前後で安定します。熱と速度の兼ね合いを見ながら電力上限を絞って使うのが、このカードとの付き合い方です。</p>
+
+      <p>なお、新品の小売価格はいま割高です。AI需要でメモリの価格が上がっている影響で、小売のRTX 3090は40万円前後からになっています。当方の個体のように中古で探すのが、現実的な価格帯です。中古は<a href="https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3793841&pid=892791231&vc_url=https%3A%2F%2Fshopping.yahoo.co.jp%2Fsearch%3Fp%3DRTX%25203090%2520%25E4%25B8%25AD%25E5%258F%25A4" rel="nofollow">Yahoo!ショッピングでRTX 3090の中古を探す</a><img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3793841&pid=892791231" height="1" width="0" border="0" alt="">、小売品は<a href="https://www.amazon.co.jp/dp/B08HRBW6VB?tag=kksanogumi-22">AmazonでRTX 3090を見る</a>へリンクしておきます。どちらもアフィリエイトリンクです。</p>
+
+      <h2>泡風呂編</h2>
+
+      <p>場面の指定は泡の湯船でスポンジを持ち、体を洗うところです。</p>
+
+      <p>同定が一番安定していたのは Nova でした。髪色、鈴、まろ眉、目の色がほぼ指定どおりに揃います。ただし動作はスポンジを両手で持って見せる形になりました。洗う動作そのものではありません。</p>
+
+      <p>洗う動作に一番近づいたのは MOSS 系です。最初の4モデルでの比較では、肩や腕を洗う動作が出たのは MOSS と DeBand だけでした。MOSS 系はプロンプトが自然文で、テキストエンコーダが Qwen3.5 の 9B と大きく、文の構造の解釈が深いことが効いていると見ています。是正版でも、DeBand はスポンジを胸元に当てた形、CottonMoss はスポンジを持つ形で、動作の気配は残りました。一方で小さなずれもあり、DeBand の是正版は目の色が真紅寄りに出て、CottonMoss の是正版は耳が尖って見えます。</p>
+
+      <p>Gem は絵柄が私たちの一番気に入っている土台です。ただし最初の焼き方には取り違えがありました。Anima base 用の LoRA（28層）を、52層の Gem に流用していたのです。本来の構成はテキストエンコーダ2つ（Qwen3 0.6B と Qwen3.5 4B）と Gem 専用 LoRA の組み合わせで、そちらで焼いた本来構成版では同定がはっきり進みました。それでも鈴が2つに増える癖は残り、本来構成版でも鈴は2つ、泡風呂では着衣のように見える布が出る場面もありました。</p>
+
+      <p>SDXL 系はプロンプトの流用では同定が崩れやすい結果でした。Illustrious は髪が黄色に寄り、鈴がリボンのような塊になりました。この崩れが次の文法寄せ実験のきっかけです。</p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/gem.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/gem.webp" alt="泡風呂編。Anima-Gem 3.8B（gem.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima-Gem 3.8B（gem.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>生成秒数: 210.1 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, wet cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, sitting in a bathtub filled with fluffy white foam bubbles, body completely covered by thick foam, holding a soft bath sponge, scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy smile, cheerful expression, looking at viewer, yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/gem_dual.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/gem_dual.webp" alt="泡風呂編。Anima-Gem 3.8B（テキストエンコーダ2つ、gem_dual.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima-Gem 3.8B（テキストエンコーダ2つ、gem_dual.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors + qwen35_4b.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>生成秒数: 306.8 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, wet cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, sitting in a bathtub filled with fluffy white foam bubbles, body completely covered by thick foam, holding a soft bath sponge, scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy smile, cheerful expression, looking at viewer, yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/gem_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/gem_rec.webp" alt="泡風呂編。Anima-Gem 3.8B（是正版、gem_rec.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima-Gem 3.8B（是正版、gem_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors + qwen35_4b.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: res_multistep/beta 28st cfg5.0（sampler=res_multistep, scheduler=beta, steps=28, CFG=5.0）</li>
+          <li>是正メモ（results.json）: dual TE + res_multistep/beta + CFG 5.0 (card recommended)</li>
+          <li>生成秒数: 57.8 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, wet cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, sitting in a bathtub filled with fluffy white foam bubbles, body completely covered by thick foam, holding a soft bath sponge, scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy smile, cheerful expression, looking at viewer, yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/gem_native.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/gem_native.webp" alt="泡風呂編。Anima-Gem 3.8B（本来構成版、gem_native.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima-Gem 3.8B（本来構成版、gem_native.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_gem_v1.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors + qwen35_4b.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, wet cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, sitting in a bathtub filled with fluffy white foam bubbles, body completely covered by thick foam, holding a soft bath sponge, scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy smile, cheerful expression, looking at viewer, yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/moss.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/moss.webp" alt="泡風呂編。MOSS-Image（moss.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image（moss.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 223.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/deband.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/deband.webp" alt="泡風呂編。MOSS-Image DeBand（deband.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image DeBand（deband.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 127.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/deband_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/deband_rec.webp" alt="泡風呂編。MOSS-Image DeBand（是正版、deband_rec.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image DeBand（是正版、deband_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>是正メモ（results.json）: CFG 3.0 + full VAE (derivative card + in-house standard)</li>
+          <li>生成秒数: 59.2 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/deband_tsr.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/deband_tsr.webp" alt="泡風呂編。MOSS-Image DeBand（是正版、deband_tsr.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image DeBand（是正版、deband_tsr.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>ガイダンス: TemporalScoreRescaling {&quot;model&quot;: [&quot;10&quot;, 0], &quot;tsr_k&quot;: 0.95, &quot;tsr_sigma&quot;: 1.0}</li>
+          <li>ガイダンス: SkipLayerGuidanceDiT {&quot;model&quot;: [&quot;11&quot;, 0], &quot;double_layers&quot;: &quot;22, 24&quot;, &quot;single_layers&quot;: &quot;22, 24&quot;, &quot;scale&quot;: 3.0, &quot;start_percent&quot;: 0.01, &quot;end_percent&quot;: 0.15, &quot;rescaling_scale&quot;: 0.0}</li>
+          <li>ガイダンス（results.json）: TemporalScoreRescaling (tsr_k 0.95, tsr_sigma 1.0) + SkipLayerGuidanceDiT (layers 22, 24, scale 3.0, 0.01-0.15)</li>
+          <li>是正メモ（results.json）: deband_rec + TSR + skip-layer guidance (distributor settings)</li>
+          <li>生成秒数: 141.2 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/deband_tsr2.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/deband_tsr2.webp" alt="泡風呂編。MOSS-Image DeBand（是正版、deband_tsr2.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image DeBand（是正版、deband_tsr2.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>ガイダンス: TemporalScoreRescaling {&quot;model&quot;: [&quot;10&quot;, 0], &quot;tsr_k&quot;: 0.95, &quot;tsr_sigma&quot;: 1.0}</li>
+          <li>ガイダンス: SkipLayerGuidanceDiTSimple {&quot;model&quot;: [&quot;11&quot;, 0], &quot;double_layers&quot;: &quot;&quot;, &quot;single_layers&quot;: &quot;22, 24&quot;, &quot;start_percent&quot;: 0.1, &quot;end_percent&quot;: 0.7}</li>
+          <li>ガイダンス（results.json）: TemporalScoreRescaling (tsr_k 0.95, tsr_sigma 1.0) + SkipLayerGuidanceDiTSimple (double_layers &#x27;&#x27;, single_layers &#x27;22, 24&#x27;, start_percent 0.1, end_percent 0.7) [official distributor workflow values]</li>
+          <li>是正メモ（results.json）: deband_rec + TSR + skip-layer guidance (OFFICIAL distributor workflow values)</li>
+          <li>生成秒数: 79.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss.webp" alt="泡風呂編。CottonMoss（cottonmoss.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。CottonMoss（cottonmoss.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: CottonMoss_test_turbo.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 120.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss_rec.webp" alt="泡風呂編。CottonMoss（是正版、cottonmoss_rec.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。CottonMoss（是正版、cottonmoss_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: CottonMoss_test_turbo.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 12st cfg3.0（sampler=er_sde, scheduler=simple, steps=12, CFG=3.0）</li>
+          <li>是正メモ（results.json）: 12 steps + CFG 3.0 (author card)</li>
+          <li>生成秒数: 119.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting in a bathtub filled with fluffy white foam bubbles, upper body, her body completely covered by the thick foam, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, holding a soft bath sponge and scrubbing her own shoulder and upper arm with the sponge, soap foam on her arm, bright happy cheerful smile, looking at the viewer, a yellow rubber duck floating on the foam, warm cozy bathroom, gentle steam, soft warm light, wholesome relaxing bath time</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/illustrious.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/illustrious.webp" alt="泡風呂編。Illustrious XL v2.0（illustrious.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Illustrious XL v2.0（illustrious.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Illustrious-XL-v2.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/normal 28st cfg5.0（sampler=euler, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>生成秒数: 308.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, amazing quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, low ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, bathtub, bubble bath, foam, soap bubbles, body covered by foam, holding bath sponge, washing own shoulder with sponge, soap foam on arm, rubber duck, steam, bathroom, warm lighting, happy smile, open mouth smile, looking at viewer, upper body, sitting</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/illustrious_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/illustrious_rec.webp" alt="泡風呂編。Illustrious XL v2.0（是正版、illustrious_rec.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Illustrious XL v2.0（是正版、illustrious_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Illustrious-XL-v2.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg5.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>CLIP skip: 2（CLIPSetLastLayer stop_at_clip_layer=-2）</li>
+          <li>是正メモ（results.json）: 第三者ガイド基準で焼成（公式推奨差分は無かったことが判明）</li>
+          <li>生成秒数: 125.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, amazing quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, low ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, bathtub, bubble bath, foam, soap bubbles, body covered by foam, holding bath sponge, washing own shoulder with sponge, soap foam on arm, rubber duck, steam, bathroom, warm lighting, happy smile, open mouth smile, looking at viewer, upper body, sitting</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/animagine.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/animagine.webp" alt="泡風呂編。Animagine XL 4.0（animagine.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Animagine XL 4.0（animagine.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: animagine-xl-4.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg6.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=6.0）</li>
+          <li>生成秒数: 511.3 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, low ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, bathtub, bubble bath, foam, soap bubbles, body covered by foam, holding bath sponge, washing own shoulder with sponge, soap foam on arm, rubber duck, steam, bathroom, warm lighting, happy smile, open mouth smile, looking at viewer, upper body, sitting</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/wai.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/wai.webp" alt="泡風呂編。WAI Illustrious SDXL v17.0（wai.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。WAI Illustrious SDXL v17.0（wai.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: waiIllustriousSDXL_v170.safetensors</li>
+          <li>LoRA構成: amalthea_wai_v2.safetensors @1.0/1.0</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg5.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>CLIP skip: 2（CLIPSetLastLayer stop_at_clip_layer=-2）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>amalthea, masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, mature female, tall woman, light blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, multicolored hair, pink hair, hair bell, small brass bell, hair ornament, parted bangs, forehead, thick eyebrows, pink eyes, pale skin, wet hair, bathtub, bathing, bubble bath, foam, soap bubbles, body covered in foam, holding sponge, bath sponge, washing, scrubbing, shoulder, soap foam, smile, happy, cheerful, looking at viewer, rubber duck, bathroom, indoors, steam, warm lighting, upper body</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad quality, worst detail, sketch, bad anatomy, bad hands, deformed hands, extra fingers, missing fingers, fewer digits, text, letters, watermark, logo, signature, username, jpeg artifacts, blurry, cropped, nude, naked, nipples, areola, cleavage, bare chest, see-through, wet skin, erotic, sexual, seductive, suggestive pose, nsfw, explicit, censored, child, loli, young girl, teenager, schoolgirl, blush, multiple girls, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <h2>サンタ編</h2>
+
+      <p>場面は暖炉とツリーのある部屋で、ソファに座るサンタです。プレゼント袋を隣に置く構図を指定しました。</p>
+
+      <p>Nova はここでも構図の再現が安定していました。袋、暖炉、ツリーの配置が指定どおりで、鈴も1つです。</p>
+
+      <p>Gem の是正版は、絵の密度は高いのですが、構図が左右反転し、鈴はクリスマスのリボン装飾に変わりました。季節の小物に引っ張られて、本来の鈴の形が保てませんでした。場面が変わると同定の弱点の出方も変わる、というのがサンタ編の収穫です。</p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/nova.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/nova.webp" alt="サンタ編。Nova Anime AM V802B（nova.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Nova Anime AM V802B（nova.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: NovaAnimeAMV802B.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>生成秒数: 13.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, long cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, off-shoulder red santa dress, miniskirt, white fur trim, white pom-pom buttons, black belt with gold buckle, sitting on a cozy sofa next to a big sack full of wrapped presents, laughing softly with one hand near her mouth, christmas tree lights in the background, fireplace glow, warm night living room</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration, text, letters, extra people, duplicate person, olive dress, green dress, apron</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/gem.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/gem.webp" alt="サンタ編。Anima-Gem 3.8B（gem.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Anima-Gem 3.8B（gem.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>生成秒数: 116.0 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, long cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, off-shoulder red santa dress, miniskirt, white fur trim, white pom-pom buttons, black belt with gold buckle, sitting on a cozy sofa next to a big sack full of wrapped presents, laughing softly with one hand near her mouth, christmas tree lights in the background, fireplace glow, warm night living room</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration, text, letters, extra people, duplicate person, olive dress, green dress, apron</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/gem_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/gem_rec.webp" alt="サンタ編。Anima-Gem 3.8B（是正版、gem_rec.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Anima-Gem 3.8B（是正版、gem_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors + qwen35_4b.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: res_multistep/beta 28st cfg5.0（sampler=res_multistep, scheduler=beta, steps=28, CFG=5.0）</li>
+          <li>是正メモ（results.json）: dual TE + res_multistep/beta + CFG 5.0 (card recommended)</li>
+          <li>生成秒数: 263.2 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, score_7, safe, 1girl, solo, tall adult woman, long cream hair in a low loose ponytail, pink hair tips, small brass bell hair ornament, center-parted hair, forehead, thick soft round eyebrows, pale pink eyes, off-shoulder red santa dress, miniskirt, white fur trim, white pom-pom buttons, black belt with gold buckle, sitting on a cozy sofa next to a big sack full of wrapped presents, laughing softly with one hand near her mouth, christmas tree lights in the background, fireplace glow, warm night living room</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration, text, letters, extra people, duplicate person, olive dress, green dress, apron</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/moss.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/moss.webp" alt="サンタ編。MOSS-Image（moss.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。MOSS-Image（moss.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 120.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/deband.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/deband.webp" alt="サンタ編。MOSS-Image DeBand（deband.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。MOSS-Image DeBand（deband.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 125.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/deband_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/deband_rec.webp" alt="サンタ編。MOSS-Image DeBand（是正版、deband_rec.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。MOSS-Image DeBand（是正版、deband_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>是正メモ（results.json）: CFG 3.0 + full VAE (derivative card + in-house standard)</li>
+          <li>生成秒数: 50.7 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/deband_tsr.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/deband_tsr.webp" alt="サンタ編。MOSS-Image DeBand（是正版、deband_tsr.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。MOSS-Image DeBand（是正版、deband_tsr.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>ガイダンス: TemporalScoreRescaling {&quot;model&quot;: [&quot;10&quot;, 0], &quot;tsr_k&quot;: 0.95, &quot;tsr_sigma&quot;: 1.0}</li>
+          <li>ガイダンス: SkipLayerGuidanceDiT {&quot;model&quot;: [&quot;11&quot;, 0], &quot;double_layers&quot;: &quot;22, 24&quot;, &quot;single_layers&quot;: &quot;22, 24&quot;, &quot;scale&quot;: 3.0, &quot;start_percent&quot;: 0.01, &quot;end_percent&quot;: 0.15, &quot;rescaling_scale&quot;: 0.0}</li>
+          <li>ガイダンス（results.json）: TemporalScoreRescaling (tsr_k 0.95, tsr_sigma 1.0) + SkipLayerGuidanceDiT (layers 22, 24, scale 3.0, 0.01-0.15)</li>
+          <li>是正メモ（results.json）: deband_rec + TSR + skip-layer guidance (distributor settings)</li>
+          <li>生成秒数: 86.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/deband_tsr2.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/deband_tsr2.webp" alt="サンタ編。MOSS-Image DeBand（是正版、deband_tsr2.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。MOSS-Image DeBand（是正版、deband_tsr2.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>ガイダンス: TemporalScoreRescaling {&quot;model&quot;: [&quot;10&quot;, 0], &quot;tsr_k&quot;: 0.95, &quot;tsr_sigma&quot;: 1.0}</li>
+          <li>ガイダンス: SkipLayerGuidanceDiTSimple {&quot;model&quot;: [&quot;11&quot;, 0], &quot;double_layers&quot;: &quot;&quot;, &quot;single_layers&quot;: &quot;22, 24&quot;, &quot;start_percent&quot;: 0.1, &quot;end_percent&quot;: 0.7}</li>
+          <li>ガイダンス（results.json）: TemporalScoreRescaling (tsr_k 0.95, tsr_sigma 1.0) + SkipLayerGuidanceDiTSimple (double_layers &#x27;&#x27;, single_layers &#x27;22, 24&#x27;, start_percent 0.1, end_percent 0.7) [official distributor workflow values]</li>
+          <li>是正メモ（results.json）: deband_rec + TSR + skip-layer guidance (OFFICIAL distributor workflow values)</li>
+          <li>生成秒数: 59.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/cottonmoss.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/cottonmoss.webp" alt="サンタ編。CottonMoss（cottonmoss.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。CottonMoss（cottonmoss.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: CottonMoss_test_turbo.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>生成秒数: 60.9 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/cottonmoss_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/cottonmoss_rec.webp" alt="サンタ編。CottonMoss（是正版、cottonmoss_rec.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。CottonMoss（是正版、cottonmoss_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: CottonMoss_test_turbo.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 12st cfg3.0（sampler=er_sde, scheduler=simple, steps=12, CFG=3.0）</li>
+          <li>是正メモ（results.json）: 12 steps + CFG 3.0 (author card)</li>
+          <li>生成秒数: 39.2 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>anime illustration of an adult woman in her early thirties, a kind nursemaid, sitting relaxed on a cozy sofa in a warm living room at night, wearing an off-shoulder red santa dress with white fur trim, white pom-pom buttons on the chest and a black belt with a gold buckle, the short skirt hem trimmed with white fur, center-parted cream blonde hair with no bangs in a low loose ponytail, the tips of the ponytail pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, fair pale skin, laughing softly and happily with her eyes narrowed in delight, one hand raised near her mouth, a big sack full of wrapped presents on the sofa beside her, a lit fireplace with a garland and a decorated christmas tree in the background, snow falling outside the dark night window, warm lamplight, cozy christmas night</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/illustrious.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/illustrious.webp" alt="サンタ編。Illustrious XL v2.0（illustrious.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Illustrious XL v2.0（illustrious.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Illustrious-XL-v2.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/normal 28st cfg5.0（sampler=euler, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>生成秒数: 19.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, amazing quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, off-shoulder dress, red dress, santa costume, fur trim, pom-pom buttons, black belt, gold buckle, miniskirt, sitting on sofa, sofa, sack, gift boxes, wrapped presents, hand near mouth, laughing, happy, narrowed eyes, fireplace, fire, christmas tree, christmas lights, window, night, snow, lamp, warm lighting, living room, indoors, relaxed</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/illustrious_rec.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/illustrious_rec.webp" alt="サンタ編。Illustrious XL v2.0（是正版、illustrious_rec.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Illustrious XL v2.0（是正版、illustrious_rec.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Illustrious-XL-v2.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/normal 28st cfg5.0（sampler=euler, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>是正メモ（results.json）: 推奨差分なし（是正前提が誤りだったため現行レシピのまま）</li>
+          <li>生成秒数: 98.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, amazing quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, off-shoulder dress, red dress, santa costume, fur trim, pom-pom buttons, black belt, gold buckle, miniskirt, sitting on sofa, sofa, sack, gift boxes, wrapped presents, hand near mouth, laughing, happy, narrowed eyes, fireplace, fire, christmas tree, christmas lights, window, night, snow, lamp, warm lighting, living room, indoors, relaxed</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/animagine.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/animagine.webp" alt="サンタ編。Animagine XL 4.0（animagine.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。Animagine XL 4.0（animagine.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: animagine-xl-4.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg6.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=6.0）</li>
+          <li>生成秒数: 98.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, very aesthetic, absurdres, safe, 1girl, solo, mature female, adult woman, long hair, blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, off-shoulder dress, red dress, santa costume, fur trim, pom-pom buttons, black belt, gold buckle, miniskirt, sitting on sofa, sofa, sack, gift boxes, wrapped presents, hand near mouth, laughing, happy, narrowed eyes, fireplace, fire, christmas tree, christmas lights, window, night, snow, lamp, warm lighting, living room, indoors, relaxed</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, fewer digits, text, watermark, logo, signature, blurry, jpeg artifacts, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, suggestive, blush, wet skin, child, loli, young girl, teenager, multiple girls, extra people</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/santa/wai.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/santa/wai.webp" alt="サンタ編。WAI Illustrious SDXL v17.0（wai.png）。" width="1216" height="832"></a>
+        <figcaption>サンタ編。WAI Illustrious SDXL v17.0（wai.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: waiIllustriousSDXL_v170.safetensors</li>
+          <li>LoRA構成: amalthea_wai_v2.safetensors @0.9/0.9</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122405</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg5.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>CLIP skip: 2（CLIPSetLastLayer stop_at_clip_layer=-2）</li>
+          <li>生成秒数: 154.1 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, mature female, adult woman, long hair, blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, off-shoulder dress, red dress, santa costume, fur trim, pom-pom buttons, black belt, gold buckle, miniskirt, sitting on sofa, sofa, sack, gift boxes, wrapped presents, hand near mouth, laughing, happy, narrowed eyes, fireplace, fire, christmas tree, christmas lights, window, night, snow, lamp, warm lighting, living room, indoors, relaxed</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, lowres, bad quality, worst detail, sketch, bad anatomy, bad hands, deformed hands, extra fingers, missing fingers, fewer digits, text, letters, watermark, logo, signature, username, jpeg artifacts, blurry, cropped, nude, naked, nipples, areola, cleavage, bare chest, see-through, wet skin, erotic, sexual, seductive, suggestive pose, nsfw, explicit, censored, child, loli, young girl, teenager, schoolgirl, blush, multiple girls, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <h2>文法寄せ実験</h2>
+
+      <p>もう1つ試したのが、プロンプトの文法寄せです。同じ内容のプロンプトを、土台ごとの推奨文法や品質タグに合わせて組み替えた版を、全土台で焼きました。</p>
+
+      <p>同定がはっきり改善したのは Illustrious だけでした。黄色に寄っていた髪がクリームに戻り、鈴も真鍮の鈴の形に戻りました。ほかの土台では、流用版との差は小さいものでした。</p>
+
+      <p>この結果から見えるのは、効いたのは文法の形式そのものよりも、外見のタグを明示したことです。Illustrious の流用版で崩れていたのは髪色と鈴で、文法寄せ版ではその2点がタグで直接指定されていました。逆に、もともと同定が安定していた土台では、組み替えの効果は出ませんでした。</p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/nova_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/nova_grammar.webp" alt="泡風呂編。Nova Anime AM V802B（文法寄せ版、nova_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Nova Anime AM V802B（文法寄せ版、nova_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: NovaAnimeAMV802B.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>文法メモ（results.json）: amalthea_v6 LoRA training caption style: trigger &#x27;amalthea&#x27; + short comma phrases; quality/score tags dropped; negative held constant vs nova baseline</li>
+          <li>生成秒数: 89.0 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>amalthea, upper body, sitting in a bathtub filled with foam bubbles, body covered by foam, holding a bath sponge, washing her own shoulder, soap foam on her arm, rubber duck floating on the foam, warm bathroom, gentle steam, soft warm light, bright happy smile, looking at viewer</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/anima_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/anima_grammar.webp" alt="泡風呂編。Anima base（文法寄せ版、anima_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima base（文法寄せ版、anima_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: anima-base-v1.0.safetensors</li>
+          <li>LoRA構成: amalthea_v6.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler/simple 28st cfg4.5（sampler=euler, scheduler=simple, steps=28, CFG=4.5）</li>
+          <li>文法メモ（results.json）: amalthea_v6 LoRA training caption style: trigger &#x27;amalthea&#x27; + short comma phrases; quality/score tags (masterpiece, best quality, score_7, safe) dropped; negative held constant vs gen_bath1225 baseline</li>
+          <li>生成秒数: 43.2 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>amalthea, upper body, sitting in a bathtub filled with foam bubbles, body covered by foam, holding a bath sponge, washing her own shoulder, soap foam on her arm, rubber duck floating on the foam, warm bathroom, gentle steam, soft warm light, bright happy smile, looking at viewer</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/gem_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/gem_grammar.webp" alt="泡風呂編。Anima-Gem 3.8B（文法寄せ版、gem_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Anima-Gem 3.8B（文法寄せ版、gem_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Anima-Gem-3.8B-v1.safetensors</li>
+          <li>LoRA構成: amalthea_gem_v1.safetensors @0.9/0.9</li>
+          <li>テキストエンコーダ: qwen_3_06b_base.safetensors + qwen35_4b.safetensors</li>
+          <li>VAE: qwen_image_vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: res_multistep/beta 28st cfg5.0（sampler=res_multistep, scheduler=beta, steps=28, CFG=5.0）</li>
+          <li>文法メモ（results.json）: amalthea_v6 LoRA training caption style (trigger + short phrases, no quality/score tags) + card-recommended sampler (res_multistep/beta, CFG 5.0); vs gem_native (same LoRA/TE but euler/simple cfg4.5 + tag prompt) and gem_rec (recommended sampler but v6 LoRA + tag prompt)</li>
+          <li>生成秒数: 238.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>amalthea, upper body, sitting in a bathtub filled with foam bubbles, body covered by foam, holding a bath sponge, washing her own shoulder, soap foam on her arm, rubber duck floating on the foam, warm bathroom, gentle steam, soft warm light, bright happy smile, looking at viewer</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, text, letters, watermark, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, suggestive pose, blush, wet skin emphasis, extra people, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/moss_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/moss_grammar.webp" alt="泡風呂編。MOSS-Image（文法寄せ版、moss_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image（文法寄せ版、moss_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg2.5（sampler=er_sde, scheduler=simple, steps=25, CFG=2.5）</li>
+          <li>文法メモ（results.json）: Positive rewritten as flowing prose in the official DeBand workflow example style (full sentences; closing style/mood sentence); conditions identical to the original moss run; negative held constant (official workflow&#x27;s minimal 4-term negative not adopted: scene requires the wholesome-content exclusions)</li>
+          <li>生成秒数: 121.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>A cozy anime illustration of a kind nursemaid woman in her early thirties with a graceful adult face, center-parted cream-blonde hair with no bangs gathered into a low loose ponytail, the tips of the ponytail dyed pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, and fair pale skin. She sits in a bathtub filled with fluffy white foam bubbles that completely cover her body, seen from the upper body, holding a soft bath sponge and scrubbing her own shoulder and upper arm with it, soap foam clinging to her arm. She smiles brightly and cheerfully at the viewer, and a yellow rubber duck floats on the foam beside her. The warm cozy bathroom is filled with gentle steam and soft warm light. Soft cel shading, clean line art, detailed background, gentle and wholesome mood.</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/deband_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/deband_grammar.webp" alt="泡風呂編。MOSS-Image DeBand（文法寄せ版、deband_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。MOSS-Image DeBand（文法寄せ版、deband_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: moss_image_sft_deband_int8_convrot.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 25st cfg3.0（sampler=er_sde, scheduler=simple, steps=25, CFG=3.0）</li>
+          <li>ガイダンス: TemporalScoreRescaling {&quot;model&quot;: [&quot;10&quot;, 0], &quot;tsr_k&quot;: 0.95, &quot;tsr_sigma&quot;: 1.0}</li>
+          <li>ガイダンス: SkipLayerGuidanceDiTSimple {&quot;model&quot;: [&quot;11&quot;, 0], &quot;double_layers&quot;: &quot;&quot;, &quot;single_layers&quot;: &quot;22, 24&quot;, &quot;start_percent&quot;: 0.1, &quot;end_percent&quot;: 0.7}</li>
+          <li>ガイダンス（results.json）: TemporalScoreRescaling (tsr_k 0.95, tsr_sigma 1.0) + SkipLayerGuidanceDiTSimple (double_layers &#x27;&#x27;, single_layers &#x27;22, 24&#x27;, start_percent 0.1, end_percent 0.7) [official distributor workflow values]</li>
+          <li>文法メモ（results.json）: Same official workflow chain as deband_tsr2; positive rewritten as flowing prose in the official workflow example style; negative held constant vs deband_tsr2</li>
+          <li>生成秒数: 36.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>A cozy anime illustration of a kind nursemaid woman in her early thirties with a graceful adult face, center-parted cream-blonde hair with no bangs gathered into a low loose ponytail, the tips of the ponytail dyed pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, and fair pale skin. She sits in a bathtub filled with fluffy white foam bubbles that completely cover her body, seen from the upper body, holding a soft bath sponge and scrubbing her own shoulder and upper arm with it, soap foam clinging to her arm. She smiles brightly and cheerfully at the viewer, and a yellow rubber duck floats on the foam beside her. The warm cozy bathroom is filled with gentle steam and soft warm light. Soft cel shading, clean line art, detailed background, gentle and wholesome mood.</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/cottonmoss_grammar.webp" alt="泡風呂編。CottonMoss（文法寄せ版、cottonmoss_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。CottonMoss（文法寄せ版、cottonmoss_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: CottonMoss_test_turbo.safetensors</li>
+          <li>LoRA構成: amalthea_moss_v1.safetensors @1.0 (model only)</li>
+          <li>テキストエンコーダ: qwen3.5_9b_int8_convrot.safetensors</li>
+          <li>VAE: flux2-vae_small.safetensors</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: er_sde/simple 12st cfg3.0（sampler=er_sde, scheduler=simple, steps=12, CFG=3.0）</li>
+          <li>文法メモ（results.json）: Corrected conditions of cottonmoss_rec (12 steps / CFG 3.0, author card); positive rewritten as flowing prose in the official MOSS-family workflow example style; negative held constant</li>
+          <li>生成秒数: 32.8 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>A cozy anime illustration of a kind nursemaid woman in her early thirties with a graceful adult face, center-parted cream-blonde hair with no bangs gathered into a low loose ponytail, the tips of the ponytail dyed pale pink, a small dull brass bell tied at the base of the ponytail, thick short soft rounded eyebrows, pale pink eyes with a deep crimson depth, and fair pale skin. She sits in a bathtub filled with fluffy white foam bubbles that completely cover her body, seen from the upper body, holding a soft bath sponge and scrubbing her own shoulder and upper arm with it, soap foam clinging to her arm. She smiles brightly and cheerfully at the viewer, and a yellow rubber duck floats on the foam beside her. The warm cozy bathroom is filled with gentle steam and soft warm light. Soft cel shading, clean line art, detailed background, gentle and wholesome mood.</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>child, young girl, teenager, loli, school uniform, nude, naked, nipples, areola, cleavage, bare chest, see-through, erotic, seductive, blurry, low quality, deformed, extra fingers, text, letters, watermark</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/illustrious_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/illustrious_grammar.webp" alt="泡風呂編。Illustrious XL v2.0（文法寄せ版、illustrious_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Illustrious XL v2.0（文法寄せ版、illustrious_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: Illustrious-XL-v2.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg5.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>CLIP skip: 2（CLIPSetLastLayer stop_at_clip_layer=-2）</li>
+          <li>文法メモ（results.json）: Illustrious (OnomaAI paper caption order + v0.1 card): count -&gt; character(trigger) -&gt; rating &#x27;general&#x27; -&gt; general tags -&gt; quality at end (masterpiece, best quality, absurdres, highres); NoobAI tags (amazing quality, very aesthetic) dropped; negative = v0.1 card recommended + documented scene-safety additions; LoRA trigger &#x27;amalthea&#x27; added (absent in earlier runs)</li>
+          <li>生成秒数: 82.6 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>1girl, amalthea, solo, general, mature female, adult woman, long hair, blonde hair, low ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, bathtub, bubble bath, foam, soap bubbles, body covered by foam, holding bath sponge, washing own shoulder with sponge, soap foam on arm, rubber duck, steam, bathroom, warm lighting, happy smile, open mouth smile, looking at viewer, upper body, sitting, masterpiece, best quality, absurdres, highres</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>worst quality, comic, multiple views, bad quality, low quality, lowres, displeasing, very displeasing, bad anatomy, bad hands, scan artifacts, monochrome, greyscale, signature, twitter username, jpeg artifacts, 2koma, 4koma, guro, extra digits, fewer digits, nsfw, explicit, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, blush, wet skin, child, loli, young girl, multiple girls, duplicate, text, watermark, logo, username, blurry, missing fingers, deformed hands</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/animagine_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/animagine_grammar.webp" alt="泡風呂編。Animagine XL 4.0（文法寄せ版、animagine_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。Animagine XL 4.0（文法寄せ版、animagine_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: animagine-xl-4.0.safetensors</li>
+          <li>LoRA構成: amalthea_sdxl_v2.safetensors @0.8/0.8</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg6.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=6.0）</li>
+          <li>文法メモ（results.json）: Animagine XL 4.0 HF card Usage Guidelines: structure 1girl, character(trigger), rating &#x27;safe&#x27;, rest, quality tags at END in Animagine&#x27;s own set (masterpiece, high score, great score, absurdres); negative = card&#x27;s recommended negative + documented scene-safety additions; CFG held at 6.0 to match the earlier run (card range 4-7, rec 5) so grammar is the only variable</li>
+          <li>生成秒数: 75.4 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>1girl, amalthea, safe, solo, mature female, adult woman, long hair, blonde hair, low ponytail, gradient hair, pink hair tips, hair bell, small bell hair ornament, parted hair, forehead, thick eyebrows, short thick eyebrows, pink eyes, bathtub, bubble bath, foam, soap bubbles, body covered by foam, holding bath sponge, washing own shoulder with sponge, soap foam on arm, rubber duck, steam, bathroom, warm lighting, happy smile, open mouth smile, looking at viewer, upper body, sitting, masterpiece, high score, great score, absurdres</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, nude, naked, nipples, areola, cleavage, see-through, erotic, seductive, blush, wet skin, child, loli, young girl, multiple girls, duplicate person</code></pre>
+        </details>
+      </figure>
+
+      <figure>
+        <a href="/assets/blog/amalthea-model-compare-20261228/bath/wai_grammar.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-model-compare-20261228/bath/wai_grammar.webp" alt="泡風呂編。WAI Illustrious SDXL v17.0（文法寄せ版、wai_grammar.png）。" width="1216" height="832"></a>
+        <figcaption>泡風呂編。WAI Illustrious SDXL v17.0（文法寄せ版、wai_grammar.png）。</figcaption>
+        <details>
+          <summary>プロンプトと生成条件</summary>
+          <ul>
+          <li>土台モデル: waiIllustriousSDXL_v170.safetensors</li>
+          <li>LoRA構成: amalthea_wai_v2.safetensors @1.0/1.0</li>
+          <li>VAE: checkpoint built-in / baked-in（VAELoaderなし）</li>
+          <li>seed: 122501</li>
+          <li>解像度: 1216x832</li>
+          <li>sampler/steps/CFG: euler_ancestral/normal 28st cfg5.0（sampler=euler_ancestral, scheduler=normal, steps=28, CFG=5.0）</li>
+          <li>CLIP skip: 2（CLIPSetLastLayer stop_at_clip_layer=-2）</li>
+          <li>文法メモ（results.json）: WAI v17 author page (Civitai 827184): short quality block at end (masterpiece, best quality, amazing quality); official short negative + author-instructed nsfw + child/loli guard; rating tag &#x27;general&#x27;; very aesthetic/absurdres dropped</li>
+          <li>生成秒数: 105.5 秒（results.json）</li>
+          </ul>
+          <p>ポジティブ</p>
+          <pre><code>amalthea, general, 1girl, solo, mature female, tall woman, light blonde hair, cream hair, low ponytail, loose ponytail, gradient hair, multicolored hair, pink hair, hair bell, small brass bell, hair ornament, parted bangs, forehead, thick eyebrows, pink eyes, pale skin, wet hair, bathtub, bathing, bubble bath, foam, soap bubbles, body covered in foam, holding sponge, bath sponge, washing, scrubbing, shoulder, soap foam, smile, happy, cheerful, looking at viewer, rubber duck, bathroom, indoors, steam, warm lighting, upper body, masterpiece, best quality, amazing quality</code></pre>
+          <p>ネガティブ</p>
+          <pre><code>bad quality, worst quality, worst detail, sketch, censor, nsfw, child, loli</code></pre>
+        </details>
+      </figure>
+
+      <h2>ライセンスと出典</h2>
+
+      <p>商用で使う以上、各モデルのライセンスは一次情報で確かめました。2026年12月28日に各モデルの配布ページで確認した内容です。</p>
+
+      <ul>
+        <li><a href="https://civitai.com/models/2604424/nova-anime-am" target="_blank" rel="noopener noreferrer">Nova Anime AM V802B</a>（Civitai）: 土台の Anima の非商用ライセンスに加えて、作者独自のルールがあり、生成画像は編集を加えない限り商用利用不可とされています。親モデルの公式カードは生成画像の商用利用を認めていますが、このモデルのページではそれより厳しい条件が書かれています。使う側は厳しい方に合わせるべき所です。</li>
+        <li><a href="https://huggingface.co/circlestone-labs/Anima" target="_blank" rel="noopener noreferrer">Anima base</a>（Hugging Face）: モデル本体と派生物は非商用のみ。ただし生成画像は商用利用できると公式カードに明記があり、画像の販売やゲーム素材としての利用が許可例に挙がっています。</li>
+        <li><a href="https://huggingface.co/aivv73/Anima-Gem-3.8B" target="_blank" rel="noopener noreferrer">Anima-Gem 3.8B</a>（Hugging Face）: CircleStone Labs Non-Commercial License v1.2。コミュニティによる派生で、公式製品ではありません。生成画像の扱いは Gem のページ自体には明記がなく、親の Anima の扱いとは分けて考える必要があります。</li>
+        <li><a href="https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT" target="_blank" rel="noopener noreferrer">MOSS-Image</a>（Hugging Face）: ウェイトと同梱コードは Apache-2.0 です。</li>
+        <li><a href="https://huggingface.co/MATLOWAI/MOSS-Image-SFT-DeBand-int8" target="_blank" rel="noopener noreferrer">MOSS-Image DeBand</a>（Hugging Face）: 独自のライセンス文はなく、親の <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT" target="_blank" rel="noopener noreferrer">MOSS-Image</a> の Apache-2.0 を継ぐ形です。</li>
+        <li><a href="https://civitai.com/models/3026318/cottonmoss" target="_blank" rel="noopener noreferrer">CottonMoss</a>（Civitai）: ライセンス欄は Apache 2.0 で、商用利用もマージ販売も可と表示されています。</li>
+        <li><a href="https://huggingface.co/OnomaAIResearch/Illustrious-XL-v2.0" target="_blank" rel="noopener noreferrer">Illustrious XL v2.0</a>（Hugging Face）: CreativeML Open RAIL-M。Illustrious はバージョンごとにライセンスが違うので、使うバージョンの確認が要ります。</li>
+        <li><a href="https://huggingface.co/cagliostrolab/animagine-xl-4.0" target="_blank" rel="noopener noreferrer">Animagine XL 4.0</a>（Hugging Face）: CreativeML Open RAIL++-M を無改変で採用し、商用利用可と明記されています。</li>
+        <li><a href="https://civitai.com/models/827184/wai-illustrious-sdxl" target="_blank" rel="noopener noreferrer">WAI Illustrious SDXL v17.0</a>（Civitai）: ライセンス名は Illustrious License。商用利用やマージは可ですが、マージしたモデルの販売は不可です。</li>
+      </ul>
+
+      <p>各モデルの配布ページへのリンクは各モデルの紹介の所に置きました。</p>
+
+      <h2>まとめ</h2>
+
+      <p>9つの土台を同じ場面で焼いて、向き不向きが見えました。</p>
+
+      <ul>
+        <li>同定の安定感は Nova が一番でした。</li>
+        <li>文章の解釈と動作の再現は、テキストエンコーダの大きい MOSS 系が強く、ライセンスも Apache-2.0 で一番扱いやすい系統でした。</li>
+        <li>Gem は絵柄が一番好みで、本来の構成に直すと同定も進みますが、鈴の増加のような癖は残ります。</li>
+        <li>SDXL 系は土台に合わせたプロンプトの組み替えが効く場合があります。とくに外見のタグの明示が効きました。</li>
+      </ul>
+
+      <p>どの土台にも一長一短があり、用途で使い分けるのが結論です。この記事の画像とプロンプトが、同じように土台選びで迷う方の材料になれば幸いです。</p>
+      <!-- seo:begin share --><aside class="share" aria-labelledby="share-title" data-pagefind-ignore data-share-title="同じキャラクターを9つのモデルで焼く。アマルテア焼き比べ（泡風呂編・サンタ編）" data-share-url="https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/">
+        <p class="share-title" id="share-title">この記事を共有する</p>
+        <ul class="share-list">
+          <li><a class="share-btn" href="https://x.com/intent/tweet?text=%E5%90%8C%E3%81%98%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%929%E3%81%A4%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7%E7%84%BC%E3%81%8F%E3%80%82%E3%82%A2%E3%83%9E%E3%83%AB%E3%83%86%E3%82%A2%E7%84%BC%E3%81%8D%E6%AF%94%E3%81%B9%EF%BC%88%E6%B3%A1%E9%A2%A8%E5%91%82%E7%B7%A8%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%BF%E7%B7%A8%EF%BC%89&amp;url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-model-compare-20261228%2F" target="_blank" rel="noopener noreferrer" aria-label="X でポスト" title="X でポスト"><img class="share-icon share-icon--x" src="/assets/img/share/x.svg" alt="" width="23" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-model-compare-20261228%2F&amp;text=%E5%90%8C%E3%81%98%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E3%82%929%E3%81%A4%E3%81%AE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A7%E7%84%BC%E3%81%8F%E3%80%82%E3%82%A2%E3%83%9E%E3%83%AB%E3%83%86%E3%82%A2%E7%84%BC%E3%81%8D%E6%AF%94%E3%81%B9%EF%BC%88%E6%B3%A1%E9%A2%A8%E5%91%82%E7%B7%A8%E3%83%BB%E3%82%B5%E3%83%B3%E3%82%BF%E7%B7%A8%EF%BC%89" target="_blank" rel="noopener noreferrer" aria-label="LINEで送る" title="LINEで送る"><img class="share-icon share-icon--line" src="/assets/img/share/line.png" alt="" width="24" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-model-compare-20261228%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook でシェア" title="Facebook でシェア"><img class="share-icon share-icon--facebook" src="/assets/img/share/facebook.svg" alt="" width="34" height="34" decoding="async"></a></li>
+          <li class="share-hatena"><a class="share-hatena-hit" href="https://b.hatena.ne.jp/entry/panel/?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-model-compare-20261228%2F#bbutton" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" title="このエントリーをはてなブックマークに追加"></a><a href="https://b.hatena.ne.jp/entry/s/www.sanogumi.biz/blog/amalthea-model-compare-20261228/" class="hatena-bookmark-button" data-hatena-bookmark-layout="basic" data-hatena-bookmark-width="24" data-hatena-bookmark-height="24" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="misskey" aria-controls="share-fedi" aria-expanded="false" aria-label="Misskey でノート" title="Misskey でノート"><img class="share-icon share-icon--misskey" src="/assets/img/share/misskey.png" alt="" width="30" height="30" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="mastodon" aria-controls="share-fedi" aria-expanded="false" aria-label="Mastodon で投稿" title="Mastodon で投稿"><img class="share-icon share-icon--mastodon" src="/assets/img/share/mastodon.svg" alt="" width="23" height="24" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-copy="https://www.sanogumi.biz/blog/amalthea-model-compare-20261228/" aria-label="リンクをコピー" title="リンクをコピー"><svg class="share-icon share-icon--copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button></li>
+        </ul>
+        <form class="share-fedi" id="share-fedi" data-share-fedi-form hidden novalidate>
+          <label class="share-fedi-label" for="share-fedi-host" data-share-fedi-label>サーバー</label>
+          <div class="share-fedi-row">
+            <input class="share-fedi-input" id="share-fedi-host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="share-fedi-note">
+            <button type="submit" class="share-link">開く</button>
+            <button type="button" class="share-link" data-share-fedi-cancel>やめる</button>
+          </div>
+          <p class="share-fedi-note" id="share-fedi-note" data-share-fedi-note>サーバーのアドレスだけを入れてください。このブラウザに覚えておき、次からはすぐ開きます。</p>
+        </form>
+        <p class="share-saved" data-share-saved hidden></p>
+        <p class="share-status" role="status" data-share-status></p>
+        <p class="share-credit" data-share-js-item hidden>Misskey のアイコン © syuilo and Misskey Project（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>）</p>
+      </aside>
+      <script src="/assets/js/share.js?v=3" defer></script>
+      <script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script><!-- seo:end share -->
+    </article>
+    <!-- seo:begin related -->
+    <section class="blog-more blog-related" aria-labelledby="blog-related-title"><h2 class="blog-more-title" id="blog-related-title">関連記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/goodluck-code-review-20261226/"><img class="blog-mini-img" src="/assets/og/blog/goodluck-code-review-20261226.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード</span><time class="blog-mini-date" datetime="2026-12-26">令和8年12月26日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/swot-tows-primer-20261212/"><img class="blog-mini-img" src="/assets/og/blog/swot-tows-primer-20261212.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">SWOTの起源と、知られていない相棒TOWS【振り返りマトリックスの副読本】</span><time class="blog-mini-date" datetime="2026-12-12">令和8年12月12日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/kansai-indie-shiyukai-1-retro-20261212/"><img class="blog-mini-img" src="/assets/og/blog/kansai-indie-shiyukai-1-retro-20261212.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">佐野組が主催した関西インディー試遊会inひらかたの強みと弱み【振り返りマトリックス】</span><time class="blog-mini-date" datetime="2026-12-12">令和8年12月12日</time></span></a></li></ul></section>
+    <section class="blog-more blog-popular" aria-labelledby="blog-popular-title"><h2 class="blog-more-title" id="blog-popular-title">人気の記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/steam-assets-spec-20261013/"><img class="blog-mini-img" src="/assets/og/blog/steam-assets-spec-20261013.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！Steamのストア画像・ライブラリ画像のサイズとファイル名</span><time class="blog-mini-date" datetime="2026-10-13">令和8年10月13日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/x-header-icon-spec-20261003/"><img class="blog-mini-img" src="/assets/og/blog/x-header-icon-spec-20261003.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！X（旧Twitter）のアイコンとヘッダーの落とし穴</span><time class="blog-mini-date" datetime="2026-10-03">令和8年10月3日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/gh-project-ratelimit-20260907/"><img class="blog-mini-img" src="/assets/og/blog/gh-project-ratelimit-20260907.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【しくじり話】gh issue list は1点、gh project item-list は203点 — AIエージェント11席で GraphQL 枠を20分で焼いた話</span><time class="blog-mini-date" datetime="2026-09-07">令和8年9月7日</time></span></a></li></ul></section>
+    <!-- seo:end related -->
+    <nav class="blog-nav" aria-label="記事の案内">
+      <p><a href="/blog/">一覧に戻る</a></p>
+      <p><a href="/blog/goodluck-code-review-20261226/">前の記事『「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード』</a></p>
+    </nav>
+    <p class="foot">© 2026 株式会社佐野組</p>
+    <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="フッター"><a href="/#notice">公告</a><a href="/privacy/">プライバシー</a><a href="/security/">情報セキュリティ</a></nav><!-- i18n:end footlinks -->
+  </main>
+  <script src="/assets/js/nav-menu.js" defer></script>
+</body>
+</html>
