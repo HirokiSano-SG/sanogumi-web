@@ -96,7 +96,8 @@
   object-position: top left;
 }
 
-.blog-prose figcaption {
+.blog-prose figcaption,
+.blog-prose .blog-affiliate-note {
   margin: 0.4rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
