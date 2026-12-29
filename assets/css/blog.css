@@ -37,6 +37,18 @@
   overflow-wrap: anywhere;
 }
 
+/* 本文のテキストリンク。記事内に配置された部品は既存の配色を保つ。 */
+.blog-prose a[href]:not(:where(nav *, .blog-toc *, .blog-tags *, .blog-tag, .share *, .card, .card *, .product-card *, .button, :has(img))) {
+  color: var(--seal);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+.blog-prose a[href]:not(:where(nav *, .blog-toc *, .blog-tags *, .blog-tag, .share *, .card, .card *, .product-card *, .button, :has(img))):hover {
+  color: var(--ink);
+}
+
 .blog-prose li {
   overflow-wrap: anywhere;
 }
