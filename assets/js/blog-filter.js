@@ -17,7 +17,7 @@
   var panel = root.querySelector("[data-blog-suggest]");
   if (!input || !panel) return;
 
-  var TAGS = ["開発", "CLI", "エラーレポート", "デザイン", "納品", "広報", "プレス", "AIエージェント"];
+  var TAGS = ["開発", "CLI", "エラーレポート", "デザイン", "納品", "広報", "プレス", "AIエージェント", "ハードウェア"];
   var AUTHORS = ["佐野 凛"];
   var PAGEFIND_URL = "/pagefind/pagefind.js";
   var DEBOUNCE_MS = 150;
