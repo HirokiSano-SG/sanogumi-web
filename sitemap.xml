@@ -313,6 +313,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/security/"/>
   </url>
   <url>
+    <loc>https://www.sanogumi.biz/en/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/support/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sanogumi.biz/ko/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/support/"/>
+  </url>
+  <url>
     <loc>https://www.sanogumi.biz/en/works/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/works/"/>
@@ -432,6 +442,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/contact/"/>
   </url>
   <url>
+    <loc>https://www.sanogumi.biz/ko/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/support/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sanogumi.biz/ko/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/support/"/>
+  </url>
+  <url>
     <loc>https://www.sanogumi.biz/ko/works/ganbare-aibou/</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/works/ganbare-aibou/"/>
@@ -464,6 +484,10 @@
   <url>
     <loc>https://www.sanogumi.biz/news/recruit-20260922/</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/news/support-20261230/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/news/youtube-20260928/</loc>
@@ -516,6 +540,12 @@
   <url>
     <loc>https://www.sanogumi.biz/support/</loc>
     <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/support/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sanogumi.biz/ko/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/support/"/>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/works/</loc>
@@ -701,6 +731,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/security/"/>
   </url>
   <url>
+    <loc>https://www.sanogumi.biz/zh-hans/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/support/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sanogumi.biz/ko/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/support/"/>
+  </url>
+  <url>
     <loc>https://www.sanogumi.biz/zh-hans/works/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/works/"/>
@@ -876,6 +916,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/security/"/>
   </url>
   <url>
+    <loc>https://www.sanogumi.biz/zh-hant/support/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/support/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/support/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/support/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.sanogumi.biz/ko/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/support/"/>
+  </url>
+  <url>
     <loc>https://www.sanogumi.biz/zh-hant/works/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/works/"/>
@@ -912,10 +962,4 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/works/yumemiru-sakura-steam/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/works/yumemiru-sakura-steam/"/>
   </url>
-      <!-- timed-sitemap:yumesakura-yuri-game-festival-2026:begin -->
-<url><loc>https://www.sanogumi.biz/en/news/yumesakura-yuri-game-festival-2026/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/news/yumesakura-yuri-game-festival-2026/"/></url>
-<url><loc>https://www.sanogumi.biz/news/yumesakura-yuri-game-festival-2026/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/news/yumesakura-yuri-game-festival-2026/"/></url>
-<url><loc>https://www.sanogumi.biz/zh-hans/news/yumesakura-yuri-game-festival-2026/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/news/yumesakura-yuri-game-festival-2026/"/></url>
-<url><loc>https://www.sanogumi.biz/zh-hant/news/yumesakura-yuri-game-festival-2026/</loc><lastmod>2026-12-20</lastmod><xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/news/yumesakura-yuri-game-festival-2026/"/><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/news/yumesakura-yuri-game-festival-2026/"/></url>
-      <!-- timed-sitemap:yumesakura-yuri-game-festival-2026:end -->
 </urlset>
