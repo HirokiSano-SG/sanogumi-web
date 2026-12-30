@@ -287,7 +287,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/en/publishing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/"/>
@@ -302,6 +302,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/ironwake/"/>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/en/publishing/marketing-partner/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/en/security/</loc>
@@ -512,7 +521,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/publishing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/"/>
@@ -527,6 +536,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/ironwake/"/>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/publishing/marketing-partner/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/security/</loc>
@@ -705,7 +723,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hans/publishing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/"/>
@@ -720,6 +738,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/ironwake/"/>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/zh-hans/publishing/marketing-partner/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hans/security/</loc>
@@ -890,7 +917,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hant/publishing/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/"/>
@@ -905,6 +932,15 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/ironwake/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/ironwake/"/>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/zh-hant/publishing/marketing-partner/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.sanogumi.biz/en/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/publishing/marketing-partner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/publishing/marketing-partner/"/>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/zh-hant/security/</loc>

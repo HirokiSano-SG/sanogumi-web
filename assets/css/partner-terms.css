@@ -1,0 +1,294 @@
+/* マーケティングパートナーの基本条件（/publishing/marketing-partner/）。
+   原稿の文言はそのままに、約束・できること・お金・流れ・メールの中身を図とカードで見せる。 */
+
+.mp { overflow-x: clip; }
+
+/* 日本語は文節で折り返す（対応していないブラウザは今までの折り返し） */
+.mp, .pub-terms, .pub-flow { word-break: auto-phrase; line-break: strict; }
+
+/* 冒頭。3つの約束を大きな札にする */
+.mp-hero {
+  margin: 0 0 3.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: var(--border);
+  border-top: 6px solid var(--seal);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px) 0 0 / 24px 24px,
+    #fffdf9;
+}
+.mp-hero .page-title { max-width: 22em; }
+.mp-hero > p { max-width: 42em; }
+.mp-promise { margin: 1.25rem 0 1.5rem; }
+.mp-promise strong {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-weight: 700;
+}
+.mp-promise strong { color: var(--rule); }  /* 区切りの「／」は薄く */
+.mp-promise span {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--seal);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px -10px rgba(212, 0, 0, 0.7);
+}
+.mp-hero-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1rem + 0.9vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.mp-note {
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 立ち位置と IRONWAKE */
+.mp-role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+.mp-role-text p { font-size: 1.05rem; }
+.mp-work { display: block; border: var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--paper); }
+.mp-work-visual { position: relative; display: block; aspect-ratio: 960 / 310; overflow: hidden; background: #07090a; }
+.mp-work-visual img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) saturate(0.75); transition: transform 400ms var(--ease-out); }
+.mp-work-visual .mp-work-logo { position: absolute; left: 50%; top: 50%; width: 70%; height: auto; translate: -50% -50%; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8)); }
+.mp-work:hover .mp-work-visual img:first-child { transform: scale(1.03); }
+.mp-work-text { margin: 0; padding: 0.8rem 1rem 0.9rem; }
+.mp-work-text a { color: var(--seal); font-weight: 700; }
+
+/* 私たちがすること。8枚のカード */
+.mp-cards {
+  list-style: none;
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.8rem;
+  counter-reset: mp-card;
+}
+.mp-cards li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1rem 1rem 3.4rem;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  counter-increment: mp-card;
+  transition: box-shadow var(--dur-lift) var(--ease-out), translate var(--dur-lift) var(--ease-out);
+}
+.mp-cards li::before {
+  content: counter(mp-card, decimal-leading-zero);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.95rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--seal);
+}
+.mp-cards li:hover { box-shadow: var(--shadow-lift); translate: 0 -2px; }
+.mp-callout {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: #f7f5f2;
+  border-left: 4px solid var(--ink);
+}
+.mp-callout p { margin: 0; max-width: 44em; }
+
+/* お金の話 */
+.mp-money-lead {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.05rem;
+  max-width: none !important;
+}
+.mp-money {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+}
+.mp-money li {
+  margin: 0;
+  padding: 0.9rem 1rem 0.9rem 2.6rem;
+  position: relative;
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+.mp-money li::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1.25rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--seal);
+}
+.mp-money-rate { border-color: var(--seal) !important; background: #fff6f6; font-weight: 700; }
+
+.mp-plain {
+  padding: 0.9rem 1.1rem;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  max-width: 44em !important;
+}
+
+/* 契約までの流れ。番号つきの横並び（狭い画面では縦） */
+.mp-steps {
+  list-style: none;
+  margin: 1rem 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  counter-reset: mp-step;
+}
+.mp-steps li {
+  position: relative;
+  margin: 0;
+  padding: 1.1rem 1.1rem 1.1rem;
+  border: var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  counter-increment: mp-step;
+}
+.mp-steps li::before {
+  content: counter(mp-step);
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  background: var(--seal);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.mp-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.25rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-top: 3px solid var(--seal);
+  border-right: 3px solid var(--seal);
+  transform: translateY(-50%) rotate(45deg);
+}
+.mp-steps p { margin: 0; }
+.mp-term {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--seal);
+  color: var(--seal);
+  font-weight: 700;
+}
+
+/* メールに書いてほしいこと。チェックリスト */
+.mp-check {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 2px dashed var(--rule);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 0.4rem 1.5rem;
+}
+.mp-check li { position: relative; margin: 0; padding: 0.35rem 0 0.35rem 2rem; }
+.mp-check li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.75rem;
+  width: 0.55rem;
+  height: 1rem;
+  border-right: 3px solid var(--seal);
+  border-bottom: 3px solid var(--seal);
+  transform: rotate(45deg);
+}
+
+/* お問い合わせ */
+.mp-contact {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: #fff6f6;
+  border: 1px solid #f1c9c9;
+}
+.mp-contact-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+}
+.mp-contact .button { margin: 0 0.2rem; overflow-wrap: anywhere; }
+
+/* /publishing/ からの導線 */
+.pub-terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin: 0 0 2.5rem;
+  padding: 1.1rem 1.25rem;
+  border: var(--border);
+  border-left: 6px solid var(--seal);
+  border-radius: var(--radius-md);
+  background: #fffdf9;
+}
+.pub-terms-title { margin: 0 0 0.4rem; font-family: var(--font-serif); font-weight: 700; font-size: 1.15rem; }
+.pub-terms-promise { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; color: var(--rule); }
+.pub-terms-promise span {
+  padding: 0.15rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--seal);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.pub-terms .button { white-space: nowrap; }
+
+/* /publishing/ の「そのあと」 */
+.pub-flow { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.5rem; counter-reset: pub-flow; max-width: 44em; }
+.pub-flow li { position: relative; margin: 0; padding: 0.55rem 0.9rem 0.55rem 2.8rem; border: var(--border); border-radius: var(--radius-sm); counter-increment: pub-flow; }
+.pub-flow li::before {
+  content: counter(pub-flow);
+  position: absolute; left: 0.7rem; top: 0.55rem;
+  display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--seal); color: var(--paper); font-size: 0.85rem; font-weight: 700;
+}
+
+@media (max-width: 48rem) {
+  .mp-role { grid-template-columns: minmax(0, 1fr); }
+  .mp-steps { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .mp-steps li:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: -1.45rem;
+    transform: translateX(-50%) rotate(135deg);
+  }
+  .pub-terms { grid-template-columns: minmax(0, 1fr); }
+  .pub-terms .button { justify-self: start; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-cards li:hover { translate: none; }
+  .mp-work:hover .mp-work-visual img:first-child { transform: none; }
+}
