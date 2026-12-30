@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://www.sanogumi.biz/blog/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/blog/amalthea-body/</loc>
@@ -512,6 +512,10 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.sanogumi.biz/zh-hant/security/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.sanogumi.biz/zh-hans/security/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.sanogumi.biz/security/"/>
+  </url>
+  <url>
+    <loc>https://www.sanogumi.biz/support/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.sanogumi.biz/works/</loc>
