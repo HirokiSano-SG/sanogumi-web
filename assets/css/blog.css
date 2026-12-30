@@ -38,6 +38,7 @@
 }
 
 /* 本文のテキストリンク。記事内に配置された部品は既存の配色を保つ。 */
+.blog-index-card :is(.blog-dates, .blog-index-lead) a,
 .blog-prose a[href]:not(:where(nav *, .blog-toc *, .blog-tags *, .blog-tag, .share *, .card, .card *, .product-card *, .button, :has(img))) {
   color: var(--seal);
   text-decoration: underline;
@@ -45,6 +46,7 @@
   text-underline-offset: 0.2em;
 }
 
+.blog-index-card :is(.blog-dates, .blog-index-lead) a:hover,
 .blog-prose a[href]:not(:where(nav *, .blog-toc *, .blog-tags *, .blog-tag, .share *, .card, .card *, .product-card *, .button, :has(img))):hover {
   color: var(--ink);
 }
@@ -187,6 +189,7 @@
   position: absolute;
   inset: 0;
 }
+.blog-index-card :is(.blog-dates, .blog-index-lead) a,
 .blog-index-card .blog-tags {
   position: relative;
   z-index: 1;
@@ -1220,18 +1223,28 @@ html:lang(ja) .blog-index-title { word-break: auto-phrase; text-wrap: balance; }
 
 /* 横スクロールする pre の外に置き、コードの先頭行を隠さない。 */
 .blog-copy {
-  display: block;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   margin: 1rem 0 0 auto;
-  padding: 0.35rem 0.75rem;
+  padding: 0;
   border: var(--border);
   border-radius: 6px;
   background: #fff;
   color: var(--seal);
-  font: inherit;
-  font-size: 0.875rem;
   cursor: pointer;
 }
-.blog-copy:hover, .blog-copy:focus-visible { text-decoration: underline; }
+.blog-copy:hover, .blog-copy:focus-visible {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #fff;
+}
+.blog-copy.is-error {
+  border-color: currentColor;
+  background: #ffe5e5;
+  color: #a00000;
+}
 .blog-prose .blog-copy + pre { margin-top: 0.3rem; }
 .blog-prose pre.blog-invite code {
   font-size: 1.6rem;
