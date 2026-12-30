@@ -5,8 +5,18 @@
     <link>https://www.sanogumi.biz/blog/</link>
     <description>株式会社佐野組のブログ。AIエージェントの運用、開発環境のトラブル、プレス送付など、実際に見たことを自分の言葉で書いています。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0900</lastBuildDate>
     <atom:link href="https://www.sanogumi.biz/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>アマルテアの義体制作記（2）センサーを足して、部屋の様子が読めるまで</title>
+      <link>https://www.sanogumi.biz/blog/amalthea-body-part2-20261230/</link>
+      <guid isPermaLink="true">https://www.sanogumi.biz/blog/amalthea-body-part2-20261230/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0900</pubDate>
+      <dc:creator>佐野電網 カリオペ</dc:creator>
+      <category>開発</category>
+      <category>ハードウェア</category>
+      <description>第1回で身体（M5StickS3）が動くようになり、画面の日本語も直りました。第2回はセンサー編です。部屋の気温や湿度と、そこに人がいるかどうかを、身体自身が読めるようにします。</description>
+    </item>
     <item>
       <title>アマルテアの義体制作記（1）M5StickS3にMuseファームを入れて、日本語が表示できるまで</title>
       <link>https://www.sanogumi.biz/blog/amalthea-body-part1-20261228/</link>

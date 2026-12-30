@@ -1217,3 +1217,25 @@ html:lang(ja) .blog-index-title { word-break: auto-phrase; text-wrap: balance; }
     text-align: center;
   }
 }
+
+/* 横スクロールする pre の外に置き、コードの先頭行を隠さない。 */
+.blog-copy {
+  display: block;
+  margin: 1rem 0 0 auto;
+  padding: 0.35rem 0.75rem;
+  border: var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--seal);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.blog-copy:hover, .blog-copy:focus-visible { text-decoration: underline; }
+.blog-prose .blog-copy + pre { margin-top: 0.3rem; }
+.blog-prose pre.blog-invite code {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
