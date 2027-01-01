@@ -1,0 +1,23 @@
+{
+  "_note": "記事ごとの閲覧数（GA4 screenPageViews）。tools/analytics/ga4_popular.py が作り、seo.py が記事と一覧に出す。手で直さない。",
+  "days": 28,
+  "updated": "2027-01-01",
+  "views": {
+    "kansai-indie-shiyukai-1-retro-20261212": 104,
+    "amalthea-body-part1-20261228": 22,
+    "amalthea-model-compare-20261228": 20,
+    "yomiyasu-explain-before-shorten-20261029": 12,
+    "psd-layers-20260907": 11,
+    "swot-tows-primer-20261212": 10,
+    "goodluck-code-review-20261226": 9,
+    "x-header-icon-spec-20261003": 9,
+    "press-20260831": 6,
+    "git-delete-merged-20260929": 5,
+    "yomiyasu-beforeafter-20261003": 5,
+    "amalthea-body-part2-20261230": 4,
+    "amalthea-body-part1-5-20261231": 3,
+    "steam-assets-spec-20261013": 3,
+    "amalthea-body": 2,
+    "gh-project-ratelimit-20260907": 1
+  }
+}

@@ -1,8 +1,12 @@
 {
-  "_note": "ブログ一覧の上と記事末尾に出す「人気の記事」の正本。slugs を上から順に出す（slug は web/blog/<slug>/ の名前）。GA4 の閲覧数から tools/analytics/ga4_popular.py が作る（鍵を設定するまでは、この手で並べた仮の並びのまま）。直したら python3 tools/web-i18n/seo.py web を流す。空にすると「人気の記事」は出ない。",
+  "_note": "ブログ一覧の上と記事末尾に出す「人気の記事」の正本。slugs を上から順に出す（slug は web/blog/<slug>/ の名前）。GA4 の閲覧数から tools/analytics/ga4_popular.py が作る（手で直しても、次の実行で上書きされる）。直したら python3 tools/web-i18n/seo.py web を流す。空にすると「人気の記事」は出ない。",
+  "source": "GA4 screenPageViews、直近 28 日（2027-01-01 作成）",
   "slugs": [
-    "steam-assets-spec-20261013",
-    "x-header-icon-spec-20261003",
-    "gh-project-ratelimit-20260907"
+    "kansai-indie-shiyukai-1-retro-20261212",
+    "amalthea-body-part1-20261228",
+    "amalthea-model-compare-20261228",
+    "yomiyasu-explain-before-shorten-20261029",
+    "psd-layers-20260907",
+    "swot-tows-primer-20261212"
   ]
 }
