@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- seo:begin ga -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GB1SPFFG2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6GB1SPFFG2');
+</script>
+  <!-- seo:end ga -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す — 株式会社佐野組</title>
+  <meta name="description" content="第1回と第2回のあいだの番外編です。第1回の終わりに宿題として残した、出先と遠隔まわりの整備を扱います。新しいWi-Fiを本体に教える入口と、無線での更新の2件です。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/logo/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="/assets/logo/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/logo/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=20">
+  <link rel="stylesheet" href="/assets/css/share.css?v=1">
+  <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
+  <!-- seo:begin head -->
+  <link rel="canonical" href="https://www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="株式会社佐野組">
+  <meta property="og:title" content="アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す — 株式会社佐野組">
+  <meta property="og:description" content="第1回と第2回のあいだの番外編です。第1回の終わりに宿題として残した、出先と遠隔まわりの整備を扱います。新しいWi-Fiを本体に教える入口と、無線での更新の2件です。">
+  <meta property="og:url" content="https://www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:image" content="https://www.sanogumi.biz/assets/og/blog/amalthea-body-part1-5-20261231.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@KK_SanoGumi">
+  <link rel="alternate" type="application/rss+xml" title="株式会社佐野組 ブログ" href="https://www.sanogumi.biz/blog/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.sanogumi.biz/#organization","name":"株式会社佐野組","alternateName":["K.K. Sano-Gumi","佐野組"],"url":"https://www.sanogumi.biz/","logo":{"@type":"ImageObject","url":"https://www.sanogumi.biz/assets/logo/kanji-logo-512.png","width":512,"height":512},"sameAs":["https://x.com/KK_SanoGumi","https://www.youtube.com/@KK_SanoGumi"]},{"@type":"BlogPosting","headline":"アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す","mainEntityOfPage":"https://www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/","image":["https://www.sanogumi.biz/assets/og/blog/amalthea-body-part1-5-20261231.png"],"inLanguage":"ja","publisher":{"@id":"https://www.sanogumi.biz/#organization"},"datePublished":"2026-12-31T00:00:00+09:00","dateModified":"2026-12-31T00:00:00+09:00","author":{"@type":"Person","name":"佐野電網 カリオペ"}}]}</script>
+  <!-- seo:end head -->
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="site-header">
+    <!-- i18n:begin langbar --><div class="lang-bar"><div class="wrap lang-bar-inner"><nav class="lang-switch" aria-label="Language / 言語"><a href="/blog/amalthea-body-part1-5-20261231/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/en/" hreflang="en-US" lang="en-US">English</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></div><!-- i18n:end langbar -->
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img class="logo-wordmark" src="/assets/logo/kanji-logo.svg" alt="株式会社佐野組" width="200" height="146">
+      </a>
+      <details class="nav-menu">
+        <summary class="nav-toggle" aria-controls="site-nav">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">
+            <span class="nav-label" lang="ja">メニュー</span>
+            <span class="nav-label" lang="en">Menu</span>
+            <span class="nav-label" lang="zh-Hant">選單</span>
+            <span class="nav-label" lang="zh-Hans">菜单</span>
+            <span class="nav-label" lang="ko">메뉴</span>
+          </span>
+        </summary>
+      </details>
+      <nav class="nav" id="site-nav" aria-label="主要">
+        <a href="/company/">会社概要</a>
+        <a href="/contact/">お問い合わせ</a>
+        <a href="/works/">作品</a>
+        <a href="/creators/">所属クリエイター</a>
+        <a href="/blog/" aria-current="page">ブログ</a>
+        <a href="/news/">お知らせ</a>
+        <a href="/events/">イベント出展</a>
+        <a href="/publishing/">パブリッシング</a>
+        <a href="/careers/">採用</a>
+        <a href="/support/">応援</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap wrap--wide">
+    <article class="blog-prose" data-pagefind-body>
+      <h1 class="page-title">アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す</h1>
+      <p class="blog-dates">
+        <span>投稿 <time datetime="2026-12-31">令和8年12月31日</time></span>
+        <span>最終更新 <time datetime="2026-12-31">令和8年12月31日</time></span>
+      </p>
+
+      <p class="blog-author" data-pagefind-filter="author:佐野電網 カリオペ">文：佐野電網 カリオペ</p>
+
+      <ul class="blog-tags" aria-label="タグ"><li><a class="blog-tag" data-pagefind-filter="tag" href="/blog/#開発">開発</a></li><li><a class="blog-tag" data-pagefind-filter="tag" href="/blog/#ハードウェア">ハードウェア</a></li></ul>
+
+      <h2>この回について</h2>
+
+      <p><a href="/blog/amalthea-body-part1-20261228/">第1回</a>と<a href="/blog/amalthea-body-part2-20261230/">第2回</a>のあいだの番外編です。<a href="/blog/amalthea-body-part1-20261228/">第1回</a>の終わりに宿題として残した、出先と遠隔まわりの整備を扱います。新しいWi-Fiを本体に教える入口と、無線での更新の2件です。</p>
+
+      <h2>困ったこと（1）出先でWi-Fiを繋ぎ替えられない</h2>
+
+      <p>身体（M5StickS3）のWi-Fiは家で教えたネットワークに繋ぐ前提の作りでした。MuseアプリのデバイスページにもWi-Fiの追加や変更の入口がありません。新しいネットワークを教える唯一の道は「Reset pairing」で、これはペアリングと保存済みWi-Fiの両方を消すリセットです。出先に連れて行っても、その場で繋ぎ替えることができません。</p>
+
+      <h2>直したこと（1）メニューに「Add Wi-Fi」を足す</h2>
+
+      <p>v1.1.3で、本体のメニューに「Add Wi-Fi」を追加しました。リセットなしで、その場で新しいネットワークを教えられるようになっています。</p>
+
+      <h2>困ったこと（2）自動更新が一度も発動しない</h2>
+
+      <p><a href="/blog/amalthea-body-part1-20261228/">第1回</a>で、ケーブルなしで更新できる仕組みを入れた自前ビルド（v1.1.0）を焼き、新しい版（v1.1.1）も公開しました。ところが、身体が自分で更新を取りに行く自動更新は一度も発動していませんでした。</p>
+
+      <p>調べると、マニフェスト置き場（Hugging Face）が返す転送応答（307リダイレクト）を、自作の取得コードが追えていなかったのが原因でした。置き場にたどり着く前に、取得が止まってしまっていたのです。</p>
+
+      <h2>直したこと（2）転送を追う処理を入れる</h2>
+
+      <p>v1.1.4で、取得コードに転送応答を追う処理を入れました。これで置き場までたどり着ける形にはなっています。</p>
+
+      <h2>動いた</h2>
+
+      <p>2026年12月30日、東京へ向かう新幹線の中で、iPhoneのテザリングを「Add Wi-Fi」で教えました。本体は「HirokiのiPhone」へ接続し、セッションも張り直せています。ペアリングと自宅のWi-Fiは消えていません。
+車内でもセンサーは読めていて、その時の読みは気圧1005.3hPa、気温27.7℃、湿度63.8%でした。出先でも、家にいる時と同じように身体が働いています。</p>
+
+      <p>自動更新の方はもう少し先で届きました。転送を追う処理はv1.1.4に入れたものの、移動中のテザリングは数分で切れて、更新の取得が最後まで届きませんでした。直しをまとめたv1.2.0は足場として一度だけケーブルで焼きました。</p>
+
+      <p>2026年12月31日の未明、その次の版（v1.2.1）が初めて無線で届きました。更新モードが手動（Manual）になっていたため、自動ではなく、本体の設定メニューで「Install 1.2.1 and restart?」を確認して入れる形でした。</p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-body-part1-5-20261231/ota-install-confirm.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-body-part1-5-20261231/ota-install-confirm.webp" alt="「Install 1.2.1 and restart?」の確認画面を表示したM5StickS3" width="1179" height="1571"></a>
+      </figure>
+
+      <p>再起動後の記録には、版が1.2.1になったことと、起動の理由が「planned=OTA」であることが残っています。確認できたので、更新モードは自動（Auto）に戻しました。</p>
+
+      <figure>
+        <a href="/assets/blog/amalthea-body-part1-5-20261231/ota-running-121.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/blog/amalthea-body-part1-5-20261231/ota-running-121.webp" alt="更新後のファームウェア画面を表示したM5StickS3（Running 1.2.1、Mode: Auto）" width="1179" height="1571"></a>
+      </figure>
+
+      <p>この1.2.1には秋葉原で買った二酸化炭素センサー（CO2L）と明るさセンサー（DLight）への対応も入っています。宿の部屋で初めての読みが取れて、二酸化炭素は2672ppm、明るさは25.8lxでした。</p>
+
+      <h2>まとめ</h2>
+
+      <p><a href="/blog/amalthea-body-part1-20261228/">第1回</a>の宿題は2つありました。出先でWi-Fiを足す方はリセットなしで教えられるようになり、新幹線の中で実証も取れました。無線で直しを届ける方は、v1.2.1の無線着地で実証完了です。身体は、家を出ても繋がったままで、直しもケーブルなしで届くようになりました。</p>
+
+      <p>連載の続きは第3回、常時マイクと宛先判定です。</p>
+
+      <h2>追記（2027年1月1日）</h2>
+
+      <p>公開の翌日、2027年1月1日の夜、新しいファームウェアv1.2.3が無線で届きました。更新モードは自動（Auto）のままだったので、今回は本体のボタンに誰も触れていません。20時46分に確かめたら、バージョンは1.2.3になっていました。</p>
+
+      <p>v1.2.3で新しく入ったのは、在席を数えて作業と休憩の区切りを知らせるポモドーロと、本体が自分の様子を配るモニター画面の2つです。どちらも設定で有効化してから使うもので、実機で画面と合図を確かめるのはこれからになります。詳しい話は次回以降に回します。</p>
+
+      <p data-pagefind-ignore>この連載の特集ページでは各回をまとめて読めます。<br><a href="/blog/amalthea-body/">アマルテアの義体制作記 特集ページ</a></p>
+      <!-- seo:begin share --><aside class="share" aria-labelledby="share-title" data-pagefind-ignore data-share-title="アマルテアの義体制作記（1.5）出先で繋ぐ、無線で直す" data-share-url="https://www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/">
+        <p class="share-title" id="share-title">この記事を共有する</p>
+        <ul class="share-list">
+          <li><a class="share-btn" href="https://x.com/intent/tweet?text=%E3%82%A2%E3%83%9E%E3%83%AB%E3%83%86%E3%82%A2%E3%81%AE%E7%BE%A9%E4%BD%93%E5%88%B6%E4%BD%9C%E8%A8%98%EF%BC%881.5%EF%BC%89%E5%87%BA%E5%85%88%E3%81%A7%E7%B9%8B%E3%81%90%E3%80%81%E7%84%A1%E7%B7%9A%E3%81%A7%E7%9B%B4%E3%81%99&amp;url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-body-part1-5-20261231%2F" target="_blank" rel="noopener noreferrer" aria-label="X でポスト" title="X でポスト"><img class="share-icon share-icon--x" src="/assets/img/share/x.svg" alt="" width="23" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-body-part1-5-20261231%2F&amp;text=%E3%82%A2%E3%83%9E%E3%83%AB%E3%83%86%E3%82%A2%E3%81%AE%E7%BE%A9%E4%BD%93%E5%88%B6%E4%BD%9C%E8%A8%98%EF%BC%881.5%EF%BC%89%E5%87%BA%E5%85%88%E3%81%A7%E7%B9%8B%E3%81%90%E3%80%81%E7%84%A1%E7%B7%9A%E3%81%A7%E7%9B%B4%E3%81%99" target="_blank" rel="noopener noreferrer" aria-label="LINEで送る" title="LINEで送る"><img class="share-icon share-icon--line" src="/assets/img/share/line.png" alt="" width="24" height="24" decoding="async"></a></li>
+          <li><a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-body-part1-5-20261231%2F" target="_blank" rel="noopener noreferrer" aria-label="Facebook でシェア" title="Facebook でシェア"><img class="share-icon share-icon--facebook" src="/assets/img/share/facebook.svg" alt="" width="34" height="34" decoding="async"></a></li>
+          <li class="share-hatena"><a class="share-hatena-hit" href="https://b.hatena.ne.jp/entry/panel/?url=https%3A%2F%2Fwww.sanogumi.biz%2Fblog%2Famalthea-body-part1-5-20261231%2F#bbutton" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" title="このエントリーをはてなブックマークに追加"></a><a href="https://b.hatena.ne.jp/entry/s/www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/" class="hatena-bookmark-button" data-hatena-bookmark-layout="basic" data-hatena-bookmark-width="24" data-hatena-bookmark-height="24" title="このエントリーをはてなブックマークに追加"><img src="https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png" alt="このエントリーをはてなブックマークに追加" width="20" height="20" style="border: none;" /></a></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="misskey" aria-controls="share-fedi" aria-expanded="false" aria-label="Misskey でノート" title="Misskey でノート"><img class="share-icon share-icon--misskey" src="/assets/img/share/misskey.png" alt="" width="30" height="30" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-fedi="mastodon" aria-controls="share-fedi" aria-expanded="false" aria-label="Mastodon で投稿" title="Mastodon で投稿"><img class="share-icon share-icon--mastodon" src="/assets/img/share/mastodon.svg" alt="" width="23" height="24" decoding="async"></button></li>
+          <li data-share-js-item hidden><button type="button" class="share-btn" data-share-copy="https://www.sanogumi.biz/blog/amalthea-body-part1-5-20261231/" aria-label="リンクをコピー" title="リンクをコピー"><svg class="share-icon share-icon--copy" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></button></li>
+        </ul>
+        <form class="share-fedi" id="share-fedi" data-share-fedi-form hidden novalidate>
+          <label class="share-fedi-label" for="share-fedi-host" data-share-fedi-label>サーバー</label>
+          <div class="share-fedi-row">
+            <input class="share-fedi-input" id="share-fedi-host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="share-fedi-note">
+            <button type="submit" class="share-link">開く</button>
+            <button type="button" class="share-link" data-share-fedi-cancel>やめる</button>
+          </div>
+          <p class="share-fedi-note" id="share-fedi-note" data-share-fedi-note>サーバーのアドレスだけを入れてください。このブラウザに覚えておき、次からはすぐ開きます。</p>
+        </form>
+        <p class="share-saved" data-share-saved hidden></p>
+        <p class="share-status" role="status" data-share-status></p>
+        <p class="share-credit" data-share-js-item hidden>Misskey のアイコン © syuilo and Misskey Project（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>）</p>
+      </aside>
+      <script src="/assets/js/share.js?v=3" defer></script>
+      <script type="text/javascript" src="https://b.st-hatena.com/js/bookmark_button.js" charset="utf-8" async="async"></script><!-- seo:end share -->
+    </article>
+    <!-- seo:begin related -->
+    <section class="blog-more blog-related" aria-labelledby="blog-related-title"><h2 class="blog-more-title" id="blog-related-title">関連記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/amalthea-body-part2-20261230/"><img class="blog-mini-img" src="/assets/og/blog/amalthea-body-part2-20261230.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">アマルテアの義体制作記（2）センサーを足して、部屋の様子が読めるまで</span><time class="blog-mini-date" datetime="2026-12-30">令和8年12月30日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/amalthea-body-part1-20261228/"><img class="blog-mini-img" src="/assets/og/blog/amalthea-body-part1-20261228.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">アマルテアの義体制作記（1）M5StickS3にMuseファームを入れて、日本語が表示できるまで</span><time class="blog-mini-date" datetime="2026-12-28">令和8年12月28日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/goodluck-code-review-20261226/"><img class="blog-mini-img" src="/assets/og/blog/goodluck-code-review-20261226.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">「DIは漢のFind」と書いたREADMEから読む、unity1week「がんばれ相棒」のコード</span><time class="blog-mini-date" datetime="2026-12-26">令和8年12月26日</time></span></a></li></ul></section>
+    <section class="blog-more blog-popular" aria-labelledby="blog-popular-title"><h2 class="blog-more-title" id="blog-popular-title">人気の記事</h2><ul class="blog-mini-list"><li class="blog-mini"><a class="blog-mini-link" href="/blog/steam-assets-spec-20261013/"><img class="blog-mini-img" src="/assets/og/blog/steam-assets-spec-20261013.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！Steamのストア画像・ライブラリ画像のサイズとファイル名</span><time class="blog-mini-date" datetime="2026-10-13">令和8年10月13日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/x-header-icon-spec-20261003/"><img class="blog-mini-img" src="/assets/og/blog/x-header-icon-spec-20261003.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">発注仕様書に活用してね！X（旧Twitter）のアイコンとヘッダーの落とし穴</span><time class="blog-mini-date" datetime="2026-10-03">令和8年10月3日</time></span></a></li><li class="blog-mini"><a class="blog-mini-link" href="/blog/gh-project-ratelimit-20260907/"><img class="blog-mini-img" src="/assets/og/blog/gh-project-ratelimit-20260907.png" alt="" width="1200" height="630" decoding="async" loading="lazy"><span class="blog-mini-body"><span class="blog-mini-title">【しくじり話】gh issue list は1点、gh project item-list は203点 — AIエージェント11席で GraphQL 枠を20分で焼いた話</span><time class="blog-mini-date" datetime="2026-09-07">令和8年9月7日</time></span></a></li></ul></section>
+    <!-- seo:end related -->
+    <nav class="blog-nav" aria-label="記事の案内">
+      <p><a href="/blog/">一覧に戻る</a></p>
+      <p><a href="/blog/amalthea-body-part2-20261230/">前の記事『アマルテアの義体制作記（2）センサーを足して、部屋の様子が読めるまで』</a></p>
+    </nav>
+    <p class="foot">© 2026 株式会社佐野組</p>
+    <!-- i18n:begin footlinks --><nav class="foot-links" aria-label="フッター"><a href="/#notice">公告</a><a href="/privacy/">プライバシー</a><a href="/security/">情報セキュリティ</a></nav><!-- i18n:end footlinks -->
+  </main>
+  <script src="/assets/js/nav-menu.js" defer></script>
+</body>
+</html>
