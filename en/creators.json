@@ -718,6 +718,10 @@
         {
           "title": "3D simulation multiplayer game on Roblox",
           "blurb": "Title undisclosed. Developed updates and additional features. The language was Luau."
+        },
+        {
+          "title": "Smartphone and tablet app",
+          "blurb": "Added support for iOS / iPadOS 27 and made the layout adapt dynamically to window resizing on foldable devices and iPads. Also investigated and optimized Addressables. Title undisclosed."
         }
       ],
       "x": "https://x.com/KK_SanoGumi",

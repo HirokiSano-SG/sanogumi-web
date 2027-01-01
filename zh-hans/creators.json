@@ -718,6 +718,10 @@
         {
           "title": "Roblox 的 3D 仿真多人游戏",
           "blurb": "作品名称不公开。开发了更新与追加功能。使用语言为 Luau。"
+        },
+        {
+          "title": "智能手机与平板电脑 App",
+          "blurb": "负责适配新操作系统（iOS / iPadOS 27），以及在折叠设备或 iPad 上窗口大小改变时实时调整画面。也进行了 Addressables 的调研与优化。作品名称不公开。"
         }
       ],
       "x": "https://x.com/KK_SanoGumi",
