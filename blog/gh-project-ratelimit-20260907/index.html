@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/blog.css?v=20">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=21">
   <link rel="stylesheet" href="/assets/css/share.css?v=1">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
   <!-- seo:begin head -->
@@ -111,6 +111,7 @@ $ gh project item-list 1 --owner &lt;org&gt; --format json --limit 400
   → 203 点</code></pre>
       <p>測り方は単純で、<code>GH_DEBUG=api</code> を付けたときのレスポンスヘッダ <code>X-Ratelimit-Used</code> の差分を、前後で挟んで3回ずつ取った。ばらつきは無かった。</p>
       <p>効くのは <code>--limit</code> の数字そのものではなく、盤の実データ件数だ。</p>
+      <div class="table-wrap">
       <table>
         <thead><tr><th><code>--limit</code></th><th>実測</th></tr></thead>
         <tbody>
@@ -120,6 +121,7 @@ $ gh project item-list 1 --owner &lt;org&gt; --format json --limit 400
           <tr><td>400</td><td>203 点（実データ 127 件）</td></tr>
         </tbody>
       </table>
+      </div>
 
       <h2>なぜそうなるか — 入れ子の connection</h2>
       <p><code>GH_DEBUG=api</code> で、<code>gh</code> が実際に投げているクエリを見ると、だいたい次の形になっている（執筆時点の <code>gh</code>）。</p>
@@ -140,6 +142,7 @@ $ gh project item-list 1 --owner &lt;org&gt; --format json --limit 400
 
       <h2>×11席 — 予算を連続で超える</h2>
       <p>巡回コードは、この呼び出しに席の区別を付けていなかった。巡回控えから集計した実数は、こうだった。</p>
+      <div class="table-wrap">
       <table>
         <thead><tr><th>時刻帯</th><th>巡回回数</th><th>席数</th><th>item-list だけの消費</th><th>予算 5,000/時 に対して</th></tr></thead>
         <tbody>
@@ -148,10 +151,12 @@ $ gh project item-list 1 --owner &lt;org&gt; --format json --limit 400
           <tr><td>2時間前</td><td>29</td><td>11</td><td>5,887 点</td><td>118%</td></tr>
         </tbody>
       </table>
+      </div>
       <p>3時間連続で予算超過。だいたい20〜30分で枠が焼け、残りの時間は全席が盲になる。推定ではなく、巡回ログの実行時刻を時間で刻んだ実数に、実測単価を掛けた結果だ。</p>
 
       <h2>落ち方が悪い — 黙って消える</h2>
       <p>スナップショット取得は、2本を続けて取る設計だった。</p>
+      <div class="table-wrap">
       <table>
         <thead><tr><th>取るもの</th><th>レート制限時</th></tr></thead>
         <tbody>
@@ -159,6 +164,7 @@ $ gh project item-list 1 --owner &lt;org&gt; --format json --limit 400
           <tr><td><code>gh project item-list</code></td><td>退避が無い。Projects v2 は GraphQL 専用</td></tr>
         </tbody>
       </table>
+      </div>
       <p>後者が落ちると <code>return null</code> になる。呼び出し側は <code>if (snap === null) return;</code> なので、ふたつの検査が同時に、例外も警告も出さずに消える。</p>
       <p>しかも <code>gh</code> は、GraphQL のレート制限を <code>unknown owner type</code> という、まったく無関係に見える文言に潰して返すことがある。ログを読んでも、枠切れだと分からない。</p>
       <p>Projects v2 に REST の代替は、classic Projects の REST 口を叩いても 404 で、代替にはならなかった（こちらも実測）。</p>

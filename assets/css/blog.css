@@ -4,6 +4,19 @@
   max-width: none;
 }
 
+/* ブログ記事は、タイトル・本文・関連記事・人気の記事を同じ幅の1列にして中央に置く */
+main.wrap:has(> article.blog-prose) > :is(article.blog-prose, section, nav, p.foot) {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+/* 引用も記事の列にそろえる */
+main.wrap > article.blog-prose > blockquote:not(.gl-quote) {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule);
+}
+
 .blog-prose h2 {
   margin: 2.4rem 0 0.8rem;
   font-family: var(--font-serif);
@@ -537,7 +550,8 @@ button.blog-tag:hover {
   transition: color var(--dur-color) var(--ease), background-color var(--dur-color) var(--ease), border-color var(--dur-color) var(--ease), transform var(--dur-press) var(--ease-out);
 }
 :is(button.blog-tag, .blog-filter-clear):active { transform: scale(var(--press-scale)); }
-.blog-prose p, .blog-prose li { max-width: 40em; }
+/* 特集ページ（section.blog-prose）は従来の行の長さを保つ */
+section.blog-prose p, section.blog-prose li { max-width: 40em; }
 html:lang(ja) .blog-index-title { word-break: auto-phrase; text-wrap: balance; }
 
 /* 振り返りマトリックス。2x2 は画面が狭ければ縦に積む。文字色は各背景で 4.5:1 以上。 */

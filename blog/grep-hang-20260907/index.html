@@ -24,7 +24,7 @@
   <link rel="icon" href="/assets/logo/s-logo-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/blog.css?v=20">
+  <link rel="stylesheet" href="/assets/css/blog.css?v=21">
   <link rel="stylesheet" href="/assets/css/share.css?v=1">
   <!-- i18n:begin head --><link rel="stylesheet" href="/assets/css/i18n.css?v=4"><!-- i18n:end head -->
   <!-- seo:begin head -->
@@ -129,6 +129,7 @@ PowerShell  Starting the CLR failed with HRESULT 8007000e</code></pre>
 
       <p>直感では「<code>{0,2000}</code> で上限を付ければ安全」に見える。ところが同じファイル・同じ目的で測ると、結果は逆だった。</p>
 
+      <div class="table-wrap">
       <table>
         <thead>
           <tr><th>書き方</th><th>結果</th></tr>
@@ -138,6 +139,7 @@ PowerShell  Starting the CLR failed with HRESULT 8007000e</code></pre>
           <tr><td><code>[^"]\{0,2000}</code> ×2（上限あり）</td><td><strong>30秒でも終わらない</strong>（実際は4時間・約8GB）</td></tr>
         </tbody>
       </table>
+      </div>
 
       <p>入力を30バイトに減らしても、オートマトンを組むだけで上限に比例以上に伸びた。</p>
 
@@ -177,6 +179,7 @@ PowerShell  Starting the CLR failed with HRESULT 8007000e</code></pre>
 
       <p>では何が終わらないのか。<code>/</code> 直下を個別に測った。</p>
 
+      <div class="table-wrap">
       <table>
         <thead>
           <tr><th>パス</th><th><code>find</code> の所要時間</th></tr>
@@ -187,6 +190,7 @@ PowerShell  Starting the CLR failed with HRESULT 8007000e</code></pre>
           <tr><td><strong><code>/proc</code></strong></td><td><strong>15秒でも終わらない</strong></td></tr>
         </tbody>
       </table>
+      </div>
 
       <p><code>/proc</code> の中を見ると、答えが出る。</p>
 
